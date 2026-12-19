@@ -7,6 +7,13 @@
 // data/<nom de la table>, par exemple Load(DefaultPath). Les programmes
 // d'exemple et les tests se placent dans ./testdata du projet.
 //
+// Chaque dictionnaire est indexé par la donnée qu'il décrit, sous la forme
+// « groupe.champ » du chapitre 3 (par exemple "1820.2"). Une même table sert
+// souvent plusieurs champs : le premier porte les valeurs, les autres sont des
+// alias ("3431.3" → "1820.2"). Un suffixe « /variante » distingue les tables
+// d'un même champ qui dépendent du contexte (zone tarifaire selon la
+// spécialité, octet d'un champ composite).
+//
 // Le package est une feuille : il ne dépend pas de domain, ce qui permet à
 // domain, rules et api de l'utiliser.
 package dico
@@ -16,22 +23,30 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 )
 
 // DefaultPath est le chemin de la table des dictionnaires, relatif au
 // répertoire courant.
-const DefaultPath = "data/dictionnaires.json"
+const DefaultPath = "data/dicoSv.json"
 
-// Name identifie un dictionnaire. Utiliser les constantes de names.go.
+// Name identifie un dictionnaire par sa clé « groupe.champ[/variante] ».
+// Utiliser les constantes de names.go ou Key.
 type Name string
+
+// Key renvoie la clé du champ field du groupe group, par exemple
+// Key(3431, 3) = "3431.3".
+func Key(group, field int) Name { return Name(fmt.Sprintf("%d.%d", group, field)) }
+
+var keyRe = regexp.MustCompile(`^[0-9]+\.[0-9]+(/[a-z0-9_]+)?$`)
 
 // Dictionary est une table code → libellé.
 type Dictionary struct {
-	Name    Name
+	Name    Name   // clé du champ qui porte les valeurs
 	Title   string // intitulé de la donnée dans le PDF
-	Groups  []int  // groupes FSV qui portent la donnée
+	Aliases []Name // autres champs qui partagent cette table, triés
 	Default string // libellé des codes non listés (« Autres cas »), vide sinon
 
 	values map[string]string // codes tels que publiés
@@ -70,15 +85,36 @@ func (d *Dictionary) Codes() []string {
 	return codes
 }
 
-// Store regroupe les dictionnaires d'une version.
+// Store regroupe les dictionnaires de la section pdtData (Version et Source
+// sont ceux de cette section) et la description des groupes (pdtGroups).
 type Store struct {
 	Version string
 	Source  string
-	dicts   map[Name]*Dictionary
+	dicts   map[Name]*Dictionary // clés principales et alias
+	titles  map[Name]string      // intitulés propres aux alias
+	errSsv  map[string]string    // code retour SSV (4 chiffres hexa) → diagnostic
+
+	// Section pdtGroups : description des groupes et de leurs champs.
+	GroupsVersion string
+	GroupsSource  string
+	groups        map[int]*Group
 }
 
-// Get renvoie le dictionnaire nommé, nil s'il n'existe pas.
+// Get renvoie le dictionnaire nommé, nil s'il n'existe pas. Pour un alias,
+// c'est le dictionnaire du champ qui porte les valeurs.
 func (s *Store) Get(name Name) *Dictionary { return s.dicts[name] }
+
+// Title renvoie l'intitulé du champ name : celui de l'alias s'il en a un,
+// sinon celui du dictionnaire.
+func (s *Store) Title(name Name) string {
+	if t, ok := s.titles[name]; ok {
+		return t
+	}
+	if d := s.dicts[name]; d != nil {
+		return d.Title
+	}
+	return ""
+}
 
 // Label traduit un code dans le dictionnaire nommé.
 func (s *Store) Label(name Name, code string) (string, bool) {
@@ -90,30 +126,67 @@ func (s *Store) LabelInt(name Name, code int) (string, bool) {
 	return s.dicts[name].Label(fmt.Sprint(code))
 }
 
-// Names renvoie les noms des dictionnaires, triés.
+// Names renvoie les clés des dictionnaires (hors alias), triées.
 func (s *Store) Names() []Name {
 	names := make([]Name, 0, len(s.dicts))
-	for n := range s.dicts {
-		names = append(names, n)
+	for n, d := range s.dicts {
+		if d.Name == n {
+			names = append(names, n)
+		}
 	}
-	sort.Slice(names, func(i, j int) bool { return names[i] < names[j] })
+	sortNames(names)
 	return names
 }
 
-type fileJSON struct {
-	Version      string              `json:"version"`
-	Source       string              `json:"source"`
-	Dictionaries map[string]dictJSON `json:"dictionaries"`
+func sortNames(names []Name) {
+	sort.Slice(names, func(i, j int) bool { return names[i] < names[j] })
 }
 
+// fileJSON regroupe les sections du fichier, une par document source.
+// Ajouter une section : ajouter son champ ici.
+type fileJSON struct {
+	PdtData   *sectionJSON       `json:"pdtData"`   // PDT-MR-003, chapitre 4
+	PdtGroups *groupsSectionJSON `json:"pdtGroups"` // PDT-MR-003, chapitre 3
+}
+
+// sectionJSON est la table des champs d'un document source.
+type sectionJSON struct {
+	Version string              `json:"version"`
+	Source  string              `json:"source"`
+	ErrSsv  map[string]string   `json:"errSsv"` // SSV-MP-010, annexe A.2
+	Champs  map[string]dictJSON `json:"champs"`
+}
+
+// errSsvRe valide un code retour SSV : 4 chiffres hexadécimaux majuscules.
+// Une plage de codes (« de E001 à E0FF ») est publiée sous son premier code.
+var errSsvRe = regexp.MustCompile(`^[0-9A-F]{4}$`)
+
+// ErrSsv renvoie le diagnostic du code retour des Services SESAM-Vitale
+// (annexe A.2 du manuel SSV-MP-010). Le code est
+// accepté en hexadécimal, avec ou sans préfixe 0x, quelle que soit la casse
+// ("C300", "0xc300").
+func (s *Store) ErrSsv(code string) (string, bool) {
+	c := strings.ToUpper(strings.TrimSpace(code))
+	c = strings.TrimPrefix(c, "0X")
+	text, ok := s.errSsv[c]
+	return text, ok
+}
+
+// ErrSsvCode renvoie le diagnostic d'un code retour numérique, tel que les
+// fonctions SSV le renvoient (par exemple 0xC300).
+func (s *Store) ErrSsvCode(code uint16) (string, bool) {
+	return s.ErrSsv(fmt.Sprintf("%04X", code))
+}
+
+// dictJSON est soit une table (values), soit un alias vers une table.
 type dictJSON struct {
 	Title   string            `json:"title"`
-	Groups  []int             `json:"groups"`
+	Alias   string            `json:"alias"`
 	Default string            `json:"default"`
 	Values  map[string]string `json:"values"`
 }
 
-// Parse lit un fichier de dictionnaires au format de data/dictionnaires.json.
+// Parse lit un fichier de dictionnaires et de groupes au format de data/dicoSv.json.
 func Parse(r io.Reader) (*Store, error) {
 	var f fileJSON
 	dec := json.NewDecoder(r)
@@ -121,12 +194,43 @@ func Parse(r io.Reader) (*Store, error) {
 	if err := dec.Decode(&f); err != nil {
 		return nil, fmt.Errorf("dico: %w", err)
 	}
-	s := &Store{Version: f.Version, Source: f.Source, dicts: make(map[Name]*Dictionary, len(f.Dictionaries))}
-	for name, dj := range f.Dictionaries {
+	sec := f.PdtData
+	if sec == nil {
+		return nil, fmt.Errorf("dico: section pdtData absente")
+	}
+	s := &Store{
+		Version: sec.Version,
+		Source:  sec.Source,
+		dicts:   make(map[Name]*Dictionary, len(sec.Champs)),
+		titles:  map[Name]string{},
+		errSsv:  make(map[string]string, len(sec.ErrSsv)),
+	}
+	for code, text := range sec.ErrSsv {
+		if !errSsvRe.MatchString(code) {
+			return nil, fmt.Errorf("dico: errSsv %q : attendu 4 chiffres hexadécimaux majuscules", code)
+		}
+		if strings.TrimSpace(text) == "" {
+			return nil, fmt.Errorf("dico: errSsv %s : texte vide", code)
+		}
+		s.errSsv[code] = text
+	}
+	// Tables d'abord, alias ensuite.
+	for key, dj := range sec.Champs {
+		if !keyRe.MatchString(key) {
+			return nil, fmt.Errorf("dico: clé %q : attendu groupe.champ[/variante]", key)
+		}
+		if dj.Alias != "" {
+			if len(dj.Values) > 0 || dj.Default != "" {
+				return nil, fmt.Errorf("dico: %s : un alias ne porte pas de valeurs", key)
+			}
+			continue
+		}
+		if len(dj.Values) == 0 {
+			return nil, fmt.Errorf("dico: %s : ni valeurs ni alias", key)
+		}
 		d := &Dictionary{
-			Name:    Name(name),
+			Name:    Name(key),
 			Title:   dj.Title,
-			Groups:  dj.Groups,
 			Default: dj.Default,
 			values:  dj.Values,
 			digits:  map[string]string{},
@@ -137,11 +241,47 @@ func Parse(r io.Reader) (*Store, error) {
 			}
 			k := trimZeros(code)
 			if prev, dup := d.digits[k]; dup && prev != label {
-				return nil, fmt.Errorf("dico: %s: codes %q ambigus une fois les zéros retirés", name, code)
+				return nil, fmt.Errorf("dico: %s: codes %q ambigus une fois les zéros retirés", key, code)
 			}
 			d.digits[k] = label
 		}
 		s.dicts[d.Name] = d
+	}
+	for key, dj := range sec.Champs {
+		if dj.Alias == "" {
+			continue
+		}
+		d, ok := s.dicts[Name(dj.Alias)]
+		if !ok || d.Name != Name(dj.Alias) {
+			return nil, fmt.Errorf("dico: %s : alias vers %q, qui n'est pas une table", key, dj.Alias)
+		}
+		s.dicts[Name(key)] = d
+		d.Aliases = append(d.Aliases, Name(key))
+		if dj.Title != "" {
+			s.titles[Name(key)] = dj.Title
+		}
+	}
+	for n, d := range s.dicts {
+		if d.Name == n {
+			sortNames(d.Aliases)
+		}
+	}
+
+	gs := f.PdtGroups
+	if gs == nil {
+		return nil, fmt.Errorf("dico: section pdtGroups absente")
+	}
+	groups, err := parseGroups(gs)
+	if err != nil {
+		return nil, err
+	}
+	s.GroupsVersion, s.GroupsSource, s.groups = gs.Version, gs.Source, groups
+
+	// Chaque dictionnaire doit décrire un champ connu.
+	for n := range s.dicts {
+		if g, fl := fieldKey(n); s.Field(g, fl) == nil {
+			return nil, fmt.Errorf("dico: %s : champ absent de pdtGroups", n)
+		}
 	}
 	return s, nil
 }

@@ -1,7 +1,7 @@
 // Exemple : traduction de codes Sesam-Vitale en libellés.
 //
 // À lancer depuis la racine du projet : go run ./examples/dico
-// Le programme se place dans ./testdata et lit la table data/dictionnaires.json.
+// Le programme se place dans ./testdata et lit la table data/dicoSv.json.
 package main
 
 import (

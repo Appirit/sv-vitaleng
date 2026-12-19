@@ -1,0 +1,3049 @@
+{
+	"pdtData": {
+		"version": "1.40.14-2.5",
+		"source": "GIE SESAM-Vitale PDT-MR-003, Dictionnaire des données du poste de travail v2.5 (janvier 2022), chapitre 4 - Valeurs des données",
+		"errSsv": {
+			"9000": "Le format du ième champ de l’ensemble des groupes mémoire fournis en entrée est invalide. Le numéro d’ordre du champ (ou du groupe) incriminé au sein de la zone de mémoire présentée en entrée, i, est représenté par les trois derniers chiffres du code de retour exprimé en base hexadécimale.",
+			"A001": "L’identifiant du ième groupe dans la zone de mémoire présentée en entrée n’est pas géré par la fonction. Le numéro d’ordre du groupe incriminé au sein de la zone de mémoire présentée en entrée, i, est représenté par les trois derniers chiffres du code de retour exprimé en base hexadécimale.",
+			"A800": "Nombre de champs incorrect dans le ième groupe de la zone de mémoire présentée en entrée. Le numéro d’ordre du bloc incriminé, i, est obtenu par soustraction de la valeur HEX A800 (43008) à la valeur retournée.",
+			"B001": "Le groupe d’identifiant nnn attendu une seule fois dans la zone de mémoire présentée en entrée de la fonction manque ou bien figure plusieurs fois dans cette zone.",
+			"B01E": "Groupe d’id 30 supplémentaire non autorisé dans la zone mémoire d’entrée.",
+			"C100": "Le numéro d’identification facturation du PS figurant dans une des Factures est différent de celui passé en paramètre.",
+			"C200": "Le numéro du certificat de conformité du logiciel TLA est invalide.",
+			"C300": "Le chargement d’une DRE est impossible avec un lecteur de version 1.31.",
+			"C301": "La valeur du nnnième champ est incohérente.",
+			"E001": "Contenu du sous-ensemble de groupes de données rattachés à la ième prestation (groupe 1610) incohérent dans la zone de mémoire présentée en entrée (le numéro d’ordre de la prestation incriminée au sein de la Facture, i, est représenté par les deux derniers chiffres hexadécimaux du code de retour) : soit le numéro de la prestation de rattachement que contient l’un des groupes qui le compose ne correspond pas à celui de la prestation qui le précède au sein de la zone de mémoire présentée en entrée de la fonction, soit le groupe 1820 qu’il contient présente un code de justification d’exonération du ticket modérateur dont la valeur est incorrecte.",
+			"E100": "Nombre trop important des groupes 1610 (prestation), 1620 (indemnité forfaitaire de déplacement), 1630 (indemnité kilométrique de déplacement), 1710 (prestation détaillée) dans la Facture.",
+			"F001": "La Carte du Professionnel de Santé est absente du lecteur.",
+			"F002": "Carte du Professionnel de Santé bloquée. Lorsque trois codes porteur erronés ont été successivement saisis ou fournis en entrée aux Services SESAM-Vitale, une information inscrite sur la puce de la Carte du Professionnel de Santé signale que cette carte est bloquée. Dès lors, la carte est inutilisable tant que le Professionnel de Santé ne l’a pas fait débloquer par le centre émetteur de sa carte.",
+			"F003": "Le code porteur présenté est erroné.",
+			"F004": "Carte du Professionnel de Santé non valide ou inexploitable par le Logiciel Lecteur.",
+			"F005": "La Carte du Professionnel de Santé est retirée du lecteur.",
+			"F006": "Carte du Professionnel de Santé non habilitée à formater une Facture ou un lot de Factures.",
+			"F007": "Carte du Professionnel de Santé inaccessible.",
+			"F011": "La carte Vitale est absente.",
+			"F014": "Défaut de communication avec la carte Vitale.",
+			"F015": "La carte Vitale est retirée du lecteur. Dans certaines configurations, le code de valeur hexadécimale F030 peut être retourné au lieu du code de valeur hexadécimale F015 lorsque la carte Vitale de l’assuré est retirée du lecteur de cartes.",
+			"F022": "Sécurisation d’une série de lots en cours.",
+			"F023": "Le numéro national d’immatriculation de l’assuré fourni dans la zone de mémoire présentée en entrée diffère de celui qui figure sur sa carte Vitale.",
+			"F024": "Le numéro d’identification de facturation du Professionnel de Santé fourni dans la zone de mémoire présentée en entrée diffère de celui qui figure sur sa carte de PS dans la situation indiquée dans la même zone.",
+			"F025": "Le numéro logique de la situation du Professionnel de Santé fourni dans la zone de mémoire présentée en entrée ne figure pas sur sa CPS.",
+			"F026": "Les 2 cartes introduites dans le lecteur sont de types incompatibles : l’une est une carte de test alors que l’autre est une carte réelle.",
+			"F030": "Erreur du lecteur de cartes à puces (dans certaines configurations, ce code peut être retourné au lieu du code de valeur HEX F015 lorsque la carte Vitale de l’assuré est retirée du lecteur de cartes).",
+			"F031": "Le délai de saisie du code porteur est atteint.",
+			"F040": "La mémoire du TLA est insuffisante.",
+			"F041": "Les données de chargement n’ont pas été précédées d’une demande de chargement.",
+			"F042": "Erreur code position.",
+			"F043": "L’attente de déchargement n’a pas été précédée d’une demande de déchargement.",
+			"F044": "Le numéro du Professionnel de Santé n’a pas été renseigné.",
+			"F045": "Erreur en phase de développement due au format des données dans le TLA.",
+			"F046": "Le nombre maximum de Factures dans la mémoire du TLA est atteint. Cette limite de stockage est de 99 FSE PdT et 99 DRE PdT.",
+			"F047": "Problème d’accès à la mémoire du TLA.",
+			"F048": "Abandon suite à un refus d’allongement du temps.",
+			"F049": "Erreur en phase de développement, les données chargées dans le TLA ne sont pas intègres.",
+			"F050": "Refus de l’application TLA de mémoriser les en-tête FSE-TLA, présence de FSE TLA en mémoire.",
+			"F051": "Erreur de chargement rencontrée par le TLA.",
+			"F052": "Les trois caractères identifiant l’appareil (en-tête des FSE) ne sont pas configurés sur le TLA.",
+			"F082": "Le délai de confirmation est atteint.",
+			"F088": "Mettre à jour Date Lecteur : la date n’est pas valable.",
+			"F091": "Refus de mise à jour par le lecteur de cartes. Cette erreur ne peut être générée que par un lecteur « multiapplication », c’est-à-dire un lecteur hébergeant plusieurs logiciels, dont le Logiciel Lecteur.",
+			"F092": "Refus de mise à jour par l’utilisateur.",
+			"F0F0": "Présence simultanée de périodes de droits Mutuelles et AMC.",
+			"F0FF": "Message du lecteur incohérent.",
+			"F100": "Erreur de synchronisation dans les échanges entre le lecteur de cartes et le poste de travail.",
+			"F101": "Configuration terminal lecteur : nom logique de ressource lecteur ou CPS inexistant dans le fichier de configuration GALSS.INI ou ressources lecteurs incompatibles (appartenant à des lecteurs de type différent).",
+			"F500": "Incohérence entre la nature d’assurance et le type de facture générée.",
+			"F600": "La fonction Initialiser Librairie n’est pas encore appelée ou la fonction Terminer a déjà été appelée.",
+			"F610": "Le fichier identifié par n est inaccessible en lecture (inexistant ou pas de droits d’accès).",
+			"F620": "La version du fichier identifié par n est incompatible avec la bibliothèque des SSV.",
+			"F630": "L’intégrité du fichier identifié par n est incorrecte.",
+			"F640": "La structure interne du fichier identifié par n est invalide.",
+			"F650": "Le fichier identifié par n n’a pas pu être chargé en mémoire.",
+			"F660": "Le nom du fichier identifié par n est invalide.",
+			"F670": "La fonction Initialiser Librairie est déjà appelée.",
+			"F680": "Fichier SESAM.INI inaccessible en lecture (fichier ou droit d’accès manquant).",
+			"F690": "La bibliothèque SSV n’est pas chargée en mémoire.",
+			"F6A1": "Warning carte Vitale en opposition.",
+			"F6F1": "Le chemin du répertoire de travail est absent du fichier SESAM.INI.",
+			"F6F2": "Les fichiers d’extension adm ne sont pas accessibles en écriture.",
+			"F6F4": "Aucune version de FSV du socle technique trouvée.",
+			"F6F5": "Librairie SGD absente ou incomplète.",
+			"F6F6": "Librairie SMC absente ou incomplète.",
+			"F6F7": "Librairie SJS absente ou incomplète.",
+			"F6F8": "Librairie SMS absente ou incomplète.",
+			"F800": "Zone de mémoire non allouée en sortie : l’adresse du pointeur sur cette zone ou l’adresse de sa taille passée en entrée est NULL, donc non valide.",
+			"F801": "Erreur d’allocation de la zone de mémoire en sortie.",
+			"F802": "Un des paramètres obligatoires d’entrée est non alloué ou invalide.",
+			"F803": "Zone de mémoire spécifiée en entrée non valide : le pointeur sur cette zone est NULL ou la taille de cette zone est soit nulle soit hors limite (> MAXBLOC, la valeur de cette constante qui fixe la limite de la taille d’une zone de mémoire est précisée dans le fichier de déclaration des types standards : elle dépend de l’environnement système).",
+			"F810": "Le format de la zone de mémoire d’entrée ou le nombre de zones mémoire est incorrect.",
+			"F901": "ième groupe de données non valide ou mal positionné au sein de la zone de mémoire présentée en entrée. Si ce code est inférieur à FAFF, le numéro d’ordre du bloc incriminé au sein de la Facture, i, est obtenu par soustraction en base hexadécimale de F900 au code retourné. Sinon, FAFF indique que le bloc incriminé se situe au 512ème rang ou au-delà dans la Facture.",
+			"FB00": "Nombre de Factures incorrect.",
+			"FB01": "Incohérence entre le contenu des Factures et leurs critères de regroupement en lot. Si une série était en cours de traitement, elle n’est pas interrompue par ces erreurs : il suffit de rappeler la fonction après avoir corrigé l’erreur constatée.",
+			"FB02": "Dépassement de capacité du cumul des totaux des FSE ou DRE du lot.",
+			"FB03": "L’une au moins des FSE ou DRE du lot est signée avec un numéro d’identification de facturation différent de celui du lot.",
+			"FB04": "Les données de la ou des Factures ou celles du Complément FSE TLA fournies en entrée sont incohérentes.",
+			"FB05": "Formatage de la série de lots en cours interrompu (si une série était en cours de traitement, elle n’est pas interrompue par ces erreurs : il suffit de rappeler la fonction après avoir corrigé l’erreur constatée).",
+			"FB06": "Mode de sécurisation incorrect.",
+			"FB08": "La FSE et/ou DRE ont déjà été chiffrées ou ne sont pas à chiffrer.",
+			"FB09": "La FSE et/ou DRE ne sont pas chiffrées.",
+			"FB0A": "La FSE et/ou DRE ont déjà été hachées ou signées.",
+			"FB0B": "La FSE et/ou DRE n’ont pas été hachées.",
+			"FB0C": "La FSE et/ou DRE n’ont pas été signées par un support Vitale (cas du mode SESAM-Vitale).",
+			"FC01": "Incohérence de contenu entre le premier groupe (critères de regroupement en fichier) et les suivants (caractéristiques du fichier et caractéristiques de son émetteur) de la zone de mémoire présentée en entrée à la fonction.",
+			"FC02": "Incohérence entre le nombre des lots et la taille de l’ensemble que ces lots forment après concaténation (la longueur d’un lot est un multiple de 128 octets, taille d’un enregistrement de fichier).",
+			"FD00": "Fichier de retour sans ARL à traduire.",
+			"FD01": "Contenu du ième ARL incorrect (le N° d’ordre de l’ARL incriminé, i, est indiqué par les deux derniers caractères du code d’erreur exprimé en base HEX).",
+			"FDFF": "Contenu du 255ème ARL ou d’un des ARL suivants incorrect ou bien nombre d’ARL trop important dans le fichier de retour. En environnement 16 bits uniquement, le nombre maximum d’ARL, dans le cas le plus défavorable, peut être limité à 545. Dans les autres environnements, le nombre d’ARL n’est pas limité.",
+			"FE00": "Champ de données incorrect (date de création d’un Accusé de Réception Logique, émetteur, destinataire ou numéro d’un lot, type ou libellé d’un code de traitement).",
+			"FE01": "Interface Full PC/SC : WARNING : certains certificats de chiffrement ne sont plus valides (date de fin de validité expirée).",
+			"FF01": "Problème lors de l’initialisation du protocole.",
+			"FF02": "Time-out au niveau protocolaire ou transmission déjà en cours avec le lecteur.",
+			"FF03": "Taille insuffisante allouée en entrée d’une fonction du Resource Manager.",
+			"FF04": "Erreur de transmission du protocole.",
+			"FF05": "Lecteur absent ou indisponible.",
+			"FF06": "Le nom du lecteur transmis est inconnu du Resource Manager PC/SC.",
+			"FF07": "Erreur inconnue remontée par le Resource Manager PC/SC.",
+			"FF08": "Erreur interne Resource Manager PC/SC.",
+			"FF09": "Ressource déjà prise en exclusivité.",
+			"FF0A": "Protocole incompatible avec la carte à puce.",
+			"FF0B": "Paramètre incorrect.",
+			"FF0C": "Carte absente.",
+			"FF0D": "Etat carte modifié (reset carte ou mise hors tension).",
+			"FF0E": "Carte muette ou non supportée.",
+			"FF20": "Interface Full PC/SC : carte Vitale non authentifiée.",
+			"FF21": "Code porteur CPS non renseigné.",
+			"FF22": "Section MGC absente, ou clé RepertoireConfigTrace absente, ou fichier log4crc.xml non trouvé à l’emplacement indiqué par la clé RepertoireConfigTrace.",
+			"FF23": "Fonctionnalité non gérée par les lecteurs PC/SC.",
+			"FF24": "Interface Full PC/SC : ressource CPS déjà prise en exclusivité par cette instance de SSV.",
+			"FF25": "Interface Full PC/SC : problème de chargement de la librairie cryptographique ou erreur retournée par la librairie cryptographique.",
+			"FF26": "Erreur lors du chiffrement.",
+			"FF27": "Type de lecteur incorrect : le lecteur, utilisé pour sécuriser la facture en mode désynchronisé avec CPS, est incompatible avec celui utilisé pour réaliser la première sécurisation (avec la carte Vitale).",
+			"FF28": "Erreur lors de la signature.",
+			"FF29": "Interface Full PC/SC, cas de certaines fonctions TLA : plusieurs lecteurs identifiés lors de la détection automatique de la CPS.",
+			"FF2A": "Valorisation incorrecte des paramètres de gestion de l’accès aux ressources dans le sesam.ini.",
+			"FF30": "Interface Full PC/SC : problème de chargement de la librairie cryptographique ou erreur retournée par la librairie cryptographique.",
+			"FFF0": "Erreurs internes aux Services SESAM-Vitale."
+		},
+		"champs": {
+			"1.1": {
+				"title": "Type de carte PS",
+				"values": {
+					"00": "Carte de Professionnel de Santé (CPS)",
+					"01": "Carte de Professionnel de Santé en Formation (CPF)",
+					"02": "Carte de Personnel d'Établissement de Santé (CDE/CPE)",
+					"03": "Carte de Personnel Autorisé (CDA/CPA)",
+					"04": "Carte de Personne Morale"
+				}
+			},
+			"1.2": {
+				"title": "Type d'identification nationale",
+				"values": {
+					"0": "N° ADELI",
+					"1": "Id Cabinet ADELI + N° employé",
+					"2": "N° DRASS",
+					"3": "N° FINESS + N° employé",
+					"4": "N° SIREN + N° employé",
+					"5": "N° SIRET + N° employé",
+					"6": "Id Cabinet RPPS + N° employé",
+					"8": "N° RPPS",
+					"9": "N° Etudiant Médecin type ADELI sur 9 caractères"
+				}
+			},
+			"1.5": {
+				"title": "Code civilité (TAB-Civil géré par l'ANS)",
+				"values": {
+					"01": "Adjudant",
+					"02": "Amiral",
+					"03": "Aspirant",
+					"04": "Aumônier",
+					"05": "Capitaine",
+					"06": "Cardinal",
+					"07": "Chanoine",
+					"08": "Colonel",
+					"09": "Commandant",
+					"10": "Commissaire",
+					"11": "Conseiller",
+					"12": "Directeur",
+					"13": "Docteur",
+					"14": "Douanier",
+					"15": "Epoux(se)",
+					"16": "Evêque",
+					"17": "Général",
+					"18": "Gouverneur",
+					"19": "Ingénieur",
+					"20": "Inspecteur",
+					"21": "Lieutenant",
+					"22": "Madame",
+					"23": "Mademoiselle",
+					"24": "Maître",
+					"25": "Maréchal",
+					"26": "Médecin",
+					"27": "Mesdames",
+					"28": "Mesdemoiselles",
+					"29": "Messieurs",
+					"30": "Monseigneur",
+					"31": "Monsieur",
+					"32": "Notre-Dame",
+					"33": "Pasteur",
+					"34": "Préfet",
+					"35": "Président",
+					"36": "Professeur",
+					"37": "Recteur",
+					"38": "Sergent",
+					"39": "Sous-Préfet",
+					"40": "Technicien",
+					"41": "Veuve"
+				}
+			},
+			"1.8": {
+				"title": "Catégorie carte PS",
+				"values": {
+					"T": "CPS de test",
+					"R": "CPS réelle"
+				}
+			},
+			"2.2": {
+				"title": "Mode d'exercice",
+				"values": {
+					"00": "Libéral, exploitant, commerçant",
+					"01": "Salarié",
+					"04": "Remplaçant",
+					"07": "Bénévole"
+				}
+			},
+			"2.4": {
+				"title": "Secteur d'activité",
+				"values": {
+					"10": "Etablissement Public de santé",
+					"11": "Hôpitaux Militaires",
+					"16": "Etablissement Privé PSPH",
+					"17": "Etablissement Privé Non PSPH",
+					"25": "Dispensaire de soins",
+					"26": "Autres structures de soins relevant du Service de santé des armées",
+					"31": "Cabinet individuel",
+					"32": "Cabinet de Groupe",
+					"33": "Exercice en Société",
+					"34": "Secteur privé PH temps plein",
+					"35": "Transport sanitaire",
+					"37": "Entreprise d'intérim",
+					"41": "Etablissement de Soins et Prévention",
+					"42": "Prévention et Soins en Entreprise",
+					"43": "Santé scolaire & universitaire",
+					"44": "Recrutement & gestion RH",
+					"45": "P.M.I. Planification familiale",
+					"51": "Etablissement pour Handicapés",
+					"52": "Com/Marketing/Consulting/Media",
+					"53": "Etablissement Personnes Agées",
+					"54": "Etablissement Aide à la famille",
+					"55": "Etablissement d'enseignement",
+					"56": "Etablissements de protection de l'enfance",
+					"57": "Etablissements d'hébergement et de réadaptation",
+					"58": "Recherche",
+					"61": "Assurance Privée",
+					"62": "Organisme de Sécurité Sociale",
+					"65": "Ministère & Serv. Déconcentrés",
+					"66": "Collectivités Territoriales",
+					"68": "Asso et orga humanitaire",
+					"71": "LABM",
+					"75": "Autre établissement Sanitaire",
+					"81": "Prod. & Com. Gros Bien Med.",
+					"85": "Comm. Détail de biens médicaux",
+					"86": "Pharmacie d'officine",
+					"87": "Centre de dialyse",
+					"88": "Para-pharmacie",
+					"91": "Autre secteur d'activité",
+					"92": "Secteur non défini",
+					"93": "Centre anti-cancer",
+					"94": "Centre de transfusion sanguine",
+					"95": "Répart. Distrib. Fab. Exploit. Import Médicaments et Dispositifs Médicaux",
+					"96": "Incendies et secours",
+					"97": "Entreprises industrielles et tertiaires hors industries pharmaceutiques",
+					"98": "Entité d'un TOM",
+					"99": "Fab. Exploit. Import. Médicaments et Dispositifs Médicaux"
+				}
+			},
+			"2.5": {
+				"title": "Type d'identification structure",
+				"values": {
+					"0": "N° cabinet ADELI",
+					"1": "N° FINESS",
+					"2": "N° SIREN",
+					"3": "N° SIRET",
+					"4": "N° Cabinet RPPS"
+				}
+			},
+			"2.13": {
+				"title": "Code conventionnel",
+				"values": {
+					"0": "Non conventionné",
+					"1": "Conventionné",
+					"2": "Conventionné avec dépassement",
+					"3": "Conventionné avec honoraires libres"
+				}
+			},
+			"2.14": {
+				"title": "Code spécialité",
+				"values": {
+					"01": "Médecine générale",
+					"02": "Anesthésie-Réanimation",
+					"03": "Cardiologie",
+					"04": "Chirurgie Générale",
+					"05": "Dermatologie et Vénérologie",
+					"06": "Radiologie",
+					"07": "Gynécologie obstétrique",
+					"08": "Gastro-Entérologie et Hépatologie",
+					"09": "Médecine interne",
+					"10": "Neuro-Chirurgie",
+					"11": "Oto-Rhino-Laryngologie",
+					"12": "Pédiatrie",
+					"13": "Pneumologie",
+					"14": "Rhumatologie",
+					"15": "Ophtalmologie",
+					"16": "Chirurgie urologique",
+					"17": "Neuro-Psychiatrie",
+					"18": "Stomatologie",
+					"19": "Chirurgien dentiste",
+					"20": "Réanimation médicale",
+					"21": "Sage-femme",
+					"22": "Spécialiste en médecine générale avec diplôme",
+					"23": "Spécialiste en médecine générale reconnu par l'Ordre",
+					"24": "Infirmier",
+					"25": "Psychologue",
+					"26": "Masseur Kinésithérapeute",
+					"27": "Pédicure Podologue",
+					"28": "Orthophoniste",
+					"29": "Orthoptiste",
+					"30": "Laboratoire d'analyses médicales",
+					"31": "Rééducation Réadaptation fonctionnelle",
+					"32": "Neurologie",
+					"33": "Psychiatrie",
+					"34": "Gériatrie",
+					"35": "Néphrologie",
+					"36": "Chirurgie Dentaire spécialité O.D.F",
+					"37": "Anatomo-Cyto-Pathologie",
+					"38": "Médecin biologiste",
+					"39": "Laboratoire polyvalent",
+					"40": "Laboratoire d'anatomo-cyto-pathologique",
+					"41": "Chirurgie Orthopédique et Traumatologie",
+					"42": "Endocrinologie et Métabolisme",
+					"43": "Chirurgie infantile",
+					"44": "Chirurgie maxillo-faciale",
+					"45": "Chirurgie maxillo-faciale et stomatologie",
+					"46": "Chirurgie plastique reconstructrice et esthétique",
+					"47": "Chirurgie thoracique et cardio-vasculaire",
+					"48": "Chirurgie vasculaire",
+					"49": "Chirurgie viscérale et digestive",
+					"50": "Pharmacie d'officine",
+					"51": "Pharmacie Mutualiste",
+					"53": "Chirurgien dentiste spécialité C.O.",
+					"54": "Chirurgien dentiste spécialité M.B.D.",
+					"60": "Prestataire de type société",
+					"61": "Prestataire artisan",
+					"62": "Prestataire de type association",
+					"63": "Orthésiste",
+					"64": "Opticien",
+					"65": "Audioprothésiste",
+					"66": "Épithésiste Oculariste",
+					"67": "Podo-orthésiste",
+					"68": "Orthoprothésiste",
+					"69": "Chirurgie orale",
+					"70": "Gynécologie médicale",
+					"71": "Hématologie",
+					"72": "Médecine nucléaire",
+					"73": "Oncologie médicale",
+					"74": "Oncologie radiothérapique",
+					"75": "Psychiatrie de l'enfant et de l'adolescent",
+					"76": "Radiothérapie",
+					"77": "Obstétrique",
+					"78": "Génétique médicale",
+					"79": "Obstétrique et Gynécologie médicale",
+					"80": "Santé publique et médecine sociale",
+					"81": "Médecine des Maladies infectieuses et tropicales",
+					"82": "Médecine légale et expertises médicales",
+					"83": "Médecine d'urgence",
+					"84": "Médecine vasculaire",
+					"85": "Allergologie",
+					"86": "Infirmier exerçant en Pratiques Avancées (IPA)"
+				}
+			},
+			"2.15/auxiliaire": {
+				"title": "Code zone tarifaire - Auxiliaires médicaux (spécialités 26, 27, 28 et 29)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"20": "Zone B - Lyon, Marseille",
+					"30": "Zone C - Autres départements et localités",
+					"40": "Zone A - Paris, RP, Lyon et Marseille",
+					"50": "Zone B - Agglomération +100.000 hab",
+					"60": "Zone C - Autres départements et localités"
+				}
+			},
+			"2.15/biologiste": {
+				"title": "Code zone tarifaire - Directeurs de laboratoire médecin (spécialité 38)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"11": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"22": "Zone B - Lyon, Marseille",
+					"23": "Zone B - Agglomération +300.000 hab",
+					"24": "Zone B - Agglomération +100.000 hab",
+					"25": "Zone B - Autres départements et localités",
+					"32": "Zone B - Paris, Lyon, Marseille",
+					"33": "Zone B - Agglomération +300.000 hab",
+					"34": "Zone B - Agglomération +100.000 hab",
+					"35": "Zone B - Autres départements et localités",
+					"40": "Zone A - Paris, RP, Lyon et Marseille",
+					"50": "Zone B - Agglomération +100.000 hab",
+					"60": "Zone C - Autres départements et localités",
+					"81": "Zone A - Paris",
+					"82": "Zone B - Lyon, Marseille",
+					"83": "Zone B - Agglomération +300.000 hab",
+					"84": "Zone B - Agglomération +100.000 hab",
+					"85": "Zone B - Autres départements et localités"
+				}
+			},
+			"2.15/dentiste": {
+				"title": "Code zone tarifaire - Chirurgiens-dentistes (spécialité 19)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"40": "Zone A - Paris et RP",
+					"50": "Zone B - Lyon, Marseille",
+					"60": "Zone C - Autres départements et localités"
+				}
+			},
+			"2.15/infirmier": {
+				"title": "Code zone tarifaire - Infirmiers (spécialité 24)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"40": "Zone A - Paris, RP, Lyon et Marseille",
+					"50": "Zone B - Agglomération +100.000 hab",
+					"60": "Zone C - Autres départements et localités"
+				}
+			},
+			"2.15/laboratoire": {
+				"title": "Code zone tarifaire - Laboratoires (spécialités 30, 39 et 40)",
+				"values": {
+					"11": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"22": "Zone B - Lyon et Marseille",
+					"23": "Zone B - Agglomération +300.000 habitants",
+					"24": "Zone B - Agglomération +100.000 habitants",
+					"25": "Zone B - Autres départements et localités",
+					"40": "Zone A - Paris, RP, Lyon et Marseille",
+					"50": "Zone B - Agglomération +100.000 hab",
+					"60": "Zone C - Autres départements et localités"
+				}
+			},
+			"2.15/pharmacien": {
+				"title": "Code zone tarifaire - Pharmaciens (spécialités 50 et 51)",
+				"values": {
+					"10": "Conventionné",
+					"40": "Non conventionné"
+				}
+			},
+			"2.15/prescripteur": {
+				"title": "Code zone tarifaire - Prescripteurs (sauf spécialités 19, 21 et 38)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"11": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"22": "Zone B - Lyon, Marseille",
+					"23": "Zone B - Agglomération +300.000 hab",
+					"24": "Zone B - Agglomération +100.000 hab",
+					"25": "Zone B - Agglomération +50.000 hab",
+					"30": "Zone B - Autres départements et localités",
+					"31": "Zone A - Paris",
+					"32": "Zone B - Lyon, Marseille",
+					"33": "Zone B - Agglomération +300.000 hab",
+					"34": "Zone B - Agglomération +100.000 hab",
+					"35": "Zone B - Agglomération +50.000 hab",
+					"40": "Zone A - Paris et RP",
+					"50": "Zone B - Lyon, Marseille",
+					"60": "Zone C - Agglomération +100.000 hab",
+					"70": "Zone D - Autres départements et localités",
+					"80": "Zone B - Autres départements et localités",
+					"81": "Zone A - Paris",
+					"82": "Zone B - Lyon, Marseille",
+					"83": "Zone B - Agglomération +300.000 hab",
+					"84": "Zone B - Agglomération +100.000 hab",
+					"85": "Zone B - Agglomération +50.000 hab"
+				}
+			},
+			"2.15/sage_femme": {
+				"title": "Code zone tarifaire - Sages-femmes (spécialité 21)",
+				"values": {
+					"10": "Zone A - Paris et RP",
+					"20": "Zone B - Autres départements et localités",
+					"40": "Zone A - Paris, RP, Lyon et Marseille",
+					"50": "Zone B - Autres départements et localités"
+				}
+			},
+			"2.16": {
+				"title": "Code zone IK",
+				"values": {
+					"00": "Pas d'indemnité kilométrique",
+					"01": "Indemnités kilométriques plaine",
+					"02": "Indemnités kilométriques montagne"
+				}
+			},
+			"2.17": {
+				"title": "Code agrément 1",
+				"values": {
+					"0": "Pas d'agrément radio",
+					"1": "Agrément D ou agrément DDASS",
+					"2": "Agrément A, B, C, E et F",
+					"3": "Agrément G, H et J",
+					"4": "Agrément K",
+					"5": "Agrément L",
+					"6": "Agrément M"
+				}
+			},
+			"2.20": {
+				"title": "Habilitation à signer une Facture",
+				"values": {
+					"0": "Non",
+					"1": "Oui"
+				}
+			},
+			"2.21": {
+				"title": "Habilitation à signer un lot",
+				"values": {
+					"0": "Non",
+					"1": "Oui"
+				}
+			},
+			"8.6": {
+				"title": "Type émetteur fichier",
+				"values": {
+					"TP": "Professionnel de Santé hors établissement",
+					"TE": "Etablissement ou Centre de Soin",
+					"SI": "Autre : Société Civile Professionnelle ou Société Civile de Moyens"
+				}
+			},
+			"12.5": {
+				"title": "Application",
+				"values": {
+					"TO": "Flux transitant par un OCT",
+					"TR": "Autres cas"
+				}
+			},
+			"13.1": {
+				"title": "Syntaxe utilisée",
+				"values": {
+					"B": "Syntaxe B2"
+				}
+			},
+			"13.2": {
+				"title": "Type émetteur lot",
+				"values": {
+					"2": "N° Assurance Maladie"
+				}
+			},
+			"13.6": {
+				"title": "Type de flux",
+				"values": {
+					"T": "Flux de test",
+					"D": "Flux de démonstration",
+					"R": "Flux réel"
+				}
+			},
+			"13.7": {
+				"title": "En-tête champ sujet message FSE (ver. CDC)",
+				"values": {
+					"SV131000": "Flux élaboré par PDT 1.31 ou TLA 1.31",
+					"SV140000": "Flux élaboré par PDT 1.40",
+					"SV140100": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40",
+					"SV140200": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40-V2 ayant intégré l'addendum Réforme",
+					"SV140400": "Flux élaboré par PDT 1.40 ayant intégré l'addendum Pharmaciens",
+					"SV140600": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 6 Fournisseurs et SMG",
+					"SV140610": "Flux élaboré par PDT 1.40 ayant intégré la facturation par ordres transparents",
+					"SV140700": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 7",
+					"SV140800": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 8"
+				}
+			},
+			"14.1": {
+				"alias": "8.6",
+				"title": "Type émetteur fichier"
+			},
+			"16.1": {
+				"title": "Rang du lot",
+				"values": {
+					"4": "Lot courant (ni le premier ni le dernier de la série)",
+					"5": "Premier lot de la série de lots à formater",
+					"6": "Dernier lot à formater dans la série de lots",
+					"7": "Lot unique à formater (série composée de ce seul lot)"
+				}
+			},
+			"16.2": {
+				"alias": "2.5",
+				"title": "Type d'identification structure"
+			},
+			"65.4": {
+				"title": "Type fonctionnel du TLA",
+				"values": {
+					"01": "TLA Prescripteurs",
+					"02": "TLA Auxiliaires Médicaux",
+					"03": "TLA Prescripteurs / Auxiliaires Médicaux",
+					"04": "TLA Pharmaciens",
+					"05": "TLA réduits"
+				}
+			},
+			"67.2": {
+				"title": "Type de carte dans le lecteur",
+				"values": {
+					"00": "Pas de carte détectée",
+					"01": "Carte Vitale1 ou Vitale2",
+					"02": "Carte CPS",
+					"04": "La carte n'est ni de type CPS ni du type Vitale",
+					"05": "Information non disponible"
+				}
+			},
+			"72.5": {
+				"title": "Code régime",
+				"values": {
+					"00": "Carte de test GIE SESAM-Vitale",
+					"01": "Régime général ; La Mutuelle Des Étudiants - LMDE ; Caisse de Sécurité Sociale de Mayotte",
+					"02": "Régime agricole - MSA",
+					"03": "Régime Social des Indépendants - RSI",
+					"04": "Caisse de Prévoyance et de Retraite du Personnel de la SNCF - CPRPSNCF",
+					"05": "Caisse de Coordination des Assurances Sociales de la RATP - CCAS RATP",
+					"06": "Établissement National des Invalides de la Marine - ENIM",
+					"07": "Caisse Autonome Nationale de la Sécurité Sociale des Mines - CANSSM",
+					"08": "CNMSS",
+					"10": "Caisse de Retraite et de Prévoyance des Clercs et Employés de Notaire - CRPCEN",
+					"14": "Régime de l'Assemblée Nationale",
+					"15": "Régime du Sénat",
+					"16": "Régime du Port Autonome de Bordeaux",
+					"17": "Caisse des Français à l'Étranger - CFE",
+					"80": "Ministère des anciens combattants",
+					"90": "Caisse d'Assurance Vieillesse, Invalidité et Maladie des Cultes - CAVIMAC",
+					"91": "Mutuelle Générale de l'Éducation Nationale - MGEN",
+					"92": "La Mutuelle Générale - LMG",
+					"93": "Mutuelle Générale de la Police - MGP",
+					"94": "MFPS-SOLSANTIS",
+					"95": "Mutuelle Nationale des Hospitaliers - MNH",
+					"96": "Harmonie Fonction Publique - HFP",
+					"99": "Section Locale Mutualiste ; Mutuelle de la Police et des Préfectures - INTERIALE ; Caisse d'Assurance Maladie des Industries Électriques et Gazières - CAMIEG"
+				}
+			},
+			"88.6": {
+				"alias": "8.6",
+				"title": "Type émetteur fichier"
+			},
+			"93.6": {
+				"alias": "13.6",
+				"title": "Type de flux"
+			},
+			"93.7": {
+				"title": "En-tête champ sujet message DRE (ver. CDC)",
+				"values": {
+					"DR140000": "Flux élaboré par PDT 1.40",
+					"DR140100": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40",
+					"DR140200": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40-V2 ayant intégré l'addendum Réforme",
+					"DR140400": "Flux élaboré par PDT 1.40 ayant intégré l'addendum Pharmaciens",
+					"DR140600": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 6 Fournisseurs et SMG",
+					"DR140610": "Flux élaboré par PDT 1.40 ayant intégré la facturation par ordres transparents",
+					"DR140700": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 7",
+					"DR140800": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 8"
+				}
+			},
+			"94.1": {
+				"alias": "8.6",
+				"title": "Type émetteur fichier"
+			},
+			"101.1": {
+				"title": "Type de carte Vitale",
+				"values": {
+					"R": "Carte Vitale réelle",
+					"T": "Carte Vitale de test",
+					"D": "Carte Vitale de démonstration"
+				}
+			},
+			"101.7": {
+				"title": "Type d'identification du porteur de la carte",
+				"values": {
+					"A": "Le n° national d'immatriculation est celui de l'assuré",
+					"B": "Le n° national d'immatriculation est celui de l'ayant-droit"
+				}
+			},
+			"101.10": {
+				"alias": "72.5",
+				"title": "Code régime"
+			},
+			"101.13": {
+				"title": "Code gestion",
+				"values": {
+					"00": "Valeur non significative",
+					"A1": "Salariés assurés obligatoires",
+					"A2": "Exploitants assurés obligatoires",
+					"A3": "Salariés assurés volontaires",
+					"A4": "Exploitants assurés volontaires",
+					"A5": "Assurés personnels",
+					"N1": "Régime obligatoire",
+					"N2": "Gratuit",
+					"N3": "Biologistes",
+					"N5": "Assurés volontaires",
+					"N6": "CEE",
+					"04": "SNCF",
+					"T1": "Agents actifs",
+					"M1": "Agents actifs",
+					"M2": "Agents invalides et pensionnés",
+					"10": "Régime général",
+					"11": "Régime général assurés retraités",
+					"12": "Régime général assurés non cotisants",
+					"13": "Invalides de guerre",
+					"18": "Adultes handicapés",
+					"20": "Régime général partiel",
+					"23": "Fonctionnaires ouvriers de l'état",
+					"24": "EDF-GDF",
+					"25": "Etudiants",
+					"29": "Collectivités locales",
+					"34": "Artistes auteurs",
+					"40": "Assurés volontaires",
+					"70": "Conventions internationales (CEE et conventions bilatérales)",
+					"85": "Assurés personnels",
+					"86": "AVIP (Assuré Volontaire Inv. Parental)",
+					"87": "RMI (Revenu Minimum d'Insertion)",
+					"89": "Assurés bénéficiaires de la Couverture Maladie Universelle",
+					"90": "Praticiens sauf biologistes"
+				}
+			},
+			"102.1": {
+				"title": "Code service AMO Famille",
+				"values": {
+					"00": "Pas de service AMO Famille"
+				}
+			},
+			"104.13": {
+				"title": "Rang de naissance",
+				"values": {
+					"1": "Pas de jumeau ou premier jumeau ou premier triplet",
+					"2": "Deuxième jumeau ou deuxième triplet",
+					"3": "Troisième triplet",
+					"4": "Rang de naissance 4",
+					"5": "Rang de naissance 5",
+					"6": "Rang de naissance 6",
+					"7": "Rang de naissance 7",
+					"8": "Rang de naissance 8",
+					"9": "Rang de naissance 9"
+				}
+			},
+			"104.14": {
+				"title": "Qualité",
+				"values": {
+					"00": "Assuré",
+					"01": "Ascendant, descendant, collatéraux ascendants",
+					"02": "Conjoint",
+					"03": "Conjoint divorcé",
+					"04": "Concubin",
+					"05": "Conjoint séparé",
+					"06": "Enfant",
+					"08": "Conjoint veuf",
+					"09": "Autre ayant-droit"
+				}
+			},
+			"104.15": {
+				"title": "Code service AMO bénéficiaire",
+				"values": {
+					"00": "Le bénéficiaire n'a pas de service AMO spécifique",
+					"01": "Le bénéficiaire a une CMU complémentaire gérée par une AMO",
+					"02": "Le bénéficiaire a une CMU complémentaire gérée par une AMC en convention ou en délégation avec une AMO",
+					"03": "Le bénéficiaire a une CMU complémentaire gérée par une AMC",
+					"10": "Le bénéficiaire est sortant de CMU complémentaire",
+					"11": "Le bénéficiaire bénéficie du dispositif ACS TP Social AMO",
+					"12": "Le bénéficiaire bénéficie du dispositif TPi ACS A",
+					"13": "Le bénéficiaire bénéficie du dispositif TPi ACS B",
+					"14": "Le bénéficiaire bénéficie du dispositif TPi ACS C"
+				}
+			},
+			"104.18/1": {
+				"title": "Code existence d'une déclaration de médecin traitant (groupe 104, champ 18, 1er octet)",
+				"values": {
+					"0": "Le bénéficiaire a déclaré un médecin traitant",
+					"1": "Le bénéficiaire n'a pas déclaré de médecin traitant ou n'est pas concerné par le médecin traitant"
+				}
+			},
+			"107.3": {
+				"title": "Indicateur de traitement Mutuelle",
+				"values": {
+					"00": "Pas de tiers-payant complémentaire autorisé",
+					"01": "Tiers-payant complémentaire autorisé selon accord entre PS et AMC",
+					"02": "Tiers-payant complémentaire autorisé selon réglementation",
+					"62": "Bénéficiaire de la CMU Tiers payant réglementaire. Pas d'éclatement possible",
+					"71": "Bénéficiaire sortant de CMU complémentaire. Pas d'éclatement possible"
+				}
+			},
+			"107.4": {
+				"title": "Type de services associés",
+				"values": {
+					"1": "Numéro téléphonique",
+					"2": "Code Minitel",
+					"3": "Adresse Transpac",
+					"4": "Adresse Internet",
+					"5": "Texte libre",
+					"6": "Informations structurées à afficher",
+					"7": "Informations structurées à traiter",
+					"R": "Valeur réservée à l'usage de la carte"
+				}
+			},
+			"107.6": {
+				"title": "Code aiguillage STS",
+				"values": {
+					"4": "Service Tarification FFSA",
+					"8": "Service Tarification CTIP",
+					"M": "Service Tarification FNMF",
+					"R": "Service Tarification A8"
+				}
+			},
+			"109.4": {
+				"title": "Indicateur de traitement AMC",
+				"values": {
+					"00": "Pas de DRE possible, pas de flux de rectification possible entre AMO et AMC",
+					"12": "DRE possible en HTP, pas de flux de rectification possible entre AMO et AMC",
+					"13": "DRE possible en HTP, flux de rectification possible entre AMO et AMC",
+					"22": "DRE possible en TP, pas de flux de rectification possible entre AMO et AMC",
+					"23": "DRE possible en TP, flux de rectification possible entre AMO et AMC",
+					"32": "DRE possible en TP et HTP, pas de flux de rectification possible entre AMO et AMC",
+					"33": "DRE possible en TP et HTP, flux de rectification possible entre AMO et AMC",
+					"60": "Bénéficiaire CMU complémentaire, pas de DRE possible, pas de flux de rectification possible entre AMO et AMC",
+					"62": "Bénéficiaire CMU complémentaire, DRE possible, pas de flux de rectification possible entre AMO et AMC",
+					"63": "Bénéficiaire CMU complémentaire, DRE possible, flux de rectification possible entre AMO et AMC",
+					"72": "Bénéficiaire sortant de CMU complémentaire, DRE possible, pas de flux de rectification possible entre AMO et AMC",
+					"73": "Bénéficiaire sortant de CMU complémentaire, DRE possible, flux de rectification possible entre AMO et AMC"
+				}
+			},
+			"109.10": {
+				"alias": "107.6",
+				"title": "Code aiguillage STS"
+			},
+			"109.11": {
+				"alias": "107.4",
+				"title": "Type de services associés"
+			},
+			"110.2": {
+				"title": "Type contexte de facturation",
+				"values": {
+					"ML": "Nature d'assurance maladie",
+					"MT": "Nature d'assurance maternité",
+					"AT": "Nature d'assurance accident du travail",
+					"SG": "Nature d'assurance soins médicaux gratuits"
+				}
+			},
+			"1110.2": {
+				"title": "Nature d'opération",
+				"values": {
+					"1": "Normale"
+				}
+			},
+			"1120.5": {
+				"alias": "2.13",
+				"title": "Code conventionnel"
+			},
+			"1120.6": {
+				"alias": "2.14",
+				"title": "Code spécialité"
+			},
+			"1120.7/auxiliaire": {
+				"alias": "2.15/auxiliaire",
+				"title": "Code zone tarifaire - Auxiliaires médicaux (spécialités 26, 27, 28 et 29)"
+			},
+			"1120.7/biologiste": {
+				"alias": "2.15/biologiste",
+				"title": "Code zone tarifaire - Directeurs de laboratoire médecin (spécialité 38)"
+			},
+			"1120.7/dentiste": {
+				"alias": "2.15/dentiste",
+				"title": "Code zone tarifaire - Chirurgiens-dentistes (spécialité 19)"
+			},
+			"1120.7/infirmier": {
+				"alias": "2.15/infirmier",
+				"title": "Code zone tarifaire - Infirmiers (spécialité 24)"
+			},
+			"1120.7/laboratoire": {
+				"alias": "2.15/laboratoire",
+				"title": "Code zone tarifaire - Laboratoires (spécialités 30, 39 et 40)"
+			},
+			"1120.7/pharmacien": {
+				"alias": "2.15/pharmacien",
+				"title": "Code zone tarifaire - Pharmaciens (spécialités 50 et 51)"
+			},
+			"1120.7/prescripteur": {
+				"alias": "2.15/prescripteur",
+				"title": "Code zone tarifaire - Prescripteurs (sauf spécialités 19, 21 et 38)"
+			},
+			"1120.7/sage_femme": {
+				"alias": "2.15/sage_femme",
+				"title": "Code zone tarifaire - Sages-femmes (spécialité 21)"
+			},
+			"1120.8": {
+				"alias": "2.16",
+				"title": "Code zone IK"
+			},
+			"1120.9": {
+				"alias": "2.17",
+				"title": "Code agrément 1"
+			},
+			"1120.12": {
+				"title": "Condition d'exercice",
+				"values": {
+					"L": "Libéral",
+					"S": "Salarié",
+					"B": "Bénévole"
+				}
+			},
+			"1120.15": {
+				"title": "Famille du PS",
+				"values": {
+					"AM": "Auxiliaires Médicaux",
+					"FR": "Fournisseurs",
+					"LB": "Laboratoires d'analyses de biologie médicale",
+					"PH": "Pharmaciens",
+					"PR": "Prescripteurs"
+				}
+			},
+			"1120.16": {
+				"title": "Top centre de santé",
+				"values": {
+					"O": "La famille de spécialité du PS est celle des centres de santé",
+					"N": "La famille de spécialité du PS est autre que celle des centres de santé"
+				}
+			},
+			"1120.17": {
+				"title": "Code Norme d'échange",
+				"values": {
+					"CS": "Toute famille de PS exerçant en centre de santé hormis les pharmaciens et les fournisseurs",
+					"ER": "Médecin, chirurgien-dentiste, sage-femme",
+					"FR": "Fournisseur",
+					"IF": "Infirmier",
+					"LB": "Laboratoire d'analyses de biologie médicale",
+					"MK": "Masseur-kinésithérapeute",
+					"OO": "Orthophoniste",
+					"OY": "Orthoptiste",
+					"PE": "Pédicure podologue",
+					"PH": "Pharmacien"
+				}
+			},
+			"1130.5": {
+				"alias": "104.13",
+				"title": "Rang de naissance"
+			},
+			"1130.6": {
+				"alias": "104.14",
+				"title": "Qualité"
+			},
+			"1130.9": {
+				"title": "Code de présentation du carnet médical",
+				"values": {
+					"N": "Carnet non présenté",
+					"O": "Carnet présenté"
+				}
+			},
+			"1140.1": {
+				"alias": "2.5",
+				"title": "Type d'identification structure"
+			},
+			"1150.5": {
+				"title": "Indicateur de signature",
+				"values": {
+					"2": "Facture signée par le PS remplaçant"
+				}
+			},
+			"1180.7": {
+				"title": "Option de coordination",
+				"values": {
+					"O": "Le PS a opté pour l'option de coordination",
+					"": "Autres cas"
+				}
+			},
+			"1213.3": {
+				"alias": "2.14",
+				"title": "Code spécialité du PS salarié"
+			},
+			"1214.3": {
+				"alias": "2.14",
+				"title": "Code spécialité du PS bénévole"
+			},
+			"1230.1": {
+				"title": "Origine de la prescription",
+				"values": {
+					"T": "Médecin traitant",
+					"O": "Médecin correspondant",
+					"P": "Autre situation du parcours de soins",
+					"S": "Hors parcours de soins",
+					"A": "Renouvellement Adapté (optique)",
+					"I": "Renouvellement à l'Identique de la prescription Initiale (optique)"
+				}
+			},
+			"1310.1": {
+				"alias": "72.5",
+				"title": "Code régime"
+			},
+			"1321.1": {
+				"title": "Type de contrat",
+				"default": "Autres cas : transmission directe à l'AMO",
+				"values": {
+					"89": "Bénéficiaire CMU complémentaire : transmission à l'AMO",
+					"99": "Eclatement des flux par un OCT"
+				}
+			},
+			"1321.7": {
+				"title": "Code application",
+				"values": {
+					"99": "Structure DRE (utilisée par SANTE-PHARMA pour un organisme ayant assuré sa migration de codification)"
+				}
+			},
+			"1321.10": {
+				"alias": "109.4",
+				"title": "Indicateur de traitement AMC"
+			},
+			"1410.1": {
+				"title": "Cadre de remboursement",
+				"values": {
+					"1": "Pas de tiers-payant",
+					"2": "Tiers-payant sur la part obligatoire seulement",
+					"3": "Tiers-payant sur la part obligatoire et la part complémentaire dans le cadre d'une convention de gestion",
+					"4": "Tiers-payant sur la part complémentaire dans le cadre d'une convention de gestion, la part obligatoire n'étant pas à rembourser",
+					"5": "Tiers payant intégral pour le compte des régimes SNCF, RATP ou Mines"
+				}
+			},
+			"1410.2": {
+				"title": "Décision avance de frais",
+				"values": {
+					"O": "Oui",
+					"N": "Non"
+				}
+			},
+			"1420.1": {
+				"title": "Nature de la pièce justificative pour l'AMO",
+				"values": {
+					"0": "L'assuré n'a présenté aucune pièce justificative",
+					"1": "L'assuré a présenté un bulletin de salaire, une attestation de droits, une prise en charge pour l'AME, une attestation de bénéficiaire CMU-C, etc.",
+					"2": "L'assuré a présenté sa Carte d'assuré social ou le Professionnel de Santé a consulté le fichier patient par télématique",
+					"4": "L'assuré a présenté sa carte Vitale"
+				}
+			},
+			"1450.1": {
+				"title": "Identifiant du module STS",
+				"values": {
+					"4": "Module de tarification FFSA",
+					"8": "Module de tarification CTIP",
+					"M": "Module de tarification FNMF",
+					"R": "Module de tarification A8",
+					"U": "Module de tarification CMU"
+				}
+			},
+			"1511.2": {
+				"title": "Indicateur régime Alsace - Moselle",
+				"values": {
+					"O": "Régime local Alsace Moselle",
+					"N": "Pas de régime local Alsace-Moselle"
+				}
+			},
+			"1610.3": {
+				"title": "Lieu d'exécution",
+				"values": {
+					"0": "Lieu d'exercice du PS",
+					"1": "Domicile du patient"
+				}
+			},
+			"1610.5": {
+				"title": "Code complément prestation",
+				"values": {
+					"F": "Dimanche et jour férié",
+					"N": "Nuit",
+					"U": "Urgence"
+				}
+			},
+			"1610.7": {
+				"title": "Qualificatif de la dépense",
+				"values": {
+					"D": "Entente directe, réservée aux stomatologues et chirurgiens dentistes",
+					"E": "Exigence particulière du malade",
+					"F": "Déplacement non prescrit",
+					"G": "Acte gratuit",
+					"N": "Acte à ne pas rembourser en AMO",
+					"A": "Dépassement Autorisé",
+					"B": "Dépassement Autorisé et entente directe",
+					"L": "Prestation soumise à un accord de prise en charge SMG"
+				}
+			},
+			"1620.11": {
+				"alias": "1610.7",
+				"title": "Qualificatif de la dépense (IFD)"
+			},
+			"1630.11": {
+				"alias": "1610.7",
+				"title": "Qualificatif de la dépense (IK)"
+			},
+			"1730.3": {
+				"title": "Type prestation",
+				"values": {
+					"A": "Achat",
+					"E": "Entretien",
+					"L": "Location",
+					"P": "Frais de port",
+					"R": "Réparation",
+					"S": "Service",
+					"V": "Livraison"
+				}
+			},
+			"1740.2": {
+				"title": "Type de code CIP du médicament délivré",
+				"values": {
+					"A": "Code CIP du médicament allopathique sur 7 caractères",
+					"B": "Code CIP du médicament sur 13 caractères",
+					"6": "Code CIP du médicament homéopathique sur 7 caractères «Petit labo.»",
+					"7": "Code CIP du médicament homéopathique sur 7 caractères «Grand labo.»"
+				}
+			},
+			"1740.6": {
+				"title": "Indicateur du médicament délivré",
+				"values": {
+					"0": "Médicament n'appartenant pas à un groupe générique",
+					"1": "Médicament générique non soumis à TFR",
+					"4": "Référent du groupe générique non soumis à TFR",
+					"5": "Référent du groupe générique soumis à TFR",
+					"7": "Générique soumis à TFR"
+				}
+			},
+			"1740.7": {
+				"title": "Indicateur de substitution",
+				"values": {
+					"": "Pas de substitution",
+					"N": "Refus de substitution",
+					"U": "Substitution pour Urgence ou Accord du médecin"
+				}
+			},
+			"1740.8": {
+				"title": "Top déconditionnement",
+				"values": {
+					"D": "Le médicament est déconditionné",
+					"": "Pas de déconditionnement"
+				}
+			},
+			"1740.12": {
+				"title": "Mode de prescription",
+				"values": {
+					"": "Non renseigné",
+					"M": "Mention du médecin sur la prescription «non substituable»"
+				}
+			},
+			"1740.13": {
+				"alias": "1740.2",
+				"title": "Type de code CIP du médicament prescrit"
+			},
+			"1741.5": {
+				"title": "Conditionnement déconditionné",
+				"values": {
+					"": "Pas de déconditionnement",
+					"D": "Un des conditionnements du lot est déconditionné (n'est pas délivré dans sa totalité)"
+				}
+			},
+			"1820.2": {
+				"title": "Code justification d'exonération du ticket modérateur",
+				"values": {
+					"0": "Pas d'exonération",
+					"3": "Soins particuliers exonérés",
+					"4": "Soins relatifs aux affections liste, hors liste ou multiples (ALD)",
+					"5": "Assuré ou bénéficiaire exonéré (C.A.S.)",
+					"6": "Exonération régimes spéciaux (Service médical SNCF, régime des Mines)",
+					"7": "Soins dispensés en risque maladie et exonérés dans le cadre d'un dispositif de prévention",
+					"8": "Réservé Régime Général",
+					"9": "FNS",
+					"C": "Soin exonéré en codage CCAM du fait de la nature de l'acte, ou du dépassement du seuil"
+				}
+			},
+			"1830.2": {
+				"title": "Discipline de prestation",
+				"values": {
+					"035": "Scanner",
+					"753": "IRM"
+				}
+			},
+			"1830.3": {
+				"title": "Mode de traitement",
+				"values": {
+					"19": "Actes d'imagerie médicale"
+				}
+			},
+			"1840.2": {
+				"title": "Code accord entente préalable",
+				"values": {
+					"0": "Pas de réponse de la caisse dans le délai réglementaire",
+					"4": "Réponse favorable",
+					"5": "Notion d'urgence",
+					"9": "Acte non soumis à accord préalable"
+				}
+			},
+			"1870.4": {
+				"alias": "2.14",
+				"title": "Code spécialité de l'exécutant"
+			},
+			"1870.5/auxiliaire": {
+				"alias": "2.15/auxiliaire",
+				"title": "Code zone tarifaire de l'exécutant - Auxiliaires médicaux (spécialités 26, 27, 28 et 29)"
+			},
+			"1870.5/biologiste": {
+				"alias": "2.15/biologiste",
+				"title": "Code zone tarifaire de l'exécutant - Directeurs de laboratoire médecin (spécialité 38)"
+			},
+			"1870.5/dentiste": {
+				"alias": "2.15/dentiste",
+				"title": "Code zone tarifaire de l'exécutant - Chirurgiens-dentistes (spécialité 19)"
+			},
+			"1870.5/infirmier": {
+				"alias": "2.15/infirmier",
+				"title": "Code zone tarifaire de l'exécutant - Infirmiers (spécialité 24)"
+			},
+			"1870.5/laboratoire": {
+				"alias": "2.15/laboratoire",
+				"title": "Code zone tarifaire de l'exécutant - Laboratoires (spécialités 30, 39 et 40)"
+			},
+			"1870.5/pharmacien": {
+				"alias": "2.15/pharmacien",
+				"title": "Code zone tarifaire de l'exécutant - Pharmaciens (spécialités 50 et 51)"
+			},
+			"1870.5/prescripteur": {
+				"alias": "2.15/prescripteur",
+				"title": "Code zone tarifaire de l'exécutant - Prescripteurs (sauf spécialités 19, 21 et 38)"
+			},
+			"1870.5/sage_femme": {
+				"alias": "2.15/sage_femme",
+				"title": "Code zone tarifaire de l'exécutant - Sages-femmes (spécialité 21)"
+			},
+			"1870.6": {
+				"alias": "1120.12",
+				"title": "Condition d'exercice de l'exécutant"
+			},
+			"1870.7": {
+				"alias": "2.13",
+				"title": "Code conventionnel de l'exécutant"
+			},
+			"2100.11": {
+				"title": "Code remboursement exceptionnel",
+				"values": {
+					"O": "Acte remboursable selon circonstances, remboursement demandé par le PS",
+					"N": "Acte remboursable selon circonstances, remboursement non demandé par le PS",
+					"": "Acte non remboursable selon circonstances"
+				}
+			},
+			"3200.1": {
+				"alias": "2.14",
+				"title": "Code spécialité de l'exécutant"
+			},
+			"3220.1": {
+				"alias": "2.14",
+				"title": "Code spécialité de l'exécutant"
+			},
+			"3230.1": {
+				"title": "Nature d'assurance",
+				"values": {
+					"AS": "Assurance Maladie",
+					"MA": "Maternité",
+					"AT": "Accident du Travail",
+					"PM": "Prévention Maladie",
+					"SG": "Soins médicaux Gratuits"
+				}
+			},
+			"3240.1": {
+				"alias": "2.17",
+				"title": "Code agrément 1"
+			},
+			"3301.2": {
+				"title": "Top compatibilité de la dent 1",
+				"values": {
+					"O": "Dent compatible avec l'acte",
+					"N": "Dent incompatible avec l'acte"
+				}
+			},
+			"3301.3": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 2"
+			},
+			"3301.4": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 3"
+			},
+			"3301.5": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 4"
+			},
+			"3301.6": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 5"
+			},
+			"3301.7": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 6"
+			},
+			"3301.8": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 7"
+			},
+			"3301.9": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 8"
+			},
+			"3301.10": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 9"
+			},
+			"3301.11": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 10"
+			},
+			"3301.12": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 11"
+			},
+			"3301.13": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 12"
+			},
+			"3301.14": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 13"
+			},
+			"3301.15": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 14"
+			},
+			"3301.16": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 15"
+			},
+			"3301.17": {
+				"alias": "3301.2",
+				"title": "Top compatibilité de la dent 16"
+			},
+			"3311.2": {
+				"title": "Top compatibilité acte CCAM",
+				"values": {
+					"O": "Acte compatible avec tous les autres actes",
+					"N": "Acte incompatible avec un autre acte"
+				}
+			},
+			"3311.3": {
+				"title": "Code diagnostic compatibilité",
+				"values": {
+					"1": "Acte compatible",
+					"2": "Acte appartenant à la même procédure qu'un autre, mais pouvant être associé",
+					"3": "Acte appartenant à la même procédure qu'un autre",
+					"4": "Acte incompatible médicalement avec un autre"
+				}
+			},
+			"3321.3": {
+				"title": "Type d'association",
+				"values": {
+					"P": "Association non dentaire prévue",
+					"N": "Association non dentaire non prévue",
+					"D": "Association prévue de type dentaire",
+					"E": "Association non prévue de type dentaire"
+				}
+			},
+			"3400.1": {
+				"alias": "2.13",
+				"title": "Code conventionnel de l'exécutant"
+			},
+			"3420.3": {
+				"alias": "1610.3",
+				"title": "Lieu d'exécution"
+			},
+			"3420.13": {
+				"alias": "2100.11",
+				"title": "Code remboursement exceptionnel"
+			},
+			"3430.4": {
+				"title": "Top dispositif de prévention",
+				"values": {
+					"O": "Soins effectués dans le cadre d'un dispositif de prévention",
+					"N": "Soins effectués hors du cadre d'un dispositif de prévention"
+				}
+			},
+			"3431.3": {
+				"alias": "1820.2",
+				"title": "Code justification d'exonération du ticket modérateur"
+			},
+			"3440.4": {
+				"title": "Motif d'exonération de l'acte",
+				"values": {
+					"N": "Soins exonérés pour les nouveaux nés"
+				}
+			},
+			"3441.2": {
+				"title": "Top exonération autres actes",
+				"values": {
+					"O": "L'acte exonère les autres actes de la facture dispensés à la même date",
+					"N": "L'acte n'exonère pas les autres actes de la facture dispensés à la même date"
+				}
+			},
+			"3520.2": {
+				"title": "Niveau de l'erreur",
+				"values": {
+					"O": "Règle outrepassable",
+					"N": "Règle non outrepassable"
+				}
+			},
+			"3700.1": {
+				"title": "Top CMU",
+				"values": {
+					"0": "Pas de CMU",
+					"1": "CMU"
+				}
+			},
+			"3700.2": {
+				"title": "Top médecin référent",
+				"values": {
+					"O": "Médecin référent",
+					"N": "Médecin non référent"
+				}
+			},
+			"3790.2": {
+				"title": "Tops affichage et modification (champs 1+n, 0<n<N+1 : même table pour chacun)",
+				"values": {
+					"O": "Obligatoire : le champ doit être affiché au PS",
+					"F": "Facultatif : le champ peut être affiché et modifié par le PS",
+					"N": "Non : le champ ne doit être ni affiché, ni modifié par le PS"
+				}
+			}
+		}
+	},
+	"pdtGroups": {
+		"version": "1.40.14-2.5",
+		"source": "GIE SESAM-Vitale PDT-MR-003, Dictionnaire des données du poste de travail v2.5 (janvier 2022), chapitre 3 - Description des groupes",
+		"groups": {
+			"1": {
+				"title": "Titulaire carte PS",
+				"fields": {
+					"1": ["Type de carte PS", "1 2 CN O"],
+					"2": ["Type d'identification nationale", "1 1 CN O"],
+					"3": ["N° d'identification nationale", "8 30 CE O"],
+					"4": ["Clé du n° d'identification nationale", "1 1 CN O"],
+					"5": ["Code civilité", "1 2 CN O"],
+					"6": ["Nom du PS", "1 27 CE O"],
+					"7": ["Prénom du PS", "1 27 CE O"],
+					"8": ["Catégorie carte PS", "1 1 CA O"]
+				}
+			},
+			"2": {
+				"title": "Situation du PS",
+				"fields": {
+					"1": ["N° logique de la situation de facturation du PS", "1 1 CB O"],
+					"2": ["Mode d'exercice", "1 2 CN F"],
+					"3": ["Statut d'exercice", "1 3 CN F"],
+					"4": ["Secteur d'activité", "1 3 CN F"],
+					"5": ["Type d'identification structure", "1 1 CN F"],
+					"6": ["N° d'identification structure", "1 14 CA F"],
+					"7": ["Clé du n° d'identification structure", "1 1 CN F"],
+					"8": ["Raison sociale structure", "1 40 CE O"],
+					"9": ["N° d'identification de facturation du PS", "8 8 CN O"],
+					"10": ["Clé du n° d'identification de facturation du PS", "1 1 CN O"],
+					"11": ["N° d'identification du PS remplaçant", "8 30 CA F"],
+					"12": ["Clé du n° d'identification du PS remplaçant", "1 1 CN F"],
+					"13": ["Code conventionnel", "1 1 CN O"],
+					"14": ["Code spécialité", "2 2 CN O"],
+					"15": ["Code zone tarifaire", "2 2 CN O"],
+					"16": ["Code zone IK", "2 2 CN O"],
+					"17": ["Code agrément 1", "1 1 CN O"],
+					"18": ["Code agrément 2", "1 1 CN F"],
+					"19": ["Code agrément 3", "1 1 CN F"],
+					"20": ["Habilitation à signer une Facture", "1 1 CN O"],
+					"21": ["Habilitation à signer un lot", "1 1 CN O"]
+				}
+			},
+			"6": {
+				"title": "Caractéristiques lot de FSE",
+				"fields": {
+					"1": ["CRL de FSE", "39 40 CA O"]
+				}
+			},
+			"7": {
+				"title": "PS signataire du lot de FSE",
+				"fields": {
+					"1": ["N° d'identification du PS signataire du lot", "8 8 CN O"],
+					"2": ["Clé du n° d'identification du PS signataire du lot", "1 1 CN O"]
+				}
+			},
+			"8": {
+				"title": "Caractéristiques mise en lot de FSE",
+				"fields": {
+					"1": ["N° d'agrément du Progiciel de Santé", "1 12 CA O"],
+					"2": ["N° d'identification de facturation du PS titulaire", "8 8 CN O"],
+					"3": ["Clé du n° d'identification de facturation du PS titulaire", "1 1 CN O"],
+					"4": ["Nom ou raison sociale du PS titulaire", "1 40 CE O"],
+					"5": ["N° logique de la situation de facturation du PS titulaire", "1 1 CB O"],
+					"6": ["Type émetteur fichier", "1 2 CA O"],
+					"7": ["N° émetteur fichier", "14 14 CN O"],
+					"8": ["Date du lot", "12 12 CD O"],
+					"9": ["Référence du lot de FSE", "1 3 CN O"],
+					"10": ["Nombre de FSE", "1 3 CN O"]
+				}
+			},
+			"9": {
+				"title": "Lot de FSE",
+				"fields": {
+					"1": ["FSE formatées mises bout à bout", "384 ~ CB O"]
+				}
+			},
+			"10": {
+				"title": "Caractéristiques fichier de FSE",
+				"fields": {
+					"1": ["CRF de FSE", "20 30 CA O"]
+				}
+			},
+			"11": {
+				"title": "Lot de FSE",
+				"fields": {
+					"1": ["Lot de FSE", "640 ~ CB O"],
+					"2": ["HMAC Lot de FSE", "32 32 CB O"]
+				}
+			},
+			"12": {
+				"title": "Infos fichier de FSE",
+				"fields": {
+					"1": ["Date du fichier", "12 12 CD O"],
+					"2": ["Nom du fichier", "1 6 CA O"],
+					"3": ["Nombre total de lots dans le fichier", "1 3 CN O"],
+					"4": ["Longueur totale de l'ensemble des lots", "1 7 CN O"],
+					"5": ["Application", "1 2 CA F"],
+					"6": ["Type destinataire", "1 2 CA F"],
+					"7": ["N° du destinataire", "14 14 CN O"]
+				}
+			},
+			"13": {
+				"title": "Identification lot de FSE",
+				"fields": {
+					"1": ["Syntaxe utilisée", "1 1 CA O"],
+					"2": ["Type émetteur lot", "1 1 CN O"],
+					"3": ["Emetteur du lot", "14 14 CN O"],
+					"4": ["Destinataire lot", "14 14 CN O"],
+					"5": ["Référence du lot de FSE", "1 3 CN O"],
+					"6": ["Type de flux", "1 1 CA O"],
+					"7": ["En-tête champ sujet message FSE", "8 8 CA O"]
+				}
+			},
+			"14": {
+				"title": "Caractéristiques émetteur de FSE",
+				"fields": {
+					"1": ["Type émetteur fichier", "1 2 CA O"],
+					"2": ["N° émetteur fichier", "14 14 CN O"],
+					"3": ["Zone de message", "1 37 CA F"]
+				}
+			},
+			"15": {
+				"title": "Caractéristiques Centre de Santé",
+				"fields": {
+					"1": ["Catégorie", "1 3 CA O"],
+					"2": ["Statut juridique", "1 2 CA F"],
+					"3": ["Mode de fixation des tarifs", "1 2 CA F"]
+				}
+			},
+			"16": {
+				"title": "Informations sécurisation lot",
+				"fields": {
+					"1": ["Rang du lot", "1 1 CN O"],
+					"2": ["Type d'identification structure", "1 1 CN O"],
+					"3": ["N° d'identification structure", "1 14 CA O"]
+				}
+			},
+			"20": {
+				"title": "En-tête de fichier de FSE",
+				"fields": {
+					"1": ["En-tête de fichier", "128 128 CA O"]
+				}
+			},
+			"21": {
+				"title": "Fin de fichier de FSE",
+				"fields": {
+					"1": ["Fin de fichier", "128 128 CA O"]
+				}
+			},
+			"25": {
+				"title": "En-tête de fichier de DRE",
+				"fields": {
+					"1": ["En-tête de fichier", "128 128 CA O"]
+				}
+			},
+			"26": {
+				"title": "Fin de fichier de DRE",
+				"fields": {
+					"1": ["Fin de fichier", "128 128 CA O"]
+				}
+			},
+			"30": {
+				"title": "Fichier de retour",
+				"fields": {
+					"1": ["Fichier de retour contenant des ARL", "476 ~ CB O"]
+				}
+			},
+			"31": {
+				"title": "Traduction de l'ARL",
+				"fields": {
+					"1": ["N° de l'ARL", "3 3 CA F"],
+					"2": ["Date de création de l'ARL", "12 12 CD O"],
+					"3": ["Type du n° de l'émetteur de lot", "1 1 CN O"],
+					"4": ["Emetteur du lot", "14 14 CN O"],
+					"5": ["N° du destinataire", "14 14 CN O"],
+					"6": ["Référence du lot (de FSE ou de DRE)", "1 3 CA O"],
+					"7": ["Date du lot", "12 12 CD O"],
+					"8": ["Type du code de traitement du lot", "1 1 CA F"],
+					"9": ["Code de traitement du lot", "1 10 CA F"],
+					"10": ["Libellé du traitement du lot", "1 80 CE F"]
+				}
+			},
+			"51": {
+				"title": "Caractéristiques de l'application",
+				"fields": {
+					"1": ["Type d'application", "1 3 CB O"],
+					"2": ["N° version du logiciel à charger", "4 4 CN O"],
+					"3": ["Données du logiciel", "1 1048576 CB O"]
+				}
+			},
+			"60": {
+				"title": "En-tête configuration",
+				"fields": {
+					"1": ["N° version SSV", "4 4 CN O"],
+					"2": ["N° version du GALSS", "4 4 CN F"],
+					"3": ["N° version du PSS", "4 4 CN F"]
+				}
+			},
+			"61": {
+				"title": "Configuration lecteur",
+				"fields": {
+					"1": ["Nom du constructeur du lecteur", "1 15 CA O"],
+					"2": ["Type du lecteur", "1 30 CA O"],
+					"3": ["N° de série du lecteur", "1 20 CA F"],
+					"4": ["OS lecteur", "1 2 CN O"],
+					"5": ["Nombre de logiciels du lecteur = N (0<N<10)", "1 2 CN O"],
+					"2+4n": ["Nom du logiciel Lecteur n", "1 30 CA O"],
+					"3+4n": ["N° version logiciel Lecteur n", "4 4 CN O"],
+					"4+4n": ["Date et heure du Lecteur n", "12 12 CD F"],
+					"5+4n": ["Checksum logiciel Lecteur n", "4 4 CA F"]
+				}
+			},
+			"64": {
+				"title": "Composant SESAM-Vitale",
+				"fields": {
+					"1": ["Identifiant du composant pour le suivi de parc", "1 3 CN O"],
+					"2": ["Libellé descriptif du composant", "1 80 CA F"],
+					"3": ["N° version du composant", "2 70 CA O"]
+				}
+			},
+			"65": {
+				"title": "Caractéristiques matérielles du TLA",
+				"fields": {
+					"1": ["N° d'identification du TLA", "8 8 CA O"],
+					"2": ["N° version du logiciel TLA installé", "4 4 CN O"],
+					"3": ["N° de série du TLA", "1 20 CN O"],
+					"4": ["Type fonctionnel du TLA", "1 2 CN O"],
+					"5": ["En-tête du numéro FSE", "3 3 CN O"],
+					"6": ["Nombre d'identifications de facturation", "1 2 CN O"]
+				}
+			},
+			"66": {
+				"title": "Données relatives au PS ayant utilisé le TLA",
+				"fields": {
+					"1": ["N° d'identification de facturation du PS titulaire", "8 8 CN O"],
+					"2": ["Clé du n° d'identification de facturation du PS titulaire", "1 1 CN O"],
+					"3": ["Nombre de données bénéficiaires stockées", "1 2 CN O"],
+					"4": ["Nombre de FSE créées sur le TLA", "1 2 CN O"],
+					"5": ["Nombre de FSE PdT", "1 2 CN O"],
+					"6": ["Nombre de FSE PdT sécurisées", "1 2 CN O"],
+					"7": ["Nombre de FSE PdT sécurisées partiellement", "1 2 CN O"],
+					"8": ["Nombre de DRE TLA (RUF)", "1 2 CN O"],
+					"9": ["Nombre de DRE PdT", "1 2 CN O"],
+					"10": ["Nombre de DRE PdT sécurisées", "1 2 CN O"],
+					"11": ["Nombre de DRE PdT sécurisées partiellement", "1 2 CN O"]
+				}
+			},
+			"67": {
+				"title": "Lecteur PCSC",
+				"fields": {
+					"1": ["Nom du lecteur PCSC", "1 256 CA O"],
+					"2": ["Type de carte dans le lecteur", "1 1 CN O"]
+				}
+			},
+			"72": {
+				"title": "Données \"FSE TLA\" déchargées",
+				"fields": {
+					"1": ["FSE B2 sécurisée", "384 ~ CB O"],
+					"2": ["Complément FSE TLA", "27 48 CA O"],
+					"3": ["N° de Facture", "1 9 CN O"],
+					"4": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"],
+					"5": ["Code régime", "2 2 CN O"],
+					"6": ["Caisse gestionnaire", "3 3 CN O"],
+					"7": ["Centre gestionnaire", "4 4 CN O"]
+				}
+			},
+			"73": {
+				"title": "Données FSE inverse",
+				"fields": {
+					"1": ["Complément FSE TLA", "27 48 CA O"],
+					"2": ["Organisme destinataire", "3 3 CN O"],
+					"3": ["FSE B2 sécurisée", "384 ~ CB O"]
+				}
+			},
+			"75": {
+				"title": "Données FSE TLA non chiffrée déchargées",
+				"fields": {
+					"1": ["FSE B2 non chiffrée", "384 ~ CB O"],
+					"2": ["N° de Facture", "9 9 CN O"],
+					"3": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"]
+				}
+			},
+			"86": {
+				"title": "CRL de DRE",
+				"fields": {
+					"1": ["Critères de regroupement en lot de DRE", "71 71 CE O"]
+				}
+			},
+			"87": {
+				"title": "PS signataire du lot de DRE",
+				"fields": {
+					"1": ["N° d'identification du PS signataire du lot", "8 8 CN O"],
+					"2": ["Clé du n° d'identification du PS signataire du lot", "1 1 CN O"]
+				}
+			},
+			"88": {
+				"title": "Caractéristiques du lot de DRE",
+				"fields": {
+					"1": ["N° d'agrément du Progiciel de Santé", "1 12 CA O"],
+					"2": ["N° d'identification de facturation du PS titulaire", "8 8 CN O"],
+					"3": ["Clé du n° d'identification de facturation du PS titulaire", "1 1 CN O"],
+					"4": ["Nom ou raison sociale du PS titulaire", "1 40 CE O"],
+					"5": ["N° logique de la situation de facturation du PS titulaire", "1 1 CB O"],
+					"6": ["Type émetteur fichier", "1 2 CA O"],
+					"7": ["N° émetteur fichier", "14 14 CA O"],
+					"8": ["Date du lot", "12 12 CD O"],
+					"9": ["Référence du lot de DRE", "1 3 CA O"],
+					"10": ["Nombre de DRE", "1 3 CN O"]
+				}
+			},
+			"89": {
+				"title": "Lot de DRE",
+				"fields": {
+					"1": ["DRE formatées mises bout à bout", "768 ~ CB O"]
+				}
+			},
+			"90": {
+				"title": "CRF de DRE",
+				"fields": {
+					"1": ["Critères de regroupement en fichier de DRE", "64 64 CE O"]
+				}
+			},
+			"91": {
+				"title": "Lot de DRE",
+				"fields": {
+					"1": ["Lot de DRE", "1024 ~ CB O"],
+					"2": ["HMAC Lot de DRE", "32 32 CB O"]
+				}
+			},
+			"92": {
+				"title": "Caractéristiques du fichier de DRE",
+				"fields": {
+					"1": ["Date du fichier", "12 12 CD O"],
+					"2": ["Nom du fichier", "1 6 CA O"],
+					"3": ["Nombre total de lots dans le fichier", "1 3 CN O"],
+					"4": ["Longueur totale de l'ensemble des lots", "1 7 CN O"]
+				}
+			},
+			"93": {
+				"title": "Identification du lot de DRE",
+				"fields": {
+					"1": ["Emetteur du lot", "14 14 CN O"],
+					"2": ["N° organisme complémentaire", "1 10 CA O"],
+					"3": ["Référence du lot de DRE", "3 3 CA O"],
+					"4": ["Première partie adresse de routage", "1 20 CE O"],
+					"5": ["Nom de domaine AMC", "1 20 CE O"],
+					"6": ["Type de flux", "1 1 CA O"],
+					"7": ["En-tête champ sujet message DRE", "8 8 CA O"]
+				}
+			},
+			"94": {
+				"title": "Caractéristiques de l'émetteur de la DRE",
+				"fields": {
+					"1": ["Type émetteur fichier", "1 2 CA O"],
+					"2": ["N° émetteur fichier", "14 14 CA O"],
+					"3": ["Zone de message", "1 37 CA F"]
+				}
+			},
+			"101": {
+				"title": "Données Assuré",
+				"fields": {
+					"1": ["Type de carte Vitale", "1 1 CA O"],
+					"2": ["N° de série de la carte Vitale", "1 20 CN O"],
+					"3": ["Date de fin de validité carte Vitale", "12 12 CD F"],
+					"4": ["Données administration carte RUF1", "1 1 CN F"],
+					"5": ["Données administration carte RUF2", "1 24 CA F"],
+					"6": ["Données RUF administration", "1 10 CE F"],
+					"7": ["Type d'identification du porteur de la carte", "1 1 CA O"],
+					"8": ["N° national d'immatriculation : NIR", "13 13 CA O"],
+					"9": ["Clé du NIR", "2 2 CN O"],
+					"10": ["Code régime", "2 2 CN O"],
+					"11": ["Caisse gestionnaire", "3 3 CN O"],
+					"12": ["Centre gestionnaire", "4 4 CN O"],
+					"13": ["Code gestion", "2 2 CA F"],
+					"14": ["Données RUF Famille", "1 55 CE F"]
+				}
+			},
+			"102": {
+				"title": "Service AMO Famille",
+				"fields": {
+					"1": ["Code service AMO Famille", "1 2 CN O"],
+					"2": ["Date de début du service AMO Famille", "12 12 CD F"],
+					"3": ["Date de fin du service AMO Famille", "12 12 CD F"]
+				}
+			},
+			"103": {
+				"title": "Données Accident du Travail",
+				"fields": {
+					"1": ["Organisme gestionnaire du risque AT", "9 9 CN F"],
+					"2": ["Code AT BGDH", "2 2 CA F"],
+					"3": ["Identifiant AT", "1 9 CN F"],
+					"4": ["Organisme gestionnaire AT1", "9 9 CN F"],
+					"5": ["Code AT1 BGDH", "2 2 CA F"],
+					"6": ["Identifiant AT1", "1 9 CN F"],
+					"7": ["Organisme gestionnaire AT2", "9 9 CN F"],
+					"8": ["Code AT2 BGDH", "2 2 CA F"],
+					"9": ["Identifiant AT2", "1 9 CN F"]
+				}
+			},
+			"104": {
+				"title": "Données Bénéficiaire",
+				"fields": {
+					"1": ["Nom usuel du bénéficiaire", "1 27 CE F"],
+					"2": ["Nom de famille du bénéficiaire", "1 27 CE F"],
+					"3": ["Prénom du bénéficiaire", "1 27 CE F"],
+					"4": ["Adresse ligne 1", "1 32 CE F"],
+					"5": ["Adresse ligne 2", "1 32 CE F"],
+					"6": ["Adresse ligne 3", "1 32 CE F"],
+					"7": ["Adresse ligne 4", "1 32 CE F"],
+					"8": ["Adresse ligne 5", "1 32 CE F"],
+					"9": ["NIR certifié", "13 13 CA F"],
+					"10": ["Clé du NIR certifié", "2 2 CN F"],
+					"11": ["Date de certification du NIR", "12 12 CD F"],
+					"12": ["Date de naissance du bénéficiaire", "12 12 CN O"],
+					"13": ["Rang de naissance", "1 1 CN O"],
+					"14": ["Qualité", "1 2 CN O"],
+					"15": ["Code service AMO bénéficiaire", "1 2 CN F"],
+					"16": ["Date de début du service AMO bénéficiaire", "12 12 CD F"],
+					"17": ["Date de fin du Service AMO bénéficiaire", "12 12 CD F"],
+					"18": ["Données RUF AMO bénéficiaire", "1 30 CE F"]
+				}
+			},
+			"105": {
+				"title": "Période de droits AMO",
+				"fields": {
+					"1": ["Date de début droits AMO", "12 12 CD F"],
+					"2": ["Date de fin droits AMO", "12 12 CD F"]
+				}
+			},
+			"106": {
+				"title": "Période de code couverture",
+				"fields": {
+					"1": ["Date de début code couverture", "12 12 CD F"],
+					"2": ["Date de fin code couverture", "12 12 CD F"],
+					"3": ["Code ALD", "1 1 CN O"],
+					"4": ["Code situation", "4 4 CN O"]
+				}
+			},
+			"107": {
+				"title": "Données Mutuelle",
+				"fields": {
+					"1": ["Identification Mutuelle", "8 8 CN O"],
+					"2": ["Garanties effectives", "8 8 CA F"],
+					"3": ["Indicateur de traitement mutuelle", "2 2 CN F"],
+					"4": ["Type de services associés", "1 1 CA F"],
+					"5": ["Services associés au contrat", "1 17 CE F"],
+					"6": ["Code aiguillage STS", "1 1 CA F"]
+				}
+			},
+			"108": {
+				"title": "Période de droits mutuelle",
+				"fields": {
+					"1": ["Date de début droits mutuelle", "12 12 CD F"],
+					"2": ["Date de fin droits mutuelle", "12 12 CD F"]
+				}
+			},
+			"109": {
+				"title": "Données Complémentaire",
+				"fields": {
+					"1": ["N° de complémentaire B2", "1 10 CA O"],
+					"2": ["N° de complémentaire EDI", "1 19 CA F"],
+					"3": ["N° d'adhérent AMC", "1 8 CA F"],
+					"4": ["Indicateur de traitement AMC", "2 2 CN O"],
+					"5": ["Date de début de validité de présence des données AMC", "12 12 CD F"],
+					"6": ["Date de fin de validité de présence des données AMC", "12 12 CD F"],
+					"7": ["Code de routage flux AMC", "2 2 CA O"],
+					"8": ["Identifiant d'hôte", "3 3 CA O"],
+					"9": ["Nom de domaine AMC", "1 20 CE F"],
+					"10": ["Code aiguillage STS", "1 1 CA F"],
+					"11": ["Type de services associés", "1 1 CA F"],
+					"12": ["Services associés au contrat", "1 17 CE F"]
+				}
+			},
+			"110": {
+				"title": "Contexte de facturation TLA 1.40",
+				"fields": {
+					"1": ["Date de lecture carte Vitale", "12 12 CD O"],
+					"2": ["Type contexte de facturation", "1 2 CA O"],
+					"3": ["Accident de droit commun", "1 1 CA F"],
+					"4": ["Date d'accident de droit commun", "12 12 CD F"],
+					"5": ["Date de maternité", "12 12 CD F"],
+					"6": ["Date d'accident du travail", "12 12 CD F"],
+					"7": ["N° accident du travail + Clé", "2 9 CN F"],
+					"8": ["Zone AMC", "1 32 CA F"]
+				}
+			},
+			"111": {
+				"title": "Données RUF Bénéficiaire Complémentaire",
+				"fields": {
+					"1": ["Données RUF bénéficiaire complémentaire", "1 115 CE F"]
+				}
+			},
+			"150": {
+				"title": "FSE",
+				"fields": {
+					"1": ["CRL de FSE", "40 40 CA O"],
+					"2": ["FSE B2", "640 ~ CB O"],
+					"3": ["HMAC FSE", "32 32 CB O"],
+					"4": ["Hash à signer", "0 32 CB O"]
+				}
+			},
+			"152": {
+				"title": "FSE Visite à charger",
+				"fields": {
+					"1": ["Complément FSE PdT", "21 21 CA O"],
+					"2": ["FSE B2 PdT", "640 ~ CB O"]
+				}
+			},
+			"153": {
+				"title": "FSE PdT sécurisée",
+				"fields": {
+					"1": ["FSE B2 sécurisée", "640 ~ CB O"],
+					"2": ["CRL de FSE", "40 40 CA O"],
+					"3": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"],
+					"4": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"154": {
+				"title": "FSE PdT partiellement sécurisée",
+				"fields": {
+					"1": ["FSE B2 sécurisée partiellement", "640 ~ CB O"],
+					"2": ["Complément FSE désynchronisée", "22 22 CA O"],
+					"3": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"],
+					"4": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"156": {
+				"title": "Image FSE PdT chargée",
+				"fields": {
+					"1": ["FSE B2 chiffrée, non masquée", "640 ~ CB O"],
+					"2": ["Complément FSE PdT", "21 21 CA O"],
+					"3": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"157": {
+				"title": "Occurrence de la facture",
+				"fields": {
+					"1": ["Occurrence de la facture", "1 1 CN O"]
+				}
+			},
+			"160": {
+				"title": "DRE",
+				"fields": {
+					"1": ["CRL de DRE", "71 71 CE O"],
+					"2": ["DRE", "640 ~ CB O"],
+					"3": ["HMAC DRE", "32 32 CB O"],
+					"4": ["Hash à signer", "0 32 CB O"]
+				}
+			},
+			"162": {
+				"title": "DRE Visite à charger",
+				"fields": {
+					"1": ["Complément DRE PdT", "18 18 CA O"],
+					"2": ["DRE PdT", "640 ~ CB O"]
+				}
+			},
+			"163": {
+				"title": "DRE PdT sécurisée",
+				"fields": {
+					"1": ["DRE sécurisée", "640 ~ CB O"],
+					"2": ["CRL de DRE", "71 71 CE O"],
+					"3": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"],
+					"4": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"164": {
+				"title": "DRE PdT partiellement sécurisée",
+				"fields": {
+					"1": ["DRE sécurisée partiellement", "640 ~ CB O"],
+					"2": ["Complément DRE désynchronisée", "19 19 CA O"],
+					"3": ["N° d'identification de facturation du PS titulaire", "9 9 CN O"],
+					"4": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"166": {
+				"title": "Image DRE PdT chargée",
+				"fields": {
+					"1": ["DRE chiffrée, non masquée", "640 ~ CB O"],
+					"2": ["Complément DRE PdT", "18 18 CA O"],
+					"3": ["N° de Facture", "1 9 CN O"]
+				}
+			},
+			"170": {
+				"title": "Signature FSE par ApCV",
+				"fields": {
+					"1": ["Signature FSE par ApCV", "1 ~ CB O"]
+				}
+			},
+			"180": {
+				"title": "Signature DRE par ApCV",
+				"fields": {
+					"1": ["Signature DRE par ApCV", "1 ~ CB O"]
+				}
+			},
+			"200": {
+				"title": "Données TLA",
+				"fields": {
+					"1": ["Données à charger dans le TLA", "1 ~ CB O"]
+				}
+			},
+			"1110": {
+				"title": "Identification Facture",
+				"fields": {
+					"1": ["N° de facture", "1 9 CN O"],
+					"2": ["Nature d'opération", "1 1 CN O"],
+					"3": ["Date d'élaboration de la Facture", "12 12 CD O"],
+					"4": ["Non utilisé", "1 1 CB O"],
+					"5": ["N° de Facture rectifiée", "1 9 CN F"],
+					"6": ["Date élaboration de la Facture rectifiée", "12 12 CD F"]
+				}
+			},
+			"1120": {
+				"title": "Identification Professionnel de Santé",
+				"fields": {
+					"1": ["N° d'identification de facturation du PS titulaire", "8 8 CN O"],
+					"2": ["Clé du n° d'identification de facturation du PS titulaire", "1 1 CN O"],
+					"3": ["Nom du PS titulaire", "1 27 CE O"],
+					"4": ["Prénom du PS titulaire", "1 27 CE O"],
+					"5": ["Code conventionnel", "1 1 CN O"],
+					"6": ["Code spécialité", "2 2 CN O"],
+					"7": ["Code zone tarifaire", "2 2 CN O"],
+					"8": ["Code zone IK", "2 2 CN O"],
+					"9": ["Code agrément 1", "1 1 CN O"],
+					"10": ["Code agrément 2", "1 1 CN F"],
+					"11": ["Code agrément 3", "1 1 CN F"],
+					"12": ["Condition d'exercice", "1 1 CA O"],
+					"13": ["N° RPPS du PS", "10 10 CN F"],
+					"14": ["Clé du n° RPPS du PS", "1 1 CN F"],
+					"15": ["Famille du PS", "2 2 CA O"],
+					"16": ["Top centre de santé", "1 1 CA O"],
+					"17": ["Code Norme d'échange", "2 2 CA O"]
+				}
+			},
+			"1130": {
+				"title": "Identification du bénéficiaire",
+				"fields": {
+					"1": ["Type d'identification bénéficiaire", "1 1 CA O"],
+					"2": ["N° national d'immatriculation : NIR", "13 13 CA O"],
+					"3": ["Clé du NIR", "2 2 CN O"],
+					"4": ["Date de naissance du bénéficiaire", "12 12 CN O"],
+					"5": ["Rang de naissance", "1 1 CN O"],
+					"6": ["Qualité", "1 2 CN O"],
+					"7": ["Code ALD", "1 1 CN F"],
+					"8": ["Code situation", "4 4 CN F"],
+					"9": ["Code de présentation du carnet médical", "1 1 CA F"]
+				}
+			},
+			"1140": {
+				"title": "Identification Structure",
+				"fields": {
+					"1": ["Type d'identification structure", "1 1 CN O"],
+					"2": ["N° d'identification structure", "1 14 CA O"],
+					"3": ["Nom de la structure", "1 40 CE O"]
+				}
+			},
+			"1150": {
+				"title": "Identification Remplaçant",
+				"fields": {
+					"1": ["N° d'identification du remplaçant", "8 8 CA O"],
+					"2": ["Clé du n° d'identification du remplaçant", "1 1 CN O"],
+					"3": ["Nom du remplaçant", "1 27 CE O"],
+					"4": ["Prénom du remplaçant", "1 27 CE O"],
+					"5": ["Indicateur de signature", "1 1 CA O"]
+				}
+			},
+			"1151": {
+				"title": "Identification RPPS Remplaçant",
+				"fields": {
+					"1": ["N° RPPS du remplaçant", "10 10 CN O"],
+					"2": ["Clé du N° RPPS du remplaçant", "1 1 CN O"]
+				}
+			},
+			"1160": {
+				"title": "Identification Individu",
+				"fields": {
+					"1": ["NIR individuel", "13 13 CA O"],
+					"2": ["Clé du NIR individuel", "2 2 CN O"]
+				}
+			},
+			"1170": {
+				"title": "Liste d'opposition carte Vitale",
+				"fields": {
+					"1": ["Référence de la liste d'opposition", "12 12 CN O"]
+				}
+			},
+			"1180": {
+				"title": "Dispositif Médecin Traitant",
+				"fields": {
+					"1": ["Indicateur du Parcours de Soins (IPS)", "1 1 CA F"],
+					"2": ["Top médecin traitant", "1 1 CA F"],
+					"3": ["N° d'identification du médecin ayant orienté", "8 8 CN F"],
+					"4": ["Clé du n° d'identification du médecin ayant orienté", "1 1 CN F"],
+					"5": ["Nom du médecin ayant orienté", "1 25 CA F"],
+					"6": ["Prénom du médecin ayant orienté", "1 15 CA F"],
+					"7": ["Option de coordination", "1 1 CA F"]
+				}
+			},
+			"1211": {
+				"title": "Prescription PS Libéral",
+				"fields": {
+					"1": ["N° d'identification de facturation du PS libéral", "8 8 CN O"],
+					"2": ["Clé du n° d'identification de facturation du PS libéral", "1 1 CN O"],
+					"3": ["Date de prescription du PS libéral", "12 12 CD O"],
+					"4": ["Identification de la prescription du PS libéral", "1 15 CN F"],
+					"5": ["N° RPPS du PS libéral", "10 10 CN F"],
+					"6": ["Clé du n° RPPS du PS libéral", "1 1 CN F"],
+					"7": ["N° de la structure du PS libéral", "1 14 CA F"]
+				}
+			},
+			"1212": {
+				"title": "Prescription Chirurgiens Dentistes / Stomatologues",
+				"fields": {
+					"1": ["Date début (dentaire)", "12 12 CD O"]
+				}
+			},
+			"1213": {
+				"title": "Prescription PS salarié",
+				"fields": {
+					"1": ["N° d'identification de facturation du PS salarié", "8 8 CA O"],
+					"2": ["Clé du n° d'identification de facturation du PS salarié", "1 1 CN O"],
+					"3": ["Code spécialité du PS salarié", "2 2 CN O"],
+					"4": ["Date de prescription du PS salarié", "12 12 CD O"],
+					"5": ["Identification de la prescription du PS salarié", "1 15 CN F"],
+					"6": ["N° RPPS du PS salarié", "10 10 CN F"],
+					"7": ["Clé du n° RPPS du PS salarié", "1 1 CN F"],
+					"8": ["N° de la structure du PS salarié", "1 14 CA F"]
+				}
+			},
+			"1214": {
+				"title": "Prescription PS bénévole",
+				"fields": {
+					"1": ["N° d'identification du PS bénévole", "8 8 CN O"],
+					"2": ["Clé du n° d'identification du PS bénévole", "1 1 CN O"],
+					"3": ["Code spécialité du PS bénévole", "2 2 CN O"],
+					"4": ["Date de prescription du PS bénévole", "12 12 CD O"],
+					"5": ["Identification de la prescription du PS bénévole", "1 15 CN F"],
+					"6": ["N° RPPS du PS bénévole", "10 10 CN F"],
+					"7": ["Clé du n° RPPS du PS bénévole", "1 1 CN F"],
+					"8": ["N° de la structure du PS bénévole", "1 14 CA F"]
+				}
+			},
+			"1220": {
+				"title": "Arrêt de Travail prescrit",
+				"fields": {
+					"1": ["Nombre jours AT", "1 3 CN O"],
+					"2": ["Date fin AT", "12 12 CD O"]
+				}
+			},
+			"1230": {
+				"title": "Origine de la prescription",
+				"fields": {
+					"1": ["Origine de la prescription", "1 1 CA O"]
+				}
+			},
+			"1310": {
+				"title": "Organisme AMO",
+				"fields": {
+					"1": ["Code régime", "2 2 CN O"],
+					"2": ["Caisse gestionnaire", "3 3 CN O"],
+					"3": ["Centre gestionnaire", "4 4 CN O"],
+					"4": ["Code organisme destinataire", "3 3 CN O"],
+					"5": ["Code centre informatique", "3 3 CN O"]
+				}
+			},
+			"1321": {
+				"title": "Organisme complémentaire",
+				"fields": {
+					"1": ["Type de contrat", "1 2 CN F"],
+					"2": ["N° organisme complémentaire", "1 10 CA O"],
+					"3": ["N° adhérent", "1 8 CA F"],
+					"4": ["Données de la complémentaire zone 1", "1 16 CA F"],
+					"5": ["Données de la complémentaire zone 2", "1 4 CA F"],
+					"6": ["N° organisme complémentaire EDI", "1 19 CA F"],
+					"7": ["Code application", "2 2 CA F"],
+					"8": ["Code de routage flux AMC", "2 2 CA F"],
+					"9": ["Domaine", "1 20 CE F"],
+					"10": ["Indicateur de traitement AMC", "2 2 CN F"],
+					"11": ["Identifiant hôte gestionnaire", "3 3 CA F"],
+					"12": ["Identifiant de l'assuré AMC", "1 15 CA F"],
+					"13": ["Zone supplémentaire non certifiée", "1 7 CA F"]
+				}
+			},
+			"1330": {
+				"title": "Données Complémentaire additionnelles",
+				"fields": {
+					"1": ["N° opérateur de réglement AMC", "1 10 CA F"],
+					"2": ["Contexte conventionnel AMC", "1 34 CA F"],
+					"3": ["Zone supplémentaire certifiée", "1 48 CA F"]
+				}
+			},
+			"1410": {
+				"title": "Cadre de remboursement",
+				"fields": {
+					"1": ["Cadre de remboursement", "1 1 CN O"],
+					"2": ["Décision avance de frais", "1 1 CA F"]
+				}
+			},
+			"1420": {
+				"title": "Identification de pièce justificative pour l'AMO",
+				"fields": {
+					"1": ["Nature de la pièce justificative pour l'AMO", "1 1 CA O"],
+					"2": ["Date de validité de la pièce justificative pour l'AMO", "12 12 CD F"],
+					"3": ["Origine de la pièce justificative pour l'AMO", "1 3 CN F"]
+				}
+			},
+			"1440": {
+				"title": "Forçage niveau facture",
+				"fields": {
+					"1": ["Indicateur de forçage AMO niveau facture", "1 1 CA F"],
+					"2": ["Indicateur de forçage AMC niveau facture", "1 1 CA F"],
+					"3": ["N° version du référentiel électronique SRT", "4 4 CN F"]
+				}
+			},
+			"1450": {
+				"title": "Module de Tarification Complémentaire",
+				"fields": {
+					"1": ["Identifiant du module STS", "1 1 CA O"],
+					"2": ["N° version", "4 4 CN F"]
+				}
+			},
+			"1511": {
+				"title": "Nature d'assurance Maladie",
+				"fields": {
+					"1": ["Date d'accident de droit commun", "12 12 CD F"],
+					"2": ["Indicateur Régime Alsace - Moselle", "1 1 CA O"]
+				}
+			},
+			"1512": {
+				"title": "Nature d'assurance Maternité",
+				"fields": {
+					"1": ["Date de maternité", "12 12 CD O"]
+				}
+			},
+			"1513": {
+				"title": "Nature d'assurance Accident du Travail",
+				"fields": {
+					"1": ["Date d'accident du travail", "12 12 CD F"],
+					"2": ["N° d'accident du travail", "1 8 CN F"],
+					"3": ["Clé du n° d'accident du travail", "1 1 CN F"]
+				}
+			},
+			"1514": {
+				"title": "Nature d'assurance Prévention",
+				"fields": {
+					"1": ["Champ d'application dispositif de prévention", "1 1 CA F"],
+					"2": ["Date liée au dispositif de prévention", "12 12 CD F"],
+					"3": ["N° d'accident lié au dispositif de prévention", "1 8 CN F"],
+					"4": ["Clé du n° d'accident lié au dispositif de prévention", "1 1 CN F"]
+				}
+			},
+			"1515": {
+				"title": "Nature d'assurance Soins Médicaux Gratuits",
+				"fields": {
+					"1": ["Montant de la prise en charge", "1 8 CN F"]
+				}
+			},
+			"1610": {
+				"title": "Prestation",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Lieu d'exécution", "1 1 CN O"],
+					"4": ["Code prestation", "1 4 CA O"],
+					"5": ["Code complément prestation", "1 1 CA F"],
+					"6": ["Montant des honoraires", "1 7 CN O"],
+					"7": ["Qualificatif de la dépense", "1 1 CA F"],
+					"8": ["Coefficient", "1 6 CN F"],
+					"9": ["Quantité", "1 2 CN F"],
+					"10": ["Dénombrement", "1 2 CN F"],
+					"11": ["Prix unitaire", "1 7 CN O"],
+					"12": ["Base de remboursement", "1 7 CN O"],
+					"13": ["Taux applicable à la prestation", "1 3 CN O"],
+					"14": ["Montant remboursable par l'AMO", "1 7 CN O"],
+					"15": ["Montant théorique remboursable de la part complémentaire", "1 7 CN F"],
+					"16": ["Montant de la majoration du Ticket Modérateur restant à la charge de l'assuré", "1 7 CN F"]
+				}
+			},
+			"1620": {
+				"title": "Prestation IFD",
+				"fields": {
+					"1": ["N° de la prestation IFD", "1 4 CN O"],
+					"2": ["Date du déplacement IFD", "12 12 CD O"],
+					"3": ["Code prestation de type Id. FD", "1 5 CA O"],
+					"4": ["Montant de l'IFD", "1 7 CN O"],
+					"5": ["Quantité (IFD)", "1 2 CN O"],
+					"6": ["Prix unitaire (IFD)", "1 7 CN O"],
+					"7": ["Base de remboursement (IFD)", "1 7 CN O"],
+					"8": ["Taux applicable à l'IFD", "1 3 CN O"],
+					"9": ["Montant remboursable par l'AMO (IFD)", "1 7 CN O"],
+					"10": ["Montant théorique remboursable de la part complémentaire (IFD)", "1 7 CN F"],
+					"11": ["Qualificatif de la dépense (IFD)", "1 1 CA F"],
+					"12": ["Montant de la Majoration du Ticket Modérateur restant à la charge de l'assuré (IFD)", "1 7 CN F"]
+				}
+			},
+			"1630": {
+				"title": "Prestation IK",
+				"fields": {
+					"1": ["N° de la prestation IK", "1 4 CN O"],
+					"2": ["Date du déplacement IK", "12 12 CD O"],
+					"3": ["Code prestation de type Id. K", "1 5 CA O"],
+					"4": ["Nombre de kilomètres", "1 2 CN O"],
+					"5": ["Montant de l'IK", "1 7 CN O"],
+					"6": ["Prix unitaire du kilomètre", "1 7 CN O"],
+					"7": ["Base de remboursement (IK)", "1 7 CN O"],
+					"8": ["Taux applicable à l'IK", "1 3 CN O"],
+					"9": ["Montant remboursable par l'AMO (IK)", "1 7 CN O"],
+					"10": ["Montant théorique remboursable de la part complémentaire (IK)", "1 7 CN F"],
+					"11": ["Qualificatif de la dépense (IK)", "1 1 CA F"],
+					"12": ["Montant de la Majoration du Ticket Modérateur restant à la charge de l'assuré (IK)", "1 7 CN F"]
+				}
+			},
+			"1710": {
+				"title": "Prestation détaillée NABM (Nomenclature des Actes de Biologie Médicale)",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Code affiné NABM", "8 8 CN O"]
+				}
+			},
+			"1730": {
+				"title": "Prestation détaillée LPP",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Code LPP", "7 13 CA F"],
+					"3": ["Type prestation", "1 1 CA O"],
+					"4": ["N° SIRET du fabricant ou de l'importateur", "14 14 CA F"],
+					"5": ["Date de début de location ou date d'achat ou de délivrance", "12 12 CD O"],
+					"6": ["Date de fin de location ou de service", "12 12 CD F"],
+					"7": ["Tarif LPP de référence", "1 7 CN O"],
+					"8": ["Nombre d'unités", "1 2 CN O"],
+					"9": ["Prix unitaire public de la prestation LPP", "1 7 CN O"],
+					"10": ["Montant total LPP", "1 7 CN O"],
+					"11": ["Montant total facturé TTC après remise éventuelle", "1 7 CN O"]
+				}
+			},
+			"1740": {
+				"title": "Prestation détaillée code CIP",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Type de code CIP du médicament délivré", "1 1 CA O"],
+					"3": ["Code CIP du médicament délivré", "13 13 CA O"],
+					"4": ["Prix unitaire du médicament délivré", "1 7 CN F"],
+					"5": ["Quantité de médicament délivré", "1 2 CN O"],
+					"6": ["Indicateur du médicament délivré", "1 1 CN F"],
+					"7": ["Indicateur de substitution", "1 1 CA F"],
+					"8": ["Top déconditionnement", "1 1 CA F"],
+					"9": ["Quantité d'unités délivrées dans le cadre du déconditionnement", "1 3 CN F"],
+					"10": ["Prix unitaire de l'unité délivrée dans le cadre du déconditionnement", "1 7 CN F"],
+					"11": ["Nombre de conditionnements utilisés dans le cadre du déconditionnement", "1 2 CN F"],
+					"12": ["Mode de prescription", "1 1 CA F"],
+					"13": ["Type de code CIP du médicament prescrit", "1 1 CA F"],
+					"14": ["Code CIP du médicament prescrit", "13 13 CA F"],
+					"15": ["Conditions particulières de prise en charge", "1 3 CA F"]
+				}
+			},
+			"1741": {
+				"title": "Prestation détaillée lot d'un code CIP",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["N° de rang du lot", "1 2 CN O"],
+					"3": ["N° de lot du conditionnement", "1 20 CA O"],
+					"4": ["Quantité de conditionnement appartenant au même lot", "1 2 CN O"],
+					"5": ["Conditionnement déconditionné", "1 1 CA F"],
+					"6": ["N° de série du conditionnement délivré", "1 20 CA F"]
+				}
+			},
+			"1820": {
+				"title": "Complément de prestation Exonération du Ticket Modérateur",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Code justification d'exonération du ticket modérateur", "1 1 CA O"]
+				}
+			},
+			"1830": {
+				"title": "Complément de prestation DMT-MT ou Télémédecine",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Discipline de prestation", "1 3 CN O"],
+					"3": ["Mode de traitement", "1 2 CN O"],
+					"4": ["Identification appareillage", "1 14 CN F"],
+					"5": ["Date d'installation", "12 12 CD F"],
+					"6": ["Puissance", "1 17 CA F"],
+					"7": ["Zone d'implantation", "1 17 CA F"],
+					"8": ["N° ordre de l'examen", "1 5 CN F"]
+				}
+			},
+			"1840": {
+				"title": "Complément de prestation Entente préalable",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Code accord entente préalable", "1 1 CN O"],
+					"3": ["Date d'envoi de la demande d'entente préalable", "12 12 CD O"],
+					"4": ["Identification de l'entente préalable", "1 15 CN F"]
+				}
+			},
+			"1850": {
+				"title": "Complément de prestation Renouvellement",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Renouvellement", "1 2 CN O"]
+				}
+			},
+			"1860": {
+				"title": "Complément de prestation Dent traitée",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Dent traitée", "1 2 CN O"]
+				}
+			},
+			"1870": {
+				"title": "Complément de prestation Exécutant",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["N° d'identification de l'exécutant", "8 8 CN O"],
+					"3": ["Clé du n° d'identification de l'exécutant", "1 1 CN O"],
+					"4": ["Code spécialité de l'exécutant", "2 2 CN O"],
+					"5": ["Code zone tarifaire de l'exécutant", "2 2 CN O"],
+					"6": ["Condition d'exercice de l'exécutant", "1 1 CA O"],
+					"7": ["Code conventionnel de l'exécutant", "1 1 CN O"],
+					"8": ["N° RPPS du PS exécutant", "10 10 CN F"],
+					"9": ["Clé du n° RPPS du PS exécutant", "1 1 CN F"],
+					"10": ["N° de la structure du PS exécutant", "1 14 CA F"]
+				}
+			},
+			"1880": {
+				"title": "Complément de prestation Lieu d'exercice",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Identifiant lieu d'exercice", "14 14 CN O"]
+				}
+			},
+			"1890": {
+				"title": "Complément de prestation Réseau ou filière de soins",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Identifiant réseau ou filière de soins", "14 14 CN O"]
+				}
+			},
+			"1910": {
+				"title": "Total Facture",
+				"fields": {
+					"1": ["Nombre de prestations", "1 3 CN F"],
+					"2": ["Total des montants facturés", "1 8 CN O"],
+					"3": ["Total remboursable par l'AMO", "1 8 CN O"],
+					"4": ["Total participation assuré", "1 8 CN O"],
+					"5": ["Total théorique remboursable de la part complémentaire", "1 8 CN F"],
+					"6": ["Total remboursable de la part complémentaire", "1 8 CN F"]
+				}
+			},
+			"2000": {
+				"title": "Forçage AMO niveau acte",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Indicateur de forçage AMO niveau acte", "1 1 CA O"]
+				}
+			},
+			"2010": {
+				"title": "Forçage sur la part Complémentaire niveau acte",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Indicateur de forçage AMC niveau acte", "1 1 CA F"]
+				}
+			},
+			"2020": {
+				"title": "Base de remboursement Conventionnée AMO",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Base de remboursement conventionnée AMO", "1 7 CN O"]
+				}
+			},
+			"2030": {
+				"title": "Prévention commune AMO/AMC",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Top prévention commune AMO/AMC", "1 1 CA O"],
+					"3": ["Qualifiant du dispositif de prévention", "1 2 CA F"]
+				}
+			},
+			"2100": {
+				"title": "Code acte CCAM",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Code de l'acte CCAM", "7 13 CA O"],
+					"3": ["Code extension documentaire", "1 1 CA F"],
+					"4": ["Code activité", "1 1 CA O"],
+					"5": ["Code phase de traitement", "1 1 CN F"],
+					"6": ["Code modificateur 1", "1 1 CA F"],
+					"7": ["Code modificateur 2", "1 1 CA F"],
+					"8": ["Code modificateur 3", "1 1 CA F"],
+					"9": ["Code modificateur 4", "1 1 CA F"],
+					"10": ["Code association", "1 1 CA F"],
+					"11": ["Code remboursement exceptionnel", "1 1 CA F"],
+					"12": ["Supplément de charge", "1 1 CA F"],
+					"13": ["Données CCAM complémentaires", "1 4 CA F"]
+				}
+			},
+			"2200": {
+				"title": "Liste des dents traitées (acte CCAM)",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["N° de la dent 1", "2 2 CA O"],
+					"3": ["N° de la dent 2", "2 2 CA F"],
+					"4": ["N° de la dent 3", "2 2 CA F"],
+					"5": ["N° de la dent 4", "2 2 CA F"],
+					"6": ["N° de la dent 5", "2 2 CA F"],
+					"7": ["N° de la dent 6", "2 2 CA F"],
+					"8": ["N° de la dent 7", "2 2 CA F"],
+					"9": ["N° de la dent 8", "2 2 CA F"],
+					"10": ["N° de la dent 9", "2 2 CA F"],
+					"11": ["N° de la dent 10", "2 2 CA F"],
+					"12": ["N° de la dent 11", "2 2 CA F"],
+					"13": ["N° de la dent 12", "2 2 CA F"],
+					"14": ["N° de la dent 13", "2 2 CA F"],
+					"15": ["N° de la dent 14", "2 2 CA F"],
+					"16": ["N° de la dent 15", "2 2 CA F"],
+					"17": ["N° de la dent 16", "2 2 CA F"]
+				}
+			},
+			"3000": {
+				"title": "Liste de codes actes",
+				"fields": {
+					"1": ["Nombre de codes actes = N", "1 5 CN O"],
+					"1+n": ["Code de l'acte n° n", "7 13 CA O"]
+				}
+			},
+			"3100": {
+				"title": "Niveau acte",
+				"fields": {
+					"1": ["Code de l'acte", "7 13 CA O"]
+				}
+			},
+			"3101": {
+				"title": "Niveau activité",
+				"fields": {
+					"1": ["Code de l'acte", "7 13 CA O"],
+					"2": ["Code activité", "1 1 CA O"]
+				}
+			},
+			"3102": {
+				"title": "Niveau phase",
+				"fields": {
+					"1": ["Code de l'acte", "7 13 CA O"],
+					"2": ["Code activité", "1 1 CA O"],
+					"3": ["Code phase de traitement", "1 1 CN F"]
+				}
+			},
+			"3103": {
+				"title": "Contexte tarifaire",
+				"fields": {
+					"1": ["Contexte PS", "1 3 CN O"],
+					"2": ["Contexte BS", "1 3 CN O"]
+				}
+			},
+			"3110": {
+				"title": "Type Code",
+				"fields": {
+					"1": ["Code (général)", "1 20 CA F"]
+				}
+			},
+			"3111": {
+				"title": "Type Nombre",
+				"fields": {
+					"1": ["Nombre (général)", "1 5 CN O"]
+				}
+			},
+			"3112": {
+				"title": "Type Texte",
+				"fields": {
+					"1": ["Texte (général)", "1 ~ CE F"]
+				}
+			},
+			"3113": {
+				"title": "Type Date",
+				"fields": {
+					"1": ["Date (général)", "12 12 CD F"]
+				}
+			},
+			"3114": {
+				"title": "Type Coefficient",
+				"fields": {
+					"1": ["Coefficient (général)", "1 7 CN O"]
+				}
+			},
+			"3115": {
+				"title": "Age",
+				"fields": {
+					"1": ["Nombre d'années", "1 3 CN F"],
+					"2": ["Nombre de jours", "1 3 CN F"]
+				}
+			},
+			"3116": {
+				"title": "Type Booléen",
+				"fields": {
+					"1": ["Booléen (général)", "1 1 CA O"]
+				}
+			},
+			"3117": {
+				"title": "Type Montant",
+				"fields": {
+					"1": ["Montant (général)", "1 7 CN O"]
+				}
+			},
+			"3118": {
+				"title": "Type Code qualifié",
+				"fields": {
+					"1": ["Code qualifié", "1 20 CA F"],
+					"2": ["Libellé du code qualifié", "1 ~ CE F"]
+				}
+			},
+			"3119": {
+				"title": "Liste de textes",
+				"fields": {
+					"1": ["Nombre de textes = N", "1 5 CN O"],
+					"1+n": ["Texte n° n", "1 ~ CE O"]
+				}
+			},
+			"3120": {
+				"title": "Numéro caisse",
+				"fields": {
+					"1": ["N° de caisse de rattachement de l'exécutant", "3 3 CN O"]
+				}
+			},
+			"3121": {
+				"title": "Modificateur",
+				"fields": {
+					"1": ["Code modificateur", "1 1 CA O"]
+				}
+			},
+			"3122": {
+				"title": "Code association",
+				"fields": {
+					"1": ["Code association", "1 1 CA O"]
+				}
+			},
+			"3123": {
+				"title": "Infos grille tarifaire",
+				"fields": {
+					"1": ["Grille tarifaire", "1 3 CN O"],
+					"2": ["Libellé", "1 100 CE O"],
+					"3": ["Description", "1 250 CE O"]
+				}
+			},
+			"3130": {
+				"title": "Date modification",
+				"fields": {
+					"1": ["Date d'effet de la modification par le PS de la donnée dans le référentiel électronique", "12 12 CD O"]
+				}
+			},
+			"3200": {
+				"title": "Paramètres du service C-Ccam",
+				"fields": {
+					"1": ["Code spécialité de l'exécutant", "2 2 CN O"],
+					"2": ["Code prestation", "1 4 CA O"]
+				}
+			},
+			"3210": {
+				"title": "Paramètres du service C-Age-1",
+				"fields": {
+					"1": ["Date de naissance du bénéficiaire", "12 12 CN O"],
+					"2": ["Code modificateur", "1 1 CA O"]
+				}
+			},
+			"3220": {
+				"title": "Paramètres du service C-Executant",
+				"fields": {
+					"1": ["Code spécialité de l'exécutant", "2 2 CN O"],
+					"2": ["Code de l'acte", "7 13 CA O"],
+					"3": ["Code activité", "1 1 CA O"]
+				}
+			},
+			"3230": {
+				"title": "Paramètres du service C-Assurance",
+				"fields": {
+					"1": ["Nature d'assurance", "2 2 CA O"],
+					"2": ["Code de l'acte", "7 13 CA O"]
+				}
+			},
+			"3240": {
+				"title": "Paramètres du service C-Radio",
+				"fields": {
+					"1": ["Code agrément 1", "1 1 CN O"],
+					"2": ["Code de l'acte", "7 13 CA O"],
+					"3": ["Code activité", "1 1 CA O"]
+				}
+			},
+			"3250": {
+				"title": "Paramètres du service C-Age-2",
+				"fields": {
+					"1": ["Date de naissance du bénéficiaire", "12 12 CN O"],
+					"2": ["Code de l'acte", "7 13 CA O"],
+					"3": ["Code activité", "1 1 CA O"],
+					"4": ["Code phase de traitement", "1 1 CN F"]
+				}
+			},
+			"3260": {
+				"title": "Paramètres de la règle C-ForfaitCMU",
+				"fields": {
+					"1": ["Code de l'acte", "7 13 CA O"],
+					"2": ["Code forfait CMU", "1 4 CA O"]
+				}
+			},
+			"3300": {
+				"title": "Ligne d'acte CCAM pour le service C-Dent",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"],
+					"4": ["Code activité", "1 1 CA O"],
+					"5": ["Code phase de traitement", "1 1 CN F"]
+				}
+			},
+			"3301": {
+				"title": "Compatibilités dents",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Top compatibilité de la dent 1", "1 1 CA O"],
+					"3": ["Top compatibilité de la dent 2", "1 1 CA F"],
+					"4": ["Top compatibilité de la dent 3", "1 1 CA F"],
+					"5": ["Top compatibilité de la dent 4", "1 1 CA F"],
+					"6": ["Top compatibilité de la dent 5", "1 1 CA F"],
+					"7": ["Top compatibilité de la dent 6", "1 1 CA F"],
+					"8": ["Top compatibilité de la dent 7", "1 1 CA F"],
+					"9": ["Top compatibilité de la dent 8", "1 1 CA F"],
+					"10": ["Top compatibilité de la dent 9", "1 1 CA F"],
+					"11": ["Top compatibilité de la dent 10", "1 1 CA F"],
+					"12": ["Top compatibilité de la dent 11", "1 1 CA F"],
+					"13": ["Top compatibilité de la dent 12", "1 1 CA F"],
+					"14": ["Top compatibilité de la dent 13", "1 1 CA F"],
+					"15": ["Top compatibilité de la dent 14", "1 1 CA F"],
+					"16": ["Top compatibilité de la dent 15", "1 1 CA F"],
+					"17": ["Top compatibilité de la dent 16", "1 1 CA F"]
+				}
+			},
+			"3310": {
+				"title": "Ligne d'acte CCAM pour les services C-Compatibilite et C-Association",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"],
+					"4": ["Code activité", "1 1 CA O"],
+					"5": ["N° d'identification de l'exécutant", "8 8 CN O"],
+					"6": ["Clé du n° d'identification de l'exécutant", "1 1 CN O"]
+				}
+			},
+			"3311": {
+				"title": "Compatibilité acte",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Top compatibilité acte CCAM", "1 1 CA O"],
+					"3": ["Code diagnostic compatibilité", "1 1 CA O"],
+					"4": ["Libellé diagnostic compatibilité", "1 ~ CE O"],
+					"5": ["Code de l'acte Y incompatible avec l'acte courant", "1 13 CA F"],
+					"6": ["Code de la procédure P à laquelle appartient l'acte courant", "1 13 CA F"]
+				}
+			},
+			"3321": {
+				"title": "Association",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["N° de l'association à laquelle appartient la prestation", "1 3 CN O"],
+					"3": ["Type d'association", "1 1 CA O"]
+				}
+			},
+			"3400": {
+				"title": "Informations PS",
+				"fields": {
+					"1": ["Code conventionnel de l'exécutant", "1 1 CN O"],
+					"2": ["N° de caisse de rattachement de l'exécutant", "3 3 CN O"]
+				}
+			},
+			"3410": {
+				"title": "Ligne d'acte CCAM pour le service C-Pu",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"],
+					"4": ["Code activité", "1 1 CA O"],
+					"5": ["Code phase de traitement", "1 1 CN F"]
+				}
+			},
+			"3411": {
+				"title": "Prix unitaire",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Prix unitaire", "1 7 CN O"]
+				}
+			},
+			"3420": {
+				"title": "Ligne d'acte CCAM pour le service C-Base",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Lieu d'exécution", "1 1 CN O"],
+					"4": ["Identifiant lieu d'exercice", "14 14 CN F"],
+					"5": ["Code de l'acte", "7 13 CA O"],
+					"6": ["Code activité", "1 1 CA O"],
+					"7": ["Code phase de traitement", "1 1 CN F"],
+					"8": ["Code modificateur 1", "1 1 CA F"],
+					"9": ["Code modificateur 2", "1 1 CA F"],
+					"10": ["Code modificateur 3", "1 1 CA F"],
+					"11": ["Code modificateur 4", "1 1 CA F"],
+					"12": ["Code association", "1 1 CA F"],
+					"13": ["Code remboursement exceptionnel", "1 1 CA F"],
+					"14": ["Supplément de charge", "1 1 CA F"],
+					"15": ["N° d'identification de l'exécutant", "8 8 CN O"],
+					"16": ["Clé du n° d'identification de l'exécutant", "1 1 CN O"]
+				}
+			},
+			"3421": {
+				"title": "Base de remboursement",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Base de remboursement", "1 7 CN O"],
+					"3": ["Base de remboursement hors forfaits", "1 7 CN F"],
+					"4": ["Base de remboursement théorique AMO", "1 7 CN F"]
+				}
+			},
+			"3430": {
+				"title": "Ligne d'acte CCAM pour le service C-ExoPrevention",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"],
+					"4": ["Top dispositif de prévention", "1 1 CA O"]
+				}
+			},
+			"3431": {
+				"title": "Taux de remboursement",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Taux de remboursement", "1 3 CN F"],
+					"3": ["Code justification d'exonération du ticket modérateur", "1 1 CA F"]
+				}
+			},
+			"3440": {
+				"title": "Ligne d'acte CCAM pour le service C-ExoActe",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"],
+					"4": ["Motif d'exonération de l'acte", "1 1 CA F"]
+				}
+			},
+			"3441": {
+				"title": "Exonération autres actes",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Top exonération autres actes", "1 1 CA O"]
+				}
+			},
+			"3450": {
+				"title": "Ligne d'acte CCAM pour le service C-ExoFacture",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code de l'acte", "7 13 CA O"]
+				}
+			},
+			"3460": {
+				"title": "Prestation NGAP pour le service C-ExoFacture",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code prestation", "1 4 CA O"]
+				}
+			},
+			"3462": {
+				"title": "Frais de déplacement pour le service C-ExoFacture",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Date d'exécution", "12 12 CD O"],
+					"3": ["Code IFD ou type IK", "1 4 CA O"],
+					"4": ["Taux de remboursement", "1 3 CN O"]
+				}
+			},
+			"3470": {
+				"title": "Ligne d'acte Contexte tarifaire",
+				"fields": {
+					"1": ["N° de la prestation", "1 4 CN O"],
+					"2": ["Contexte PS", "1 3 CN O"],
+					"3": ["Contexte Bénéficiaire", "1 3 CN O"]
+				}
+			},
+			"3500": {
+				"title": "Données supplémentaires facture",
+				"fields": {
+					"1": ["N° de caisse de rattachement de l'exécutant", "3 3 CN O"]
+				}
+			},
+			"3520": {
+				"title": "Diagnostic du Contrôle Complet",
+				"fields": {
+					"1": ["Référence de la règle en erreur", "1 10 CA O"],
+					"2": ["Niveau de l'erreur", "1 1 CA O"],
+					"3": ["Libellé principal de l'erreur", "1 ~ CE O"],
+					"4": ["Libellé secondaire de l'erreur", "1 ~ CE O"],
+					"5": ["Nombre de lignes d'actes concernées par l'erreur = N", "1 3 CN O"],
+					"5+n": ["N° de la prestation de la nème ligne en erreur", "1 4 CN O"]
+				}
+			},
+			"3530": {
+				"title": "Règle outrepassée",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Référence de la règle outrepassée", "1 10 CA O"]
+				}
+			},
+			"3531": {
+				"title": "Top traitement non effectué",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"]
+				}
+			},
+			"3600": {
+				"title": "Version des SRT",
+				"fields": {
+					"1": ["N° version du référentiel électronique SRT", "4 4 CN O"],
+					"2": ["N° version base CCAM", "1 5 CN O"],
+					"3": ["Date modification référentiel électronique SRT", "12 12 CD F"],
+					"4": ["Variante référentiel électronique SRT", "1 10 CA O"],
+					"5": ["Commentaire du référentiel électronique SRT", "1 200 CE O"],
+					"6": ["N° révision du référentiel électronique SRT", "1 5 CN O"],
+					"7": ["N° version partie logicielle (API)", "4 4 CN O"]
+				}
+			},
+			"3700": {
+				"title": "Contexte tarification de la part Complémentaire",
+				"fields": {
+					"1": ["Top CMU", "1 1 CA O"],
+					"2": ["Top médecin référent", "1 1 CA F"]
+				}
+			},
+			"3710": {
+				"title": "Formule de la part Complémentaire appliquée au niveau acte",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["N° de formule AMC", "1 3 CA O"],
+					"3": ["Nombre de paramètres = N", "1 2 CN O"],
+					"2+2n": ["N° d'identifiant du paramètre n", "1 2 CN O"],
+					"3+2n": ["Valeur du paramètre n", "1 8 CE O"]
+				}
+			},
+			"3715": {
+				"title": "Libellé de la formule AMC appliquée au niveau acte",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN O"],
+					"2": ["Libellé de la formule AMC (avec ses paramètres valorisés)", "1 ~ CE O"]
+				}
+			},
+			"3720": {
+				"title": "Formule de la part Complémentaire appliquée au niveau facture",
+				"fields": {
+					"1": ["N° de formule AMC", "1 3 CA O"],
+					"2": ["Nombre de paramètres = N", "1 2 CN O"],
+					"1+2n": ["N° d'identifiant du paramètre n", "1 2 CN O"],
+					"2+2n": ["Valeur du paramètre n", "1 8 CE O"]
+				}
+			},
+			"3725": {
+				"title": "Libellé de la formule AMC appliquée au niveau facture",
+				"fields": {
+					"1": ["Libellé de la formule AMC (avec ses paramètres valorisés)", "1 ~ CE O"]
+				}
+			},
+			"3730": {
+				"title": "Paramètres de calcul STS",
+				"fields": {
+					"1": ["PMSS", "1 8 CN O"]
+				}
+			},
+			"3731": {
+				"title": "Participation Assuré",
+				"fields": {
+					"1": ["Montant de la participation assuré", "1 8 CN O"]
+				}
+			},
+			"3740": {
+				"title": "Paramètres de calcul contrats responsables",
+				"fields": {
+					"1": ["Taux conventionnel du DA", "1 5 CN O"],
+					"2": ["Taux conventionnel maximum du DM", "1 5 CN O"],
+					"3": ["CS en métropole", "1 7 CN O"],
+					"4": ["MPC en métropole", "1 7 CN O"],
+					"5": ["MCS en métropole", "1 7 CN O"],
+					"6": ["MCC en métropole", "1 7 CN F"],
+					"7": ["MPC hors métropole", "1 7 CN F"],
+					"8": ["MCC hors métropole", "1 7 CN F"],
+					"9": ["MCS hors métropole", "1 7 CN F"]
+				}
+			},
+			"3750": {
+				"title": "Diagnostic STS",
+				"fields": {
+					"1": ["Code diagnostic STS", "6 6 CA O"],
+					"2": ["Libellé diagnostic STS", "1 ~ CE O"],
+					"3": ["N° de la prestation (de rattachement)", "1 4 CN F"]
+				}
+			},
+			"3760": {
+				"title": "Description formule de calcul AMC",
+				"fields": {
+					"1": ["N° de la prestation (de rattachement)", "1 4 CN F"],
+					"2": ["N° de formule AMC", "1 3 CA O"],
+					"3": ["Libellé de formule AMC", "1 ~ CE O"],
+					"4": ["Calcul théorique", "1 ~ CE O"],
+					"5": ["Nombre de paramètres = N", "1 2 CN O"],
+					"2+4n": ["N° d'identifiant du paramètre n", "1 2 CN O"],
+					"3+4n": ["Libellé du paramètre n", "1 ~ CE O"],
+					"4+4n": ["Type du paramètre n", "1 1 CA O"],
+					"5+4n": ["Valeur par défaut du paramètre n", "1 8 CN O"]
+				}
+			},
+			"3770": {
+				"title": "Zone tampon de la part Complémentaire",
+				"fields": {
+					"1": ["Tampon", "1 ~ CE F"]
+				}
+			},
+			"3780": {
+				"title": "Version des STS",
+				"fields": {
+					"1": ["Identifiant du module STS", "1 1 CA O"],
+					"2": ["N° version du module STS", "4 4 CN O"],
+					"3": ["N° version du fichier de table STS", "4 4 CN O"],
+					"4": ["Variante STS", "1 10 CA O"],
+					"5": ["Commentaire table STS", "0 200 CE O"]
+				}
+			},
+			"3790": {
+				"title": "Tops affichage et modification",
+				"fields": {
+					"1": ["Nombre de champs = N", "1 4 CN O"],
+					"1+n": ["Tops affichage et modification", "2 2 CA F"]
+				}
+			}
+		}
+	}
+}
