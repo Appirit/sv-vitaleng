@@ -18,7 +18,6 @@ internal/
     coverage/          exonérations, tiers payant, parcours de soins
     catalog/           assemblage de toutes les familles de règles
   pricing/             calcul des montants (base, taux, parts AMO/AMC/patient)
-  svapi/               wrappers existants (SV, Cryptolib, PC/SC) : à déposer tels quels
   adapter/             traduction wrappers <-> domaine
     card/              lecture Vitale / CPS (goroutine propriétaire du lecteur)
     adri/              téléservice ADRi
@@ -38,7 +37,7 @@ testdata/cnda/         scénarios de non-régression
 ## Règle de dépendance
 
 ```
-cmd -> api -> orchestrator -> (ports) <- adapter -> svapi
+cmd -> api -> orchestrator -> (ports) <- adapter -> apissv8
                     |
               rules, pricing -> annex2 -> domain
 ```
@@ -46,7 +45,7 @@ cmd -> api -> orchestrator -> (ports) <- adapter -> svapi
 - `domain` n'importe rien.
 - `rules` et `pricing` sont purs : pas d'I/O, pas d'horloge, pas de wrappers.
 - `orchestrator` ne connaît que des interfaces (`ports.go`).
-- `adapter` est le seul à toucher `svapi`.
+- `adapter` est le seul à toucher `apissv8` (module `../apissv8`).
 - Seul `cmd/vitaleng` connaît tout le monde.
 
 ## Flux
