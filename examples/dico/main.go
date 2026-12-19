@@ -1,26 +1,16 @@
 // Exemple : traduction de codes Sesam-Vitale en libellés.
 //
-// À lancer depuis la racine du projet : go run ./examples/dico
-// Le programme se place dans ./testdata et lit la table data/dicoSv.json.
+// go run ./examples/dico : le dictionnaire est embarqué dans ssvutils/dico.
 package main
 
 import (
 	"fmt"
-	"log"
-	"os"
 
-	"vitaleng/internal/dico"
+	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git/dico"
 )
 
 func main() {
-	if err := os.Chdir("..\\..\\testdata"); err != nil {
-		log.Fatalf("lancer depuis la racine du projet : %v", err)
-	}
-
-	d, err := dico.Load(dico.DefaultPath)
-	if err != nil {
-		log.Fatal(err)
-	}
+	d := dico.Default()
 	fmt.Printf("%d dictionnaires, version %s\n\n", len(d.Names()), d.Version)
 
 	show := func(name dico.Name, code string) {
