@@ -14,10 +14,10 @@ const (
 type Practitioner struct {
 	PractitionerKey string // Cle_praticien : clé de session praticien
 
-	CodeCivilite int    // Code_civilite : code civilité normalisé (1.5)
-	Civilite     string // Civilite : civilité en clair
-	LastName     string // Nom
-	FirstName    string // Prenom
+	TitleCode int    // Code_civilite : code civilité normalisé (1.5)
+	Title     string // Civilite : civilité en clair
+	LastName  string // Nom
+	FirstName string // Prenom
 
 	// Identification de facturation
 	IdNum   string // Numero : n° d'identification de facturation du PS (2.9)
@@ -64,12 +64,12 @@ type Practitioner struct {
 
 // Carte PS (groupe cps)
 type CPSInfo struct {
-	SerialNum         string      // Numero_serie : n° de série de la CPS
-	Type              TypeCartePS // Type_carte (1.1)
-	Categorie         CatCartePS  // Cat_carte (1.8)
-	In                bool        // CPS_in : CPS insérée
-	PinOK             bool        // CPS_pin : CPS insérée, PIN validé
-	InsertedSerialNum string      // CPS_nserie : n° de série de la CPS insérée (comparaison avec SerialNum)
+	SerialNum         string         // Numero_serie : n° de série de la CPS
+	Type              PSCardType     // Type_carte (1.1)
+	Category          PSCardCategory // Cat_carte (1.8)
+	In                bool           // CPS_in : CPS insérée
+	PinOK             bool           // CPS_pin : CPS insérée, PIN validé
+	InsertedSerialNum string         // CPS_nserie : n° de série de la CPS insérée (comparaison avec SerialNum)
 }
 
 // Structure d'exercice (groupe struct)
@@ -77,10 +77,10 @@ type StructureInfo struct {
 	IdNat           string // Struct_Id_Nat : n° d'identification structure (CPS)
 	SectAct         string // Struct_Sect_Act : secteur d'activité (HealthCareFacilityTypeCode)
 	SecteurActivite int    // Secteur_activite : code secteur d'activité (2.4)
-	TypeIdentif     int    // Type_identif_structure (2.5)
-	IdentifNum      string // Numero_identif_structure (2.6)
-	IdentifCheck    string // Cle_identif_structure (2.7)
-	RaisonSociale   string // Raison_sociale_structure (2.8)
+	IdentType       int    // Type_identif_structure (2.5)
+	IdentNum        string // Numero_identif_structure (2.6)
+	IdentCheck      string // Cle_identif_structure (2.7)
+	CompanyName     string // Raison_sociale_structure (2.8)
 }
 
 // Mode d'exercice (2.2)
@@ -113,20 +113,20 @@ const (
 )
 
 // Type de carte PS (1.1)
-type TypeCartePS int
+type PSCardType int
 
 const (
-	CarteCPS            TypeCartePS = 0
-	CarteCPF            TypeCartePS = 1
-	CarteCDE            TypeCartePS = 2 // CDE / CPE
-	CarteCDA            TypeCartePS = 3 // CDA / CPA
-	CartePersonneMorale TypeCartePS = 4
+	CardCPS         PSCardType = 0
+	CardCPF         PSCardType = 1
+	CardCDE         PSCardType = 2 // CDE / CPE
+	CardCDA         PSCardType = 3 // CDA / CPA
+	CardLegalEntity PSCardType = 4
 )
 
 // Catégorie de carte PS (1.8)
-type CatCartePS string
+type PSCardCategory string
 
 const (
-	CarteTest   CatCartePS = "T"
-	CarteReelle CatCartePS = "R"
+	CardTest PSCardCategory = "T"
+	CardReal PSCardCategory = "R"
 )

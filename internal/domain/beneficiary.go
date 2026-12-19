@@ -71,22 +71,22 @@ type DroitsAMO struct {
 
 // Droits AMC (groupe amc)
 type DroitsAMC struct {
-	IdentifiantAMC      string        // Identifiant_AMC : n° de complémentaire B2 (109.1)
+	AMCID               string        // Identifiant_AMC : n° de complémentaire B2 (109.1)
 	NumComplEDI         string        // NumComplEDI : n° de complémentaire EDI (109.2)
 	TraitementAMC       string        // Traitement_AMC : indicateur de traitement (109.4)
 	Droits              bool          // Droits_AMC
 	Gestion             GestionAMC    // Gestion
-	GestionFermee       GestionAMC    // Gestion_fermee
+	ClosedGestion       GestionAMC    // Gestion_fermee
 	GarantiesEffectives string        // Garanties_effectives
 	Mutuelle            string        // Mutuelle (donnée obsolète)
 	CodeMutuelle        string        // Code_mutuelle (si Droits_AMC = O)
-	CodeMutuelleFermee  string        // Code_mutuelle_fermee (si Droits_AMC = N)
-	NomMutuelle         string        // Nom_mutuelle
-	NomMutuelleFermee   string        // Nom_mutuelle_fermee
+	ClosedCodeMutuelle  string        // Code_mutuelle_fermee (si Droits_AMC = N)
+	MutuelleName        string        // Nom_mutuelle
+	ClosedMutuelleName  string        // Nom_mutuelle_fermee
 	OrganismeAMC        string        // Organisme_AMC : n° national d'AMC
 	Adherent            string        // Adherent : numéro d'adhérent
-	Routage             string        // Routage
-	IdentifiantHote     string        // Identifiant_hote
+	Routing             string        // Routage
+	HostID              string        // Identifiant_hote
 	Domain              string        // Domaine Internet AMC
 	AiguillageSTS       AiguillageSTS // Aiguillage_STS
 	TypeSTS             AiguillageSTS // Type_STS
@@ -149,7 +149,7 @@ const (
 type CodeServiceAMO int
 
 const (
-	ServAucun       CodeServiceAMO = 0
+	ServNone        CodeServiceAMO = 0
 	ServCMUC1       CodeServiceAMO = 1
 	ServCMUC2       CodeServiceAMO = 2
 	ServCMUC3       CodeServiceAMO = 3
