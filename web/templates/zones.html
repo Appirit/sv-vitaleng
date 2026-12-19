@@ -1,0 +1,104 @@
+{{/* Zones de l'écran : rendues dans la page, puis renvoyées en hx-swap-oob
+     après chaque action qui modifie l'état. */}}
+
+{{define "zones"}}
+  {{template "zone-cps" .}}
+  {{template "zone-vitale" .}}
+  {{template "zone-grille" .}}
+  {{template "zone-pied" .}}
+{{end}}
+
+{{define "zone-cps"}}
+<div id="zone-cps" class="carte" {{if .OOB}}hx-swap-oob="true"{{end}}>
+  <div class="rond-led">
+    <button class="rond" hx-post="/ui/cps" title="Lire la carte CPS">CPS</button>
+    <span class="led {{if .Sit}}vert{{else}}eteint{{end}}"></span>
+  </div>
+  {{with .Sit}}
+  <div class="infos cliquable" hx-get="/ui/cps/situation" title="Changer de situation">
+    <b>{{.Civilite}} {{.Nom}}</b><br>
+    {{.Specialite}}<br>
+    Num. facturation : {{.NumFact}}<br>
+    Id. nat. : {{.IdNat}}
+    <small>{{.Convention}}<br>{{.Zone}}<br>{{.Indemnites}}</small>
+  </div>
+  {{else}}
+  <div class="infos vide">Cliquez sur CPS pour lire la carte du praticien.</div>
+  {{end}}
+</div>
+{{end}}
+
+{{define "zone-vitale"}}
+<div id="zone-vitale" class="carte" {{if .OOB}}hx-swap-oob="true"{{end}}>
+  <div class="rond-led">
+    <button class="rond" hx-post="/ui/vitale" title="Lire la carte Vitale">Vitale</button>
+    <span class="led {{if .Ben}}vert{{else}}eteint{{end}}"></span>
+  </div>
+  {{with .Ben}}
+  <div class="infos cliquable" hx-get="/ui/vitale/beneficiaire" title="Changer de bénéficiaire">
+    <b>{{masque $.S.Anonyme .Nom}} {{masque $.S.Anonyme .Prenom}}</b><br>
+    N° : {{masque $.S.Anonyme .NIR}}<br>
+    {{.Regime}}<br>
+    {{masque $.S.Anonyme .Naissance}}-{{.Rang}} ({{.Qualite}})
+    <small>
+      {{.DroitsAMO}}{{if $.S.DroitsADRi}} : confirmés par ADRi{{end}}<br>
+      {{with .Mutuelle}}AMC : {{.Nom}}{{if .TiersPayant}} (TP){{end}}{{else}}Pas de complémentaire{{end}}
+    </small>
+  </div>
+  {{else}}
+  <div class="infos vide">Cliquez sur Vitale pour lire la carte du patient.</div>
+  {{end}}
+</div>
+{{end}}
+
+{{define "zone-grille"}}
+<div id="zone-grille" class="grille" {{if .OOB}}hx-swap-oob="true"{{end}}>
+  <div class="defile">
+    <table>
+      <thead>
+        <tr><th class="n"></th><th>Dates</th><th>Actes</th><th>Codification</th><th class="vide"></th>
+            <th class="ald">ALD</th><th class="eur">€</th><th class="qual">Qual. dép.</th></tr>
+      </thead>
+      <tbody>
+        {{range $i, $a := .S.Actes}}
+        <tr class="ligne" hx-get="/ui/actes/{{$i}}" title="Modifier l'acte">
+          <td class="n">{{plus1 $i}}</td>
+          <td>{{date $a.Date}}</td>
+          <td>{{$a.Saisie}}</td>
+          <td>{{$a.Libelle}}</td>
+          <td></td>
+          <td class="ald">{{if $a.ALD}}X{{end}}</td>
+          <td class="eur">{{euros $a.Honoraire}}</td>
+          <td class="qual">{{$a.Qualif}}</td>
+        </tr>
+        {{end}}
+        {{if not .S.Securisee}}
+        <tr class="ajout" id="ajout-acte" hx-get="/ui/actes/nouveau">
+          <td class="n">+</td><td>Ajouter un acte (Inser)</td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        {{end}}
+        <tr class="remplissage"><td class="n"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="total">
+    <span>Total des honoraires perçus</span>
+    <span class="eur">{{euros .S.Total}}</span>
+  </div>
+</div>
+{{end}}
+
+{{define "zone-pied"}}
+<div id="zone-pied" class="pied" {{if .OOB}}hx-swap-oob="true"{{end}}>
+  <div class="statut {{if .S.Securisee}}ok{{end}}">Sécurisé</div>
+  <div class="facture">
+    Facture en cours : {{printf "%09d" .S.NumFacture}}<br>
+    Maladie{{if .S.Config.TPDefaut}} - TP A.M.O.{{end}}
+  </div>
+  <div class="jour">{{.Jour.Format "02/01/06"}}</div>
+  <div class="rond-led fse">
+    <button class="rond" hx-post="/ui/fse" title="Sécuriser la facture">FSE</button>
+    <span class="led {{if .S.Securisee}}vert{{else}}bleu{{end}}"></span>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,187 @@
+{{/* Sous-fenêtres : chaque fragment est injecté dans <dialog id="modal">.
+     Les formulaires héritent de hx-target="#modal" : en cas d'erreur le serveur
+     renvoie le formulaire annoté, en cas de succès une réponse vide (fermeture)
+     et les zones de l'écran à jour. */}}
+
+{{define "entete"}}
+<header><span>{{.}}</span><button type="button" class="fermer" onclick="fermerModal()" title="Fermer (Échap)">×</button></header>
+{{end}}
+
+{{define "modal-message"}}
+<div class="fenetre">
+  {{template "entete" .Titre}}
+  <div class="corps">
+    {{range .Lignes}}<p>{{.}}</p>{{end}}
+  </div>
+  <footer><button type="button" onclick="fermerModal()" autofocus>OK</button></footer>
+</div>
+{{end}}
+
+{{define "modal-situation"}}
+<div class="fenetre">
+  {{template "entete" "Situation de facturation (CPS)"}}
+  <form hx-post="/ui/cps/situation">
+    <div class="corps">
+      <p>La carte CPS contient plusieurs situations. Choisissez celle à utiliser :</p>
+      <table class="liste">
+        <tr><th>N° facturation</th><th>Spécialité</th><th>Zone</th><th></th></tr>
+        {{range $i, $s := .Situations}}
+        <tr {{if eq $i $.Situation}}class="actif"{{end}}>
+          <td>{{$s.NumFact}}</td><td>{{$s.Specialite}}</td><td>{{$s.Zone}}</td>
+          <td><button name="i" value="{{$i}}" {{if eq $i 0}}autofocus{{end}}>Choisir</button></td>
+        </tr>
+        {{end}}
+      </table>
+    </div>
+  </form>
+</div>
+{{end}}
+
+{{define "modal-beneficiaire"}}
+<div class="fenetre">
+  {{template "entete" "Bénéficiaires de la carte Vitale"}}
+  <form hx-post="/ui/vitale/beneficiaire">
+    <div class="corps">
+      <table class="liste">
+        <tr><th>Nom</th><th>Prénom</th><th>Naissance</th><th>Qualité</th><th>AMO</th><th>AMC</th><th></th></tr>
+        {{range $i, $b := .Beneficiaires}}
+        <tr {{if eq $i $.Beneficiaire}}class="actif"{{end}}>
+          <td>{{$b.Nom}}</td><td>{{$b.Prenom}}</td><td>{{$b.Naissance}}-{{$b.Rang}}</td>
+          <td>{{$b.Qualite}}</td><td>{{$b.DroitsAMO}}</td>
+          <td>{{with $b.Mutuelle}}{{.Nom}}{{else}}aucune{{end}}</td>
+          <td><button name="i" value="{{$i}}" {{if eq $i 0}}autofocus{{end}}>Choisir</button></td>
+        </tr>
+        {{end}}
+      </table>
+    </div>
+  </form>
+</div>
+{{end}}
+
+{{define "modal-acte"}}
+<div class="fenetre">
+  {{template "entete" (or (and (ge .Index 0) "Modifier l'acte") "Nouvel acte")}}
+  <form hx-post="/ui/actes{{if ge .Index 0}}/{{.Index}}{{end}}">
+    <div class="corps grille-form">
+      <label>Date des soins</label>
+      <input type="date" name="date" value="{{.Date}}" required>
+
+      <label>Acte (NGAP)</label>
+      <div>
+        <input name="saisie" value="{{.Saisie}}" autofocus autocomplete="off"
+               placeholder="ex. C, 2 AMI 4,5, C = 30"
+               hx-post="/ui/actes/apercu" hx-trigger="load, input changed delay:300ms"
+               hx-target="#apercu" hx-indicator="none">
+        <div id="apercu" class="apercu"></div>
+        <small class="aide">[dénombrement [quantité]] CODE [coefficient] [= honoraire] [[pu=… br=… amc=… f="…"]]</small>
+      </div>
+
+      <label>Qualificatif dépense</label>
+      <select name="qualif">
+        {{$q := .Qualif}}
+        <option value="">(aucun)</option>
+        {{range list "D" "E" "F" "G" "N" "A" "B" "L"}}<option {{if eq . $q}}selected{{end}}>{{.}}</option>{{end}}
+      </select>
+
+      <label>ALD</label>
+      <label class="case"><input type="checkbox" name="ald" {{if .ALD}}checked{{end}}> en rapport avec l'affection longue durée</label>
+    </div>
+    {{with .Erreur}}<p class="erreur">⚠ {{.}}</p>{{end}}
+    <footer>
+      {{if ge .Index 0}}
+      <button type="button" class="danger" hx-delete="/ui/actes/{{.Index}}" hx-confirm="Supprimer cet acte ?">Supprimer</button>
+      {{end}}
+      <span class="espace"></span>
+      <button type="button" onclick="fermerModal()">Annuler</button>
+      <button type="submit" class="principal">Valider</button>
+    </footer>
+  </form>
+</div>
+{{end}}
+
+{{define "modal-amc"}}
+<div class="fenetre">
+  {{template "entete" (printf "Complémentaire (AMC) : %s %s" .Ben.Nom .Ben.Prenom)}}
+  <form hx-post="/ui/amc">
+    <div class="corps grille-form">
+      <label>N° organisme</label><input name="numero" value="{{.AMC.Numero}}" autofocus>
+      <label>Nom</label><input name="nom" value="{{.AMC.Nom}}">
+      <label>Type de contrat</label>
+      <select name="contrat">
+        {{$c := .AMC.Contrat}}
+        {{range list "Responsable" "Non responsable" "CSS"}}<option {{if eq . $c}}selected{{end}}>{{.}}</option>{{end}}
+      </select>
+      <label>Début des droits</label><input name="debut" value="{{.AMC.Debut}}" placeholder="jj/mm/aaaa">
+      <label>Fin des droits</label><input name="fin" value="{{.AMC.Fin}}" placeholder="jj/mm/aaaa">
+      <label>Tiers payant</label>
+      <label class="case"><input type="checkbox" name="tp" {{if .AMC.TiersPayant}}checked{{end}}> tiers payant AMC</label>
+    </div>
+    <footer>
+      <button name="aucune" value="1" class="danger">Sans complémentaire</button>
+      <span class="espace"></span>
+      <button type="button" onclick="fermerModal()">Annuler</button>
+      <button type="submit" class="principal">Valider</button>
+    </footer>
+  </form>
+</div>
+{{end}}
+
+{{define "modal-config"}}
+<div class="fenetre">
+  {{template "entete" "Paramètres du poste"}}
+  <form hx-post="/ui/config">
+    <div class="corps grille-form">
+      <label>Lieu d'exécution</label>
+      <select name="lieu">
+        {{$l := .Lieu}}
+        {{range list "Cabinet" "Domicile" "Établissement"}}<option {{if eq . $l}}selected{{end}}>{{.}}</option>{{end}}
+      </select>
+      <label>Zone tarifaire</label><input name="zone" value="{{.Zone}}">
+      <label>Tiers payant</label>
+      <label class="case"><input type="checkbox" name="tp" {{if .TPDefaut}}checked{{end}}> tiers payant AMO par défaut</label>
+    </div>
+    <footer>
+      <span class="espace"></span>
+      <button type="button" onclick="fermerModal()">Annuler</button>
+      <button type="submit" class="principal">Valider</button>
+    </footer>
+  </form>
+</div>
+{{end}}
+
+{{define "modal-quittance"}}
+<div class="fenetre">
+  {{template "entete" (printf "Quittance : facture %s" .Numero)}}
+  <div class="corps">
+    <p>Patient : <b>{{.Patient}}</b>, sécurisée le {{date .Date}} à {{.Date.Format "15:04"}}</p>
+    <table class="liste">
+      <tr><th>Date</th><th>Acte</th><th>Libellé</th><th class="eur">€</th></tr>
+      {{range .Actes}}<tr><td>{{date .Date}}</td><td>{{.Saisie}}</td><td>{{.Libelle}}</td><td class="eur">{{euros .Honoraire}}</td></tr>{{end}}
+    </table>
+    <table class="parts">
+      <tr><td>Total</td><td class="eur"><b>{{euros .Total}}</b></td></tr>
+      <tr><td>Part AMO (fictive, 70 %)</td><td class="eur">{{euros .PartAMO}}</td></tr>
+      <tr><td>Part AMC</td><td class="eur">{{euros .PartAMC}}</td></tr>
+      <tr><td>Reste à charge assuré</td><td class="eur">{{euros .PartAssure}}</td></tr>
+    </table>
+  </div>
+  <footer><span class="espace"></span><button type="button" onclick="fermerModal()" autofocus>OK</button></footer>
+</div>
+{{end}}
+
+{{define "modal-historique"}}
+<div class="fenetre">
+  {{template "entete" "Historique des factures"}}
+  <div class="corps">
+    {{if .}}
+    <table class="liste">
+      <tr><th>N°</th><th>Date</th><th>Patient</th><th class="eur">Total</th></tr>
+      {{range .}}<tr><td>{{.Numero}}</td><td>{{date .Date}} {{.Date.Format "15:04"}}</td><td>{{.Patient}}</td><td class="eur">{{euros .Total}}</td></tr>{{end}}
+    </table>
+    {{else}}
+    <p>Aucune facture sécurisée dans cette session.</p>
+    {{end}}
+  </div>
+  <footer><span class="espace"></span><button type="button" onclick="fermerModal()" autofocus>Fermer</button></footer>
+</div>
+{{end}}

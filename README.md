@@ -27,7 +27,11 @@ internal/
   pyx/models/          structures d'échange Pyxvital (branche IN), sans dépendance
   orchestrator/        flux de facturation, sessions, ports (interfaces)
   api/                 serveur HTTP local : UI + API, même origine
-web/                   UI HTML/JS embarquée
+                         /ui/ fragments HTMX (ui.go, bouchons dans ui_stub.go)
+                         /api/ API JSON (handlers.go)
+web/                   UI embarquée
+  templates/           gabarits HTMX (page, zones de l'écran, sous-fenêtres)
+  static/              htmx.min.js, app.js, style.css
 testdata/cnda/         scénarios de non-régression
 ```
 

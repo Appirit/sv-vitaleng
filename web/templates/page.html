@@ -1,0 +1,64 @@
+{{define "page"}}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>vitaleng : saisie de facture (maquette)</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<!-- Toute réponse HTMX va par défaut dans la sous-fenêtre #modal -->
+<body hx-target="#modal" hx-swap="innerHTML" hx-indicator="#progression"
+      {{with .Token}}hx-headers='{"X-Token": "{{.}}"}'{{end}}>
+
+<div class="fenetre-app">
+  <div class="titre-app">
+    <span>vitaleng (maquette)</span>
+    <span class="bandeau">&lt;&lt; POUR TESTS UNIQUEMENT : AUCUN SERVICE BRANCHÉ &gt;&gt;</span>
+    <span></span>
+  </div>
+
+  <nav class="menu">
+    {{range $m := list "Fichier" "Edition" "Paramètres" "Fonctions" "Historique" "SCOR" "Téléservices A.M." "Services en Ligne AMC" "appli. CarteVitale" "DMPi" "Aide"}}
+      <button hx-get="/ui/menu/{{$m}}">{{$m}}</button>
+    {{end}}
+  </nav>
+
+  <nav class="onglets">
+    <button hx-get="/ui/amc">Support AMC</button>
+    <button onclick="ajouterActe()">Saisie</button>
+    <button hx-get="/ui/assist-amc">Assist. AMC</button>
+    <button hx-post="/ui/fse">Sécuriser</button>
+    <button hx-get="/ui/quittance">Quittance</button>
+    <button hx-get="/ui/historique">Historique</button>
+  </nav>
+
+  <section class="cartes">
+    {{template "zone-cps" .}}
+    {{template "zone-vitale" .}}
+    <div class="liens">
+      <button hx-post="/ui/effacer" hx-confirm="Effacer la facture en cours ?">[Eff.]</button>
+      <button hx-post="/ui/adri">[ADRi]</button>
+      <button hx-post="/ui/anonyme">[Anonym]</button>
+      <button hx-get="/ui/config">[Config.]</button>
+    </div>
+    <p class="note-adr">Le service ADR est utilisé pour la réalisation d'une facture.</p>
+  </section>
+
+  <section class="saisie">
+    <button class="rond rond-saisie" onclick="ajouterActe()">Saisie</button>
+    {{template "zone-grille" .}}
+  </section>
+
+  {{template "zone-pied" .}}
+
+  <div class="barre">
+    <span class="logo">vitaleng</span>
+    <div id="progression" class="progression"><div></div></div>
+  </div>
+</div>
+
+<dialog id="modal"></dialog>
+</body>
+</html>
+{{end}}
