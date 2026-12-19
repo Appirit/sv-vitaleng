@@ -20,9 +20,9 @@ type Beneficiary struct {
 	PatientKey     string // Cle_patient : clé de session patient (obsolète depuis 1.64)
 	PatientKeyINSC string // Cle_patient_INSC : clé de session patient
 
-	INS        string // INS : code INS des TLSi, forme <num>-<clé>
-	NumeroINSC string // Numero_INSC : numéro INS calculé
-	CleINSC    string // Cle_INSC : clé INS calculé
+	INS       string // INS : code INS des TLSi, forme <num>-<clé>
+	INSCNum   string // Numero_INSC : numéro INS calculé
+	INSCCheck string // Cle_INSC : clé INS calculé
 
 	Rang    int     // Rang : rang du bénéficiaire sur la carte (1, 2...)
 	Porteur Porteur // Porteur : type d'identification du porteur (Vitale 101.7)
@@ -38,13 +38,13 @@ type Beneficiary struct {
 	Qualite     string // Qualite : qualité en clair
 
 	// NIR de l'ouvrant droit
-	Nir    string // Numero : numéro d'immatriculation (13 pos.)
-	CleNir string // Cle
+	NirNum   string // Numero : numéro d'immatriculation (13 pos.)
+	NirCheck string // Cle
 
 	// NIR individuel (optionnel)
-	DateNirIndividuel time.Time // Date_individuel
-	NirIndividuel     string    // Numero_individuel
-	CleNirIndividuel  string    // Cle_individuel
+	NirIndividuelDate  time.Time // Date_individuel
+	NirIndividuelNum   string    // Numero_individuel
+	NirIndividuelCheck string    // Cle_individuel
 
 	Migrant  bool // Migrant : situation de migrant
 	AME      bool // AME : bénéficiaire en AME
