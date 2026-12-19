@@ -1,0 +1,1124 @@
+{
+	"version": "1.40.14-2.5",
+	"source": "GIE SESAM-Vitale PDT-MR-003, Dictionnaire des données du poste de travail v2.5 (janvier 2022), chapitre 4 - Valeurs des données",
+	"dictionaries": {
+		"application": {
+			"title": "Application",
+			"groups": [12],
+			"values": {
+				"TO": "Flux transitant par un OCT",
+				"TR": "Autres cas"
+			}
+		},
+		"cadre_remboursement": {
+			"title": "Cadre de remboursement",
+			"groups": [1410],
+			"values": {
+				"1": "Pas de tiers-payant",
+				"2": "Tiers-payant sur la part obligatoire seulement",
+				"3": "Tiers-payant sur la part obligatoire et la part complémentaire dans le cadre d'une convention de gestion",
+				"4": "Tiers-payant sur la part complémentaire dans le cadre d'une convention de gestion, la part obligatoire n'étant pas à rembourser",
+				"5": "Tiers payant intégral pour le compte des régimes SNCF, RATP ou Mines"
+			}
+		},
+		"categorie_carte_ps": {
+			"title": "Catégorie carte PS",
+			"groups": [1],
+			"values": {
+				"T": "CPS de test",
+				"R": "CPS réelle"
+			}
+		},
+		"code_accord_entente_prealable": {
+			"title": "Code accord entente préalable",
+			"groups": [1840],
+			"values": {
+				"0": "Pas de réponse de la caisse dans le délai réglementaire",
+				"4": "Réponse favorable",
+				"5": "Notion d'urgence",
+				"9": "Acte non soumis à accord préalable"
+			}
+		},
+		"code_agrement": {
+			"title": "Code agrément 1",
+			"groups": [2, 1120, 3240],
+			"values": {
+				"0": "Pas d'agrément radio",
+				"1": "Agrément D ou agrément DDASS",
+				"2": "Agrément A, B, C, E et F",
+				"3": "Agrément G, H et J",
+				"4": "Agrément K",
+				"5": "Agrément L",
+				"6": "Agrément M"
+			}
+		},
+		"code_aiguillage_sts": {
+			"title": "Code aiguillage STS",
+			"groups": [107, 109],
+			"values": {
+				"4": "Service Tarification FFSA",
+				"8": "Service Tarification CTIP",
+				"M": "Service Tarification FNMF",
+				"R": "Service Tarification A8"
+			}
+		},
+		"code_application": {
+			"title": "Code application",
+			"groups": [1321],
+			"values": {
+				"99": "Structure DRE (utilisée par SANTE-PHARMA pour un organisme ayant assuré sa migration de codification)"
+			}
+		},
+		"code_civilite": {
+			"title": "Code civilité (TAB-Civil géré par l'ANS)",
+			"groups": [1],
+			"values": {
+				"01": "Adjudant",
+				"02": "Amiral",
+				"03": "Aspirant",
+				"04": "Aumônier",
+				"05": "Capitaine",
+				"06": "Cardinal",
+				"07": "Chanoine",
+				"08": "Colonel",
+				"09": "Commandant",
+				"10": "Commissaire",
+				"11": "Conseiller",
+				"12": "Directeur",
+				"13": "Docteur",
+				"14": "Douanier",
+				"15": "Epoux(se)",
+				"16": "Evêque",
+				"17": "Général",
+				"18": "Gouverneur",
+				"19": "Ingénieur",
+				"20": "Inspecteur",
+				"21": "Lieutenant",
+				"22": "Madame",
+				"23": "Mademoiselle",
+				"24": "Maître",
+				"25": "Maréchal",
+				"26": "Médecin",
+				"27": "Mesdames",
+				"28": "Mesdemoiselles",
+				"29": "Messieurs",
+				"30": "Monseigneur",
+				"31": "Monsieur",
+				"32": "Notre-Dame",
+				"33": "Pasteur",
+				"34": "Préfet",
+				"35": "Président",
+				"36": "Professeur",
+				"37": "Recteur",
+				"38": "Sergent",
+				"39": "Sous-Préfet",
+				"40": "Technicien",
+				"41": "Veuve"
+			}
+		},
+		"code_complement_prestation": {
+			"title": "Code complément prestation",
+			"groups": [1610],
+			"values": {
+				"F": "Dimanche et jour férié",
+				"N": "Nuit",
+				"U": "Urgence"
+			}
+		},
+		"code_conventionnel": {
+			"title": "Code conventionnel / Code conventionnel de l'exécutant",
+			"groups": [2, 1120, 1870, 3400],
+			"values": {
+				"0": "Non conventionné",
+				"1": "Conventionné",
+				"2": "Conventionné avec dépassement",
+				"3": "Conventionné avec honoraires libres"
+			}
+		},
+		"code_presentation_carnet_medical": {
+			"title": "Code de présentation du carnet médical",
+			"groups": [1130],
+			"values": {
+				"N": "Carnet non présenté",
+				"O": "Carnet présenté"
+			}
+		},
+		"code_diagnostic_compatibilite": {
+			"title": "Code diagnostic compatibilité",
+			"groups": [3311],
+			"values": {
+				"1": "Acte compatible",
+				"2": "Acte appartenant à la même procédure qu'un autre, mais pouvant être associé",
+				"3": "Acte appartenant à la même procédure qu'un autre",
+				"4": "Acte incompatible médicalement avec un autre"
+			}
+		},
+		"code_declaration_medecin_traitant": {
+			"title": "Code existence d'une déclaration de médecin traitant (groupe 104, champ 18, 1er octet)",
+			"groups": [104],
+			"values": {
+				"0": "Le bénéficiaire a déclaré un médecin traitant",
+				"1": "Le bénéficiaire n'a pas déclaré de médecin traitant ou n'est pas concerné par le médecin traitant"
+			}
+		},
+		"code_gestion": {
+			"title": "Code gestion",
+			"groups": [101],
+			"values": {
+				"00": "Valeur non significative",
+				"A1": "Salariés assurés obligatoires",
+				"A2": "Exploitants assurés obligatoires",
+				"A3": "Salariés assurés volontaires",
+				"A4": "Exploitants assurés volontaires",
+				"A5": "Assurés personnels",
+				"N1": "Régime obligatoire",
+				"N2": "Gratuit",
+				"N3": "Biologistes",
+				"N5": "Assurés volontaires",
+				"N6": "CEE",
+				"04": "SNCF",
+				"T1": "Agents actifs",
+				"M1": "Agents actifs",
+				"M2": "Agents invalides et pensionnés",
+				"10": "Régime général",
+				"11": "Régime général assurés retraités",
+				"12": "Régime général assurés non cotisants",
+				"13": "Invalides de guerre",
+				"18": "Adultes handicapés",
+				"20": "Régime général partiel",
+				"23": "Fonctionnaires ouvriers de l'état",
+				"24": "EDF-GDF",
+				"25": "Etudiants",
+				"29": "Collectivités locales",
+				"34": "Artistes auteurs",
+				"40": "Assurés volontaires",
+				"70": "Conventions internationales (CEE et conventions bilatérales)",
+				"85": "Assurés personnels",
+				"86": "AVIP (Assuré Volontaire Inv. Parental)",
+				"87": "RMI (Revenu Minimum d'Insertion)",
+				"89": "Assurés bénéficiaires de la Couverture Maladie Universelle",
+				"90": "Praticiens sauf biologistes"
+			}
+		},
+		"code_justification_exoneration_tm": {
+			"title": "Code justification d'exonération du ticket modérateur",
+			"groups": [1820, 3431],
+			"values": {
+				"0": "Pas d'exonération",
+				"3": "Soins particuliers exonérés",
+				"4": "Soins relatifs aux affections liste, hors liste ou multiples (ALD)",
+				"5": "Assuré ou bénéficiaire exonéré (C.A.S.)",
+				"6": "Exonération régimes spéciaux (Service médical SNCF, régime des Mines)",
+				"7": "Soins dispensés en risque maladie et exonérés dans le cadre d'un dispositif de prévention",
+				"8": "Réservé Régime Général",
+				"9": "FNS",
+				"C": "Soin exonéré en codage CCAM du fait de la nature de l'acte, ou du dépassement du seuil"
+			}
+		},
+		"code_norme_echange": {
+			"title": "Code Norme d'échange",
+			"groups": [1120],
+			"values": {
+				"CS": "Toute famille de PS exerçant en centre de santé hormis les pharmaciens et les fournisseurs",
+				"ER": "Médecin, chirurgien-dentiste, sage-femme",
+				"FR": "Fournisseur",
+				"IF": "Infirmier",
+				"LB": "Laboratoire d'analyses de biologie médicale",
+				"MK": "Masseur-kinésithérapeute",
+				"OO": "Orthophoniste",
+				"OY": "Orthoptiste",
+				"PE": "Pédicure podologue",
+				"PH": "Pharmacien"
+			}
+		},
+		"code_regime": {
+			"title": "Code régime",
+			"groups": [72, 101, 1310],
+			"values": {
+				"00": "Carte de test GIE SESAM-Vitale",
+				"01": "Régime général ; La Mutuelle Des Étudiants - LMDE ; Caisse de Sécurité Sociale de Mayotte",
+				"02": "Régime agricole - MSA",
+				"03": "Régime Social des Indépendants - RSI",
+				"04": "Caisse de Prévoyance et de Retraite du Personnel de la SNCF - CPRPSNCF",
+				"05": "Caisse de Coordination des Assurances Sociales de la RATP - CCAS RATP",
+				"06": "Établissement National des Invalides de la Marine - ENIM",
+				"07": "Caisse Autonome Nationale de la Sécurité Sociale des Mines - CANSSM",
+				"08": "CNMSS",
+				"10": "Caisse de Retraite et de Prévoyance des Clercs et Employés de Notaire - CRPCEN",
+				"14": "Régime de l'Assemblée Nationale",
+				"15": "Régime du Sénat",
+				"16": "Régime du Port Autonome de Bordeaux",
+				"17": "Caisse des Français à l'Étranger - CFE",
+				"80": "Ministère des anciens combattants",
+				"90": "Caisse d'Assurance Vieillesse, Invalidité et Maladie des Cultes - CAVIMAC",
+				"91": "Mutuelle Générale de l'Éducation Nationale - MGEN",
+				"92": "La Mutuelle Générale - LMG",
+				"93": "Mutuelle Générale de la Police - MGP",
+				"94": "MFPS-SOLSANTIS",
+				"95": "Mutuelle Nationale des Hospitaliers - MNH",
+				"96": "Harmonie Fonction Publique - HFP",
+				"99": "Section Locale Mutualiste ; Mutuelle de la Police et des Préfectures - INTERIALE ; Caisse d'Assurance Maladie des Industries Électriques et Gazières - CAMIEG"
+			}
+		},
+		"code_remboursement_exceptionnel": {
+			"title": "Code remboursement exceptionnel",
+			"groups": [2100, 3420],
+			"values": {
+				"O": "Acte remboursable selon circonstances, remboursement demandé par le PS",
+				"N": "Acte remboursable selon circonstances, remboursement non demandé par le PS",
+				"": "Acte non remboursable selon circonstances"
+			}
+		},
+		"code_service_amo_beneficiaire": {
+			"title": "Code service AMO bénéficiaire",
+			"groups": [104],
+			"values": {
+				"00": "Le bénéficiaire n'a pas de service AMO spécifique",
+				"01": "Le bénéficiaire a une CMU complémentaire gérée par une AMO",
+				"02": "Le bénéficiaire a une CMU complémentaire gérée par une AMC en convention ou en délégation avec une AMO",
+				"03": "Le bénéficiaire a une CMU complémentaire gérée par une AMC",
+				"10": "Le bénéficiaire est sortant de CMU complémentaire",
+				"11": "Le bénéficiaire bénéficie du dispositif ACS TP Social AMO",
+				"12": "Le bénéficiaire bénéficie du dispositif TPi ACS A",
+				"13": "Le bénéficiaire bénéficie du dispositif TPi ACS B",
+				"14": "Le bénéficiaire bénéficie du dispositif TPi ACS C"
+			}
+		},
+		"code_service_amo_famille": {
+			"title": "Code service AMO Famille",
+			"groups": [102],
+			"values": {
+				"00": "Pas de service AMO Famille"
+			}
+		},
+		"code_specialite": {
+			"title": "Code spécialité / Code spécialité de l'exécutant",
+			"groups": [2, 1120, 1213, 1214, 1870, 3200, 3220],
+			"values": {
+				"01": "Médecine générale",
+				"02": "Anesthésie-Réanimation",
+				"03": "Cardiologie",
+				"04": "Chirurgie Générale",
+				"05": "Dermatologie et Vénérologie",
+				"06": "Radiologie",
+				"07": "Gynécologie obstétrique",
+				"08": "Gastro-Entérologie et Hépatologie",
+				"09": "Médecine interne",
+				"10": "Neuro-Chirurgie",
+				"11": "Oto-Rhino-Laryngologie",
+				"12": "Pédiatrie",
+				"13": "Pneumologie",
+				"14": "Rhumatologie",
+				"15": "Ophtalmologie",
+				"16": "Chirurgie urologique",
+				"17": "Neuro-Psychiatrie",
+				"18": "Stomatologie",
+				"19": "Chirurgien dentiste",
+				"20": "Réanimation médicale",
+				"21": "Sage-femme",
+				"22": "Spécialiste en médecine générale avec diplôme",
+				"23": "Spécialiste en médecine générale reconnu par l'Ordre",
+				"24": "Infirmier",
+				"25": "Psychologue",
+				"26": "Masseur Kinésithérapeute",
+				"27": "Pédicure Podologue",
+				"28": "Orthophoniste",
+				"29": "Orthoptiste",
+				"30": "Laboratoire d'analyses médicales",
+				"31": "Rééducation Réadaptation fonctionnelle",
+				"32": "Neurologie",
+				"33": "Psychiatrie",
+				"34": "Gériatrie",
+				"35": "Néphrologie",
+				"36": "Chirurgie Dentaire spécialité O.D.F",
+				"37": "Anatomo-Cyto-Pathologie",
+				"38": "Médecin biologiste",
+				"39": "Laboratoire polyvalent",
+				"40": "Laboratoire d'anatomo-cyto-pathologique",
+				"41": "Chirurgie Orthopédique et Traumatologie",
+				"42": "Endocrinologie et Métabolisme",
+				"43": "Chirurgie infantile",
+				"44": "Chirurgie maxillo-faciale",
+				"45": "Chirurgie maxillo-faciale et stomatologie",
+				"46": "Chirurgie plastique reconstructrice et esthétique",
+				"47": "Chirurgie thoracique et cardio-vasculaire",
+				"48": "Chirurgie vasculaire",
+				"49": "Chirurgie viscérale et digestive",
+				"50": "Pharmacie d'officine",
+				"51": "Pharmacie Mutualiste",
+				"53": "Chirurgien dentiste spécialité C.O.",
+				"54": "Chirurgien dentiste spécialité M.B.D.",
+				"60": "Prestataire de type société",
+				"61": "Prestataire artisan",
+				"62": "Prestataire de type association",
+				"63": "Orthésiste",
+				"64": "Opticien",
+				"65": "Audioprothésiste",
+				"66": "Épithésiste Oculariste",
+				"67": "Podo-orthésiste",
+				"68": "Orthoprothésiste",
+				"69": "Chirurgie orale",
+				"70": "Gynécologie médicale",
+				"71": "Hématologie",
+				"72": "Médecine nucléaire",
+				"73": "Oncologie médicale",
+				"74": "Oncologie radiothérapique",
+				"75": "Psychiatrie de l'enfant et de l'adolescent",
+				"76": "Radiothérapie",
+				"77": "Obstétrique",
+				"78": "Génétique médicale",
+				"79": "Obstétrique et Gynécologie médicale",
+				"80": "Santé publique et médecine sociale",
+				"81": "Médecine des Maladies infectieuses et tropicales",
+				"82": "Médecine légale et expertises médicales",
+				"83": "Médecine d'urgence",
+				"84": "Médecine vasculaire",
+				"85": "Allergologie",
+				"86": "Infirmier exerçant en Pratiques Avancées (IPA)"
+			}
+		},
+		"code_zone_ik": {
+			"title": "Code zone IK",
+			"groups": [2, 1120],
+			"values": {
+				"00": "Pas d'indemnité kilométrique",
+				"01": "Indemnités kilométriques plaine",
+				"02": "Indemnités kilométriques montagne"
+			}
+		},
+		"code_zone_tarifaire/pharmacien": {
+			"title": "Code zone tarifaire - Pharmaciens (spécialités 50 et 51)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Conventionné",
+				"40": "Non conventionné"
+			}
+		},
+		"code_zone_tarifaire/prescripteur": {
+			"title": "Code zone tarifaire - Prescripteurs (sauf spécialités 19, 21 et 38)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"11": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"22": "Zone B - Lyon, Marseille",
+				"23": "Zone B - Agglomération +300.000 hab",
+				"24": "Zone B - Agglomération +100.000 hab",
+				"25": "Zone B - Agglomération +50.000 hab",
+				"30": "Zone B - Autres départements et localités",
+				"31": "Zone A - Paris",
+				"32": "Zone B - Lyon, Marseille",
+				"33": "Zone B - Agglomération +300.000 hab",
+				"34": "Zone B - Agglomération +100.000 hab",
+				"35": "Zone B - Agglomération +50.000 hab",
+				"40": "Zone A - Paris et RP",
+				"50": "Zone B - Lyon, Marseille",
+				"60": "Zone C - Agglomération +100.000 hab",
+				"70": "Zone D - Autres départements et localités",
+				"80": "Zone B - Autres départements et localités",
+				"81": "Zone A - Paris",
+				"82": "Zone B - Lyon, Marseille",
+				"83": "Zone B - Agglomération +300.000 hab",
+				"84": "Zone B - Agglomération +100.000 hab",
+				"85": "Zone B - Agglomération +50.000 hab"
+			}
+		},
+		"code_zone_tarifaire/auxiliaire": {
+			"title": "Code zone tarifaire - Auxiliaires médicaux (spécialités 26, 27, 28 et 29)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"20": "Zone B - Lyon, Marseille",
+				"30": "Zone C - Autres départements et localités",
+				"40": "Zone A - Paris, RP, Lyon et Marseille",
+				"50": "Zone B - Agglomération +100.000 hab",
+				"60": "Zone C - Autres départements et localités"
+			}
+		},
+		"code_zone_tarifaire/dentiste": {
+			"title": "Code zone tarifaire - Chirurgiens-dentistes (spécialité 19)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"40": "Zone A - Paris et RP",
+				"50": "Zone B - Lyon, Marseille",
+				"60": "Zone C - Autres départements et localités"
+			}
+		},
+		"code_zone_tarifaire/infirmier": {
+			"title": "Code zone tarifaire - Infirmiers (spécialité 24)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"40": "Zone A - Paris, RP, Lyon et Marseille",
+				"50": "Zone B - Agglomération +100.000 hab",
+				"60": "Zone C - Autres départements et localités"
+			}
+		},
+		"code_zone_tarifaire/sage_femme": {
+			"title": "Code zone tarifaire - Sages-femmes (spécialité 21)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"40": "Zone A - Paris, RP, Lyon et Marseille",
+				"50": "Zone B - Autres départements et localités"
+			}
+		},
+		"code_zone_tarifaire/laboratoire": {
+			"title": "Code zone tarifaire - Laboratoires (spécialités 30, 39 et 40)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"11": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"22": "Zone B - Lyon et Marseille",
+				"23": "Zone B - Agglomération +300.000 habitants",
+				"24": "Zone B - Agglomération +100.000 habitants",
+				"25": "Zone B - Autres départements et localités",
+				"40": "Zone A - Paris, RP, Lyon et Marseille",
+				"50": "Zone B - Agglomération +100.000 hab",
+				"60": "Zone C - Autres départements et localités"
+			}
+		},
+		"code_zone_tarifaire/biologiste": {
+			"title": "Code zone tarifaire - Directeurs de laboratoire médecin (spécialité 38)",
+			"groups": [2, 1120, 1870],
+			"values": {
+				"10": "Zone A - Paris et RP",
+				"11": "Zone A - Paris et RP",
+				"20": "Zone B - Autres départements et localités",
+				"22": "Zone B - Lyon, Marseille",
+				"23": "Zone B - Agglomération +300.000 hab",
+				"24": "Zone B - Agglomération +100.000 hab",
+				"25": "Zone B - Autres départements et localités",
+				"32": "Zone B - Paris, Lyon, Marseille",
+				"33": "Zone B - Agglomération +300.000 hab",
+				"34": "Zone B - Agglomération +100.000 hab",
+				"35": "Zone B - Autres départements et localités",
+				"40": "Zone A - Paris, RP, Lyon et Marseille",
+				"50": "Zone B - Agglomération +100.000 hab",
+				"60": "Zone C - Autres départements et localités",
+				"81": "Zone A - Paris",
+				"82": "Zone B - Lyon, Marseille",
+				"83": "Zone B - Agglomération +300.000 hab",
+				"84": "Zone B - Agglomération +100.000 hab",
+				"85": "Zone B - Autres départements et localités"
+			}
+		},
+		"condition_exercice": {
+			"title": "Condition d'exercice / Condition d'exercice de l'exécutant",
+			"groups": [1120, 1870],
+			"values": {
+				"L": "Libéral",
+				"S": "Salarié",
+				"B": "Bénévole"
+			}
+		},
+		"conditionnement_deconditionne": {
+			"title": "Conditionnement déconditionné",
+			"groups": [1741],
+			"values": {
+				"": "Pas de déconditionnement",
+				"D": "Un des conditionnements du lot est déconditionné (n'est pas délivré dans sa totalité)"
+			}
+		},
+		"decision_avance_frais": {
+			"title": "Décision avance de frais",
+			"groups": [1410],
+			"values": {
+				"O": "Oui",
+				"N": "Non"
+			}
+		},
+		"discipline_prestation": {
+			"title": "Discipline de prestation",
+			"groups": [1830],
+			"values": {
+				"035": "Scanner",
+				"753": "IRM"
+			}
+		},
+		"entete_sujet_message_dre": {
+			"title": "En-tête champ sujet message DRE (ver. CDC)",
+			"groups": [93],
+			"values": {
+				"DR140000": "Flux élaboré par PDT 1.40",
+				"DR140100": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40",
+				"DR140200": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40-V2 ayant intégré l'addendum Réforme",
+				"DR140400": "Flux élaboré par PDT 1.40 ayant intégré l'addendum Pharmaciens",
+				"DR140600": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 6 Fournisseurs et SMG",
+				"DR140610": "Flux élaboré par PDT 1.40 ayant intégré la facturation par ordres transparents",
+				"DR140700": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 7",
+				"DR140800": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 8"
+			}
+		},
+		"entete_sujet_message_fse": {
+			"title": "En-tête champ sujet message FSE (ver. CDC)",
+			"groups": [13],
+			"values": {
+				"SV131000": "Flux élaboré par PDT 1.31 ou TLA 1.31",
+				"SV140000": "Flux élaboré par PDT 1.40",
+				"SV140100": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40",
+				"SV140200": "Flux élaboré par PDT 1.40 V2 ou TLA 1.40-V2 ayant intégré l'addendum Réforme",
+				"SV140400": "Flux élaboré par PDT 1.40 ayant intégré l'addendum Pharmaciens",
+				"SV140600": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 6 Fournisseurs et SMG",
+				"SV140610": "Flux élaboré par PDT 1.40 ayant intégré la facturation par ordres transparents",
+				"SV140700": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 7",
+				"SV140800": "Flux élaboré par PDT 1.40 ayant intégré l'addendum 8"
+			}
+		},
+		"famille_ps": {
+			"title": "Famille du PS",
+			"groups": [1120],
+			"values": {
+				"AM": "Auxiliaires Médicaux",
+				"FR": "Fournisseurs",
+				"LB": "Laboratoires d'analyses de biologie médicale",
+				"PH": "Pharmaciens",
+				"PR": "Prescripteurs"
+			}
+		},
+		"habilitation_signer_lot": {
+			"title": "Habilitation à signer un lot",
+			"groups": [2],
+			"values": {
+				"0": "Non",
+				"1": "Oui"
+			}
+		},
+		"habilitation_signer_facture": {
+			"title": "Habilitation à signer une Facture",
+			"groups": [2],
+			"values": {
+				"0": "Non",
+				"1": "Oui"
+			}
+		},
+		"identifiant_module_sts": {
+			"title": "Identifiant du module STS",
+			"groups": [1450],
+			"values": {
+				"4": "Module de tarification FFSA",
+				"8": "Module de tarification CTIP",
+				"M": "Module de tarification FNMF",
+				"R": "Module de tarification A8",
+				"U": "Module de tarification CMU"
+			}
+		},
+		"indicateur_signature": {
+			"title": "Indicateur de signature",
+			"groups": [1150],
+			"values": {
+				"2": "Facture signée par le PS remplaçant"
+			}
+		},
+		"indicateur_substitution": {
+			"title": "Indicateur de substitution",
+			"groups": [1740],
+			"values": {
+				"": "Pas de substitution",
+				"N": "Refus de substitution",
+				"U": "Substitution pour Urgence ou Accord du médecin"
+			}
+		},
+		"indicateur_traitement_amc": {
+			"title": "Indicateur de traitement AMC",
+			"groups": [109, 1321],
+			"values": {
+				"00": "Pas de DRE possible, pas de flux de rectification possible entre AMO et AMC",
+				"12": "DRE possible en HTP, pas de flux de rectification possible entre AMO et AMC",
+				"13": "DRE possible en HTP, flux de rectification possible entre AMO et AMC",
+				"22": "DRE possible en TP, pas de flux de rectification possible entre AMO et AMC",
+				"23": "DRE possible en TP, flux de rectification possible entre AMO et AMC",
+				"32": "DRE possible en TP et HTP, pas de flux de rectification possible entre AMO et AMC",
+				"33": "DRE possible en TP et HTP, flux de rectification possible entre AMO et AMC",
+				"60": "Bénéficiaire CMU complémentaire, pas de DRE possible, pas de flux de rectification possible entre AMO et AMC",
+				"62": "Bénéficiaire CMU complémentaire, DRE possible, pas de flux de rectification possible entre AMO et AMC",
+				"63": "Bénéficiaire CMU complémentaire, DRE possible, flux de rectification possible entre AMO et AMC",
+				"72": "Bénéficiaire sortant de CMU complémentaire, DRE possible, pas de flux de rectification possible entre AMO et AMC",
+				"73": "Bénéficiaire sortant de CMU complémentaire, DRE possible, flux de rectification possible entre AMO et AMC"
+			}
+		},
+		"indicateur_traitement_mutuelle": {
+			"title": "Indicateur de traitement Mutuelle",
+			"groups": [107],
+			"values": {
+				"00": "Pas de tiers-payant complémentaire autorisé",
+				"01": "Tiers-payant complémentaire autorisé selon accord entre PS et AMC",
+				"02": "Tiers-payant complémentaire autorisé selon réglementation",
+				"62": "Bénéficiaire de la CMU Tiers payant réglementaire. Pas d'éclatement possible",
+				"71": "Bénéficiaire sortant de CMU complémentaire. Pas d'éclatement possible"
+			}
+		},
+		"indicateur_medicament_delivre": {
+			"title": "Indicateur du médicament délivré",
+			"groups": [1740],
+			"values": {
+				"0": "Médicament n'appartenant pas à un groupe générique",
+				"1": "Médicament générique non soumis à TFR",
+				"4": "Référent du groupe générique non soumis à TFR",
+				"5": "Référent du groupe générique soumis à TFR",
+				"7": "Générique soumis à TFR"
+			}
+		},
+		"indicateur_regime_alsace_moselle": {
+			"title": "Indicateur régime Alsace - Moselle",
+			"groups": [1511],
+			"values": {
+				"O": "Régime local Alsace Moselle",
+				"N": "Pas de régime local Alsace-Moselle"
+			}
+		},
+		"lieu_execution": {
+			"title": "Lieu d'exécution",
+			"groups": [1610, 3420],
+			"values": {
+				"0": "Lieu d'exercice du PS",
+				"1": "Domicile du patient"
+			}
+		},
+		"mode_prescription": {
+			"title": "Mode de prescription",
+			"groups": [1740],
+			"values": {
+				"": "Non renseigné",
+				"M": "Mention du médecin sur la prescription «non substituable»"
+			}
+		},
+		"mode_traitement": {
+			"title": "Mode de traitement",
+			"groups": [1830],
+			"values": {
+				"19": "Actes d'imagerie médicale"
+			}
+		},
+		"mode_exercice": {
+			"title": "Mode d'exercice",
+			"groups": [2],
+			"values": {
+				"00": "Libéral, exploitant, commerçant",
+				"01": "Salarié",
+				"04": "Remplaçant",
+				"07": "Bénévole"
+			}
+		},
+		"motif_exoneration_acte": {
+			"title": "Motif d'exonération de l'acte",
+			"groups": [3440],
+			"values": {
+				"N": "Soins exonérés pour les nouveaux nés"
+			}
+		},
+		"nature_assurance": {
+			"title": "Nature d'assurance",
+			"groups": [3230],
+			"values": {
+				"AS": "Assurance Maladie",
+				"MA": "Maternité",
+				"AT": "Accident du Travail",
+				"PM": "Prévention Maladie",
+				"SG": "Soins médicaux Gratuits"
+			}
+		},
+		"nature_piece_justificative_amo": {
+			"title": "Nature de la pièce justificative pour l'AMO",
+			"groups": [1420],
+			"values": {
+				"0": "L'assuré n'a présenté aucune pièce justificative",
+				"1": "L'assuré a présenté un bulletin de salaire, une attestation de droits, une prise en charge pour l'AME, une attestation de bénéficiaire CMU-C, etc.",
+				"2": "L'assuré a présenté sa Carte d'assuré social ou le Professionnel de Santé a consulté le fichier patient par télématique",
+				"4": "L'assuré a présenté sa carte Vitale"
+			}
+		},
+		"nature_operation": {
+			"title": "Nature d'opération",
+			"groups": [1110],
+			"values": {
+				"1": "Normale"
+			}
+		},
+		"niveau_erreur": {
+			"title": "Niveau de l'erreur",
+			"groups": [3520],
+			"values": {
+				"O": "Règle outrepassable",
+				"N": "Règle non outrepassable"
+			}
+		},
+		"option_coordination": {
+			"title": "Option de coordination",
+			"groups": [1180],
+			"values": {
+				"O": "Le PS a opté pour l'option de coordination",
+				"": "Autres cas"
+			}
+		},
+		"origine_prescription": {
+			"title": "Origine de la prescription",
+			"groups": [1230],
+			"values": {
+				"T": "Médecin traitant",
+				"O": "Médecin correspondant",
+				"P": "Autre situation du parcours de soins",
+				"S": "Hors parcours de soins",
+				"A": "Renouvellement Adapté (optique)",
+				"I": "Renouvellement à l'Identique de la prescription Initiale (optique)"
+			}
+		},
+		"qualificatif_depense": {
+			"title": "Qualificatif de la dépense",
+			"groups": [1610, 1620, 1630],
+			"values": {
+				"D": "Entente directe, réservée aux stomatologues et chirurgiens dentistes",
+				"E": "Exigence particulière du malade",
+				"F": "Déplacement non prescrit",
+				"G": "Acte gratuit",
+				"N": "Acte à ne pas rembourser en AMO",
+				"A": "Dépassement Autorisé",
+				"B": "Dépassement Autorisé et entente directe",
+				"L": "Prestation soumise à un accord de prise en charge SMG"
+			}
+		},
+		"qualite": {
+			"title": "Qualité",
+			"groups": [104, 1130],
+			"values": {
+				"00": "Assuré",
+				"01": "Ascendant, descendant, collatéraux ascendants",
+				"02": "Conjoint",
+				"03": "Conjoint divorcé",
+				"04": "Concubin",
+				"05": "Conjoint séparé",
+				"06": "Enfant",
+				"08": "Conjoint veuf",
+				"09": "Autre ayant-droit"
+			}
+		},
+		"rang_naissance": {
+			"title": "Rang de naissance",
+			"groups": [104, 1130],
+			"values": {
+				"1": "Pas de jumeau ou premier jumeau ou premier triplet",
+				"2": "Deuxième jumeau ou deuxième triplet",
+				"3": "Troisième triplet",
+				"4": "Rang de naissance 4",
+				"5": "Rang de naissance 5",
+				"6": "Rang de naissance 6",
+				"7": "Rang de naissance 7",
+				"8": "Rang de naissance 8",
+				"9": "Rang de naissance 9"
+			}
+		},
+		"rang_lot": {
+			"title": "Rang du lot",
+			"groups": [16],
+			"values": {
+				"4": "Lot courant (ni le premier ni le dernier de la série)",
+				"5": "Premier lot de la série de lots à formater",
+				"6": "Dernier lot à formater dans la série de lots",
+				"7": "Lot unique à formater (série composée de ce seul lot)"
+			}
+		},
+		"secteur_activite": {
+			"title": "Secteur d'activité",
+			"groups": [2],
+			"values": {
+				"10": "Etablissement Public de santé",
+				"11": "Hôpitaux Militaires",
+				"16": "Etablissement Privé PSPH",
+				"17": "Etablissement Privé Non PSPH",
+				"25": "Dispensaire de soins",
+				"26": "Autres structures de soins relevant du Service de santé des armées",
+				"31": "Cabinet individuel",
+				"32": "Cabinet de Groupe",
+				"33": "Exercice en Société",
+				"34": "Secteur privé PH temps plein",
+				"35": "Transport sanitaire",
+				"37": "Entreprise d'intérim",
+				"41": "Etablissement de Soins et Prévention",
+				"42": "Prévention et Soins en Entreprise",
+				"43": "Santé scolaire & universitaire",
+				"44": "Recrutement & gestion RH",
+				"45": "P.M.I. Planification familiale",
+				"51": "Etablissement pour Handicapés",
+				"52": "Com/Marketing/Consulting/Media",
+				"53": "Etablissement Personnes Agées",
+				"54": "Etablissement Aide à la famille",
+				"55": "Etablissement d'enseignement",
+				"56": "Etablissements de protection de l'enfance",
+				"57": "Etablissements d'hébergement et de réadaptation",
+				"58": "Recherche",
+				"61": "Assurance Privée",
+				"62": "Organisme de Sécurité Sociale",
+				"65": "Ministère & Serv. Déconcentrés",
+				"66": "Collectivités Territoriales",
+				"68": "Asso et orga humanitaire",
+				"71": "LABM",
+				"75": "Autre établissement Sanitaire",
+				"81": "Prod. & Com. Gros Bien Med.",
+				"85": "Comm. Détail de biens médicaux",
+				"86": "Pharmacie d'officine",
+				"87": "Centre de dialyse",
+				"88": "Para-pharmacie",
+				"91": "Autre secteur d'activité",
+				"92": "Secteur non défini",
+				"93": "Centre anti-cancer",
+				"94": "Centre de transfusion sanguine",
+				"95": "Répart. Distrib. Fab. Exploit. Import Médicaments et Dispositifs Médicaux",
+				"96": "Incendies et secours",
+				"97": "Entreprises industrielles et tertiaires hors industries pharmaceutiques",
+				"98": "Entité d'un TOM",
+				"99": "Fab. Exploit. Import. Médicaments et Dispositifs Médicaux"
+			}
+		},
+		"syntaxe_utilisee": {
+			"title": "Syntaxe utilisée",
+			"groups": [13],
+			"values": {
+				"B": "Syntaxe B2"
+			}
+		},
+		"top_centre_sante": {
+			"title": "Top centre de santé",
+			"groups": [1120],
+			"values": {
+				"O": "La famille de spécialité du PS est celle des centres de santé",
+				"N": "La famille de spécialité du PS est autre que celle des centres de santé"
+			}
+		},
+		"top_cmu": {
+			"title": "Top CMU",
+			"groups": [3700],
+			"values": {
+				"0": "Pas de CMU",
+				"1": "CMU"
+			}
+		},
+		"top_compatibilite_acte_ccam": {
+			"title": "Top compatibilité acte CCAM",
+			"groups": [3311],
+			"values": {
+				"O": "Acte compatible avec tous les autres actes",
+				"N": "Acte incompatible avec un autre acte"
+			}
+		},
+		"top_compatibilite_dent": {
+			"title": "Top compatibilité de la dent n",
+			"groups": [3301],
+			"values": {
+				"O": "Dent compatible avec l'acte",
+				"N": "Dent incompatible avec l'acte"
+			}
+		},
+		"top_deconditionnement": {
+			"title": "Top déconditionnement",
+			"groups": [1740],
+			"values": {
+				"D": "Le médicament est déconditionné",
+				"": "Pas de déconditionnement"
+			}
+		},
+		"top_dispositif_prevention": {
+			"title": "Top dispositif de prévention",
+			"groups": [3430],
+			"values": {
+				"O": "Soins effectués dans le cadre d'un dispositif de prévention",
+				"N": "Soins effectués hors du cadre d'un dispositif de prévention"
+			}
+		},
+		"top_exoneration_autres_actes": {
+			"title": "Top exonération autres actes",
+			"groups": [3441],
+			"values": {
+				"O": "L'acte exonère les autres actes de la facture dispensés à la même date",
+				"N": "L'acte n'exonère pas les autres actes de la facture dispensés à la même date"
+			}
+		},
+		"top_medecin_referent": {
+			"title": "Top médecin référent",
+			"groups": [3700],
+			"values": {
+				"O": "Médecin référent",
+				"N": "Médecin non référent"
+			}
+		},
+		"tops_affichage_modification": {
+			"title": "Tops affichage et modification",
+			"groups": [3790],
+			"values": {
+				"O": "Obligatoire : le champ doit être affiché au PS",
+				"F": "Facultatif : le champ peut être affiché et modifié par le PS",
+				"N": "Non : le champ ne doit être ni affiché, ni modifié par le PS"
+			}
+		},
+		"type_contexte_facturation": {
+			"title": "Type contexte de facturation",
+			"groups": [110],
+			"values": {
+				"ML": "Nature d'assurance maladie",
+				"MT": "Nature d'assurance maternité",
+				"AT": "Nature d'assurance accident du travail",
+				"SG": "Nature d'assurance soins médicaux gratuits"
+			}
+		},
+		"type_association": {
+			"title": "Type d'association",
+			"groups": [3321],
+			"values": {
+				"P": "Association non dentaire prévue",
+				"N": "Association non dentaire non prévue",
+				"D": "Association prévue de type dentaire",
+				"E": "Association non prévue de type dentaire"
+			}
+		},
+		"type_carte_lecteur": {
+			"title": "Type de carte dans le lecteur",
+			"groups": [67],
+			"values": {
+				"00": "Pas de carte détectée",
+				"01": "Carte Vitale1 ou Vitale2",
+				"02": "Carte CPS",
+				"04": "La carte n'est ni de type CPS ni du type Vitale",
+				"05": "Information non disponible"
+			}
+		},
+		"type_carte_ps": {
+			"title": "Type de carte PS",
+			"groups": [1],
+			"values": {
+				"00": "Carte de Professionnel de Santé (CPS)",
+				"01": "Carte de Professionnel de Santé en Formation (CPF)",
+				"02": "Carte de Personnel d'Établissement de Santé (CDE/CPE)",
+				"03": "Carte de Personnel Autorisé (CDA/CPA)",
+				"04": "Carte de Personne Morale"
+			}
+		},
+		"type_carte_vitale": {
+			"title": "Type de carte Vitale",
+			"groups": [101],
+			"values": {
+				"R": "Carte Vitale réelle",
+				"T": "Carte Vitale de test",
+				"D": "Carte Vitale de démonstration"
+			}
+		},
+		"type_code_cip": {
+			"title": "Type de code CIP du médicament délivré / prescrit",
+			"groups": [1740],
+			"values": {
+				"A": "Code CIP du médicament allopathique sur 7 caractères",
+				"B": "Code CIP du médicament sur 13 caractères",
+				"6": "Code CIP du médicament homéopathique sur 7 caractères «Petit labo.»",
+				"7": "Code CIP du médicament homéopathique sur 7 caractères «Grand labo.»"
+			}
+		},
+		"type_contrat": {
+			"title": "Type de contrat",
+			"groups": [1321],
+			"default": "Autres cas : transmission directe à l'AMO",
+			"values": {
+				"89": "Bénéficiaire CMU complémentaire : transmission à l'AMO",
+				"99": "Eclatement des flux par un OCT"
+			}
+		},
+		"type_flux": {
+			"title": "Type de flux",
+			"groups": [13, 93],
+			"values": {
+				"T": "Flux de test",
+				"D": "Flux de démonstration",
+				"R": "Flux réel"
+			}
+		},
+		"type_services_associes": {
+			"title": "Type de services associés",
+			"groups": [107, 109],
+			"values": {
+				"1": "Numéro téléphonique",
+				"2": "Code Minitel",
+				"3": "Adresse Transpac",
+				"4": "Adresse Internet",
+				"5": "Texte libre",
+				"6": "Informations structurées à afficher",
+				"7": "Informations structurées à traiter",
+				"R": "Valeur réservée à l'usage de la carte"
+			}
+		},
+		"type_identification_porteur": {
+			"title": "Type d'identification du porteur de la carte",
+			"groups": [101],
+			"values": {
+				"A": "Le n° national d'immatriculation est celui de l'assuré",
+				"B": "Le n° national d'immatriculation est celui de l'ayant-droit"
+			}
+		},
+		"type_identification_nationale": {
+			"title": "Type d'identification nationale",
+			"groups": [1],
+			"values": {
+				"0": "N° ADELI",
+				"1": "Id Cabinet ADELI + N° employé",
+				"2": "N° DRASS",
+				"3": "N° FINESS + N° employé",
+				"4": "N° SIREN + N° employé",
+				"5": "N° SIRET + N° employé",
+				"6": "Id Cabinet RPPS + N° employé",
+				"8": "N° RPPS",
+				"9": "N° Etudiant Médecin type ADELI sur 9 caractères"
+			}
+		},
+		"type_identification_structure": {
+			"title": "Type d'identification structure",
+			"groups": [2, 16, 1140],
+			"values": {
+				"0": "N° cabinet ADELI",
+				"1": "N° FINESS",
+				"2": "N° SIREN",
+				"3": "N° SIRET",
+				"4": "N° Cabinet RPPS"
+			}
+		},
+		"type_emetteur_fichier": {
+			"title": "Type émetteur fichier",
+			"groups": [8, 14, 88, 94],
+			"values": {
+				"TP": "Professionnel de Santé hors établissement",
+				"TE": "Etablissement ou Centre de Soin",
+				"SI": "Autre : Société Civile Professionnelle ou Société Civile de Moyens"
+			}
+		},
+		"type_emetteur_lot": {
+			"title": "Type émetteur lot",
+			"groups": [13],
+			"values": {
+				"2": "N° Assurance Maladie"
+			}
+		},
+		"type_fonctionnel_tla": {
+			"title": "Type fonctionnel du TLA",
+			"groups": [65],
+			"values": {
+				"01": "TLA Prescripteurs",
+				"02": "TLA Auxiliaires Médicaux",
+				"03": "TLA Prescripteurs / Auxiliaires Médicaux",
+				"04": "TLA Pharmaciens",
+				"05": "TLA réduits"
+			}
+		},
+		"type_prestation": {
+			"title": "Type prestation",
+			"groups": [1730],
+			"values": {
+				"A": "Achat",
+				"E": "Entretien",
+				"L": "Location",
+				"P": "Frais de port",
+				"R": "Réparation",
+				"S": "Service",
+				"V": "Livraison"
+			}
+		}
+	}
+}
