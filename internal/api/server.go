@@ -4,26 +4,36 @@ import (
 	"net/http"
 
 	"vitaleng/internal/orchestrator"
+	"vitaleng/internal/pyxcompat"
 	"vitaleng/web"
 )
 
 // Serveur HTTP local : UI et API sur la même origine
 //
-//	/static/...  fichiers fixes (htmx, script, feuille de style)
-//	/            page de saisie (HTML)
-//	/ui/...      fragments HTMX (HTML)       -> ui.go
-//	/api/...     API JSON                    -> handlers.go
+//	/static/...          fichiers fixes (htmx, script, feuille de style)
+//	/                    page de saisie (HTML)
+//	/ui/...              fragments HTMX (HTML)                 -> ui.go
+//	/api/...             API JSON, sans état                   -> handlers.go
+//	/PYXVITALSHOW?<cmd>  compatibilité Pyxvital, session unique -> pyxcompat.go
 //
-// Les deux familles appellent le même orchestrateur ; seul le format change.
+// Toutes les familles appellent le même orchestrateur, lui-même sans état.
+// Seule la compatibilité Pyxvital conserve une facture en cours (pyxcompat.Store).
 type Server struct {
 	addr  string
 	orch  *orchestrator.Orchestrator
 	ui    *ui
-	token string // jeton injecté dans la page servie, exigé sur /api/
+	pyx   *pyxcompat.Store // session courante unique de la compatibilité Pyxvital
+	seal  *sealer          // scellement des données lues, pour l'API sans état
+	token string           // jeton injecté dans la page servie, exigé sur /api/
 }
 
 func NewServer(addr string, o *orchestrator.Orchestrator) *Server {
-	s := &Server{addr: addr, orch: o}
+	s := &Server{
+		addr: addr,
+		orch: o,
+		pyx:  pyxcompat.NewStore(o.Settings),
+		seal: newSealer(),
+	}
 	s.ui = newUI(s.token)
 	return s
 }
@@ -43,13 +53,14 @@ func (s *Server) routes() http.Handler {
 	// interface HTMX
 	s.ui.routes(mux)
 
-	// API JSON
-	mux.HandleFunc("POST /api/sessions", s.open)
-	mux.HandleFunc("POST /api/sessions/{id}/cards", s.readCards)
-	mux.HandleFunc("PUT /api/sessions/{id}/selection", s.selectParties)
-	mux.HandleFunc("POST /api/sessions/{id}/rights", s.checkRights)
-	mux.HandleFunc("PUT /api/sessions/{id}/input", s.updateInput)
-	mux.HandleFunc("POST /api/sessions/{id}/submit", s.submit)
-	mux.HandleFunc("DELETE /api/sessions/{id}", s.close)
+	// API JSON sans état
+	mux.HandleFunc("POST /api/cps", s.readCPS)
+	mux.HandleFunc("POST /api/vitale", s.readVitale)
+	mux.HandleFunc("POST /api/rights", s.checkRights)
+	mux.HandleFunc("POST /api/evaluate", s.evaluate)
+	mux.HandleFunc("POST /api/submit", s.submit)
+
+	// compatibilité Pyxvital
+	mux.HandleFunc("GET /PYXVITALSHOW", s.pyxShow)
 	return s.guard(mux)
 }

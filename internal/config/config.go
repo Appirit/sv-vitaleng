@@ -20,5 +20,5 @@ type AdriConfig struct {
 
 // Charge la configuration (fichier, puis surcharge par l'environnement)
 func Load() (Config, error) {
-	return Config{Listen: "127.0.0.1:14400"}, nil
+	return Config{Listen: "127.0.0.1:14000"}, nil
 }
