@@ -3,13 +3,13 @@ package pricing
 import (
 	"time"
 
-	"vitaleng/internal/annex2"
+	"github.com/Appirit/sv-annexe2.git"
 	"vitaleng/internal/domain"
 )
 
 // Accès aux tarifs, vu du calcul
 type Referential interface {
-	Lookup(t annex2.TableID, code string, at time.Time) (annex2.Entry, bool)
+	Lookup(t annexe2.TableID, code string, at time.Time) (annexe2.Entry, bool)
 }
 
 // Calcul : base de remboursement, taux, parts AMO / AMC / patient

@@ -6,7 +6,7 @@ package main
 import (
 	"fmt"
 
-	"gitlab.pyxdev.fr/noyau/go-libs/ssvutils.git/dico"
+	"github.com/Appirit/sv-ssvutils.git/dico"
 )
 
 func main() {

@@ -9,8 +9,7 @@ cmd/vitaleng/          point d'entrée : seul endroit qui assemble les dépendan
 internal/
   config/              configuration du poste et paramètres de facturation
   domain/              modèle métier pur (bénéficiaire, praticien, actes, résultat, facture)
-  annex2/              données de l'annexe II : tables datées et versionnées
-    tables/            fichiers des tables (embarqués, remplaçables par un répertoire externe)
+  (annexe II : module ../annexe2, github.com/Appirit/sv-annexe2.git)
   rules/               moteur de règles AM : fonction pure, ni I/O ni horloge
     beneficiary/       identification, droits AMO/AMC à la date des soins
     practitioner/      situation de facturation, secteur, mode d'exercice
@@ -24,6 +23,7 @@ internal/
     billing/           domaine -> TLV -> API SV (formatage, sécurisation)
     pyx/               format Pyxvital (pyx/models) -> domaine
   pyx/models/          structures d'échange Pyxvital (branche IN), sans dépendance
+  pinentry/            saisie locale du code porteur CPS (fenêtre native, jamais via l'UI web)
   orchestrator/        flux de facturation, sessions, ports (interfaces)
   api/                 serveur HTTP local : UI + API, même origine
                          /ui/ fragments HTMX (ui.go, bouchons dans ui_stub.go)
@@ -39,7 +39,7 @@ testdata/cnda/         scénarios de non-régression
 ```
 cmd -> api -> orchestrator -> (ports) <- adapter -> apissv8
                     |
-              rules, pricing -> annex2 -> domain
+              rules, pricing -> annexe2 (../annexe2), domain
 ```
 
 - `domain` n'importe rien.
