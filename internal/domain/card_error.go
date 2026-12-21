@@ -23,3 +23,9 @@ func (e *CardError) CodeText() string {
 	}
 	return fmt.Sprintf("0x%04X", e.Code)
 }
+
+// ErrVirtualCardNotFound : fichier de carte virtuelle absent du dossier de travail des API SSV
+var ErrVirtualCardNotFound = errors.New("carte virtuelle inexistante dans le RepertoireTravail du sesam.ini")
+
+// ErrInvalidVirtualCard : nom de carte virtuelle refusé
+var ErrInvalidVirtualCard = errors.New("nom de carte virtuelle incorrect : nom de fichier simple attendu, ex. 0115.in")

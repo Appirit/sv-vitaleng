@@ -19,6 +19,11 @@ type Session struct {
 	State         State
 	Beneficiaries []domain.Beneficiary  // lus sur la carte, au choix
 	Situations    []domain.Practitioner // lues sur la CPS, au choix
-	Input         domain.EvaluationInput
-	Last          domain.Result // dernier résultat (consignes UI)
+
+	// choix parmi les listes ci-dessus, nil = pas encore choisi
+	Beneficiary *domain.Beneficiary
+	Situation   *domain.Practitioner
+
+	Input domain.EvaluationInput
+	Last  domain.Result // dernier résultat (consignes UI)
 }

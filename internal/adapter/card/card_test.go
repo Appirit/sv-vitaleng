@@ -143,7 +143,7 @@ func TestReadCPSSerialNum(t *testing.T) {
 
 func TestReadCPSNotReady(t *testing.T) {
 	prompter := &fakePrompter{codes: []string{"1111"}}
-	_, err := New(ssv.Idle(), prompter).ReadCPS(t.Context())
+	_, err := New(ssv.Idle(ssv.Options{}), prompter).ReadCPS(t.Context())
 	if !errors.Is(err, domain.ErrCardAPINotReady) || len(prompter.given) != 0 {
 		t.Fatalf("%v, %d saisies", err, len(prompter.given))
 	}

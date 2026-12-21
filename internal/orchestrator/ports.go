@@ -11,6 +11,7 @@ import (
 
 type CardReader interface {
 	ReadVitale(ctx context.Context) ([]domain.Beneficiary, error)
+	ReadVitaleSerialNum(ctx context.Context) (string, error)
 	ReadCPS(ctx context.Context) ([]domain.Practitioner, error)
 }
 

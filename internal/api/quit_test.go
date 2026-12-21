@@ -31,7 +31,7 @@ func TestQuit(t *testing.T) {
 		t.Fatal(err)
 	}
 	cards := waitingCards{started: make(chan struct{})}
-	s := NewServer(orchestrator.New(orchestrator.Deps{Cards: cards}), nil)
+	s := NewServer(orchestrator.New(orchestrator.Deps{Cards: cards}), nil, nil)
 	served := make(chan error, 1)
 	go func() { served <- s.Serve(ln) }()
 
@@ -72,7 +72,7 @@ func TestQuit(t *testing.T) {
 // Un autre site ouvert dans le navigateur, ou un simple lien (GET), ne peut pas arrêter le serveur
 func TestQuitRefused(t *testing.T) {
 	for _, method := range []string{"POST", "GET"} {
-		s := NewServer(orchestrator.New(orchestrator.Deps{}), nil)
+		s := NewServer(orchestrator.New(orchestrator.Deps{}), nil, nil)
 		r := httptest.NewRequest(method, "/api/quit", nil)
 		r.Host = "127.0.0.1:14400"
 		r.Header.Set("Origin", "https://exemple.fr")

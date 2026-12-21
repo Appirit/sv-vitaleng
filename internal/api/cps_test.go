@@ -36,7 +36,7 @@ func TestReadCPS(t *testing.T) {
 		{errors.New("autre"), 500, ""},
 	} {
 		w := httptest.NewRecorder()
-		s := NewServer(orchestrator.New(orchestrator.Deps{Cards: fakeCards{err: tc.err}}), nil)
+		s := NewServer(orchestrator.New(orchestrator.Deps{Cards: fakeCards{err: tc.err}}), nil, nil)
 		s.routes().ServeHTTP(w, httptest.NewRequest("POST", "/api/cps/read", nil))
 
 		var got struct {

@@ -6,6 +6,7 @@ import (
 	"log"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
 	"github.com/Appirit/sv-apissv9.git/pkg/apissv9"
@@ -15,7 +16,7 @@ import (
 	"vitaleng/internal/pinentry"
 )
 
-// Codes retour de SSV_LireCartePS relatifs au code porteur
+// Codes retour de SSV_LireCartePS et SSV_LireDroitsVitale relatifs au code porteur
 const (
 	crWrongPIN    apicr.SsvCR = 0xF003 // code porteur erroné
 	crPINRequired apicr.SsvCR = 0xFF21 // code porteur non renseigné
@@ -27,6 +28,9 @@ type PinPrompter interface {
 	AskPIN(ctx context.Context, req pinentry.Request) ([]byte, error)
 }
 
+// Lecture d'une carte ; pin nil : utilise le code déjà présenté à la CPS
+type readFunc func(pin []byte) ([]byte, apicr.SsvCR)
+
 // Lecture Vitale / CPS via les wrappers.
 // PC/SC et API SV non réentrants : une goroutine propriétaire sérialise les accès.
 type Reader struct {
@@ -34,16 +38,19 @@ type Reader struct {
 	pin  PinPrompter
 	sv   *ssv.Runtime
 
-	cpsMu   sync.Mutex // une seule lecture CPS, donc une seule saisie de code, à la fois
-	lireCPS func(pin []byte) ([]byte, apicr.SsvCR)
+	pinMu      sync.Mutex // une seule lecture, donc une seule saisie de code, à la fois
+	lireCPS    readFunc
+	lireVitale readFunc
 	// groupe 3, absent de la réponse de lireCPS ; sans code porteur
-	identifierCPS func() ([]byte, apicr.SsvCR)
-	numSerieCPS   func() (string, apicr.SsvCR)
+	identifierCPS  func() ([]byte, apicr.SsvCR)
+	numSerieCPS    func() (string, apicr.SsvCR)
+	numSerieVitale func() (string, apicr.SsvCR)
 }
 
 func New(sv *ssv.Runtime, pin PinPrompter) *Reader {
 	r := &Reader{cmds: make(chan func()), pin: pin, sv: sv,
-		lireCPS: lireCartePS, identifierCPS: identifierPorteurCPS, numSerieCPS: lireNumSerieCPS}
+		lireCPS: lireCartePS, lireVitale: lireDroitsVitale, identifierCPS: identifierPorteurCPS, numSerieCPS: lireNumSerieCPS,
+		numSerieVitale: lireNumSerieVitale}
 	go r.loop()
 	return r
 }
@@ -67,6 +74,11 @@ func lireCartePS(pin []byte) ([]byte, apicr.SsvCR) {
 	return apissv9.SSV_LireCartePS(nil, pin)
 }
 
+// Droits de la première Vitale trouvée, à la date du jour ; pin nil : utilise le code déjà présenté à la CPS
+func lireDroitsVitale(pin []byte) ([]byte, apicr.SsvCR) {
+	return apissv9.SSV_LireDroitsVitale(nil, pin, time.Now().Format("20060102"))
+}
+
 // Porteur de la CPS ; nom de lecteur vide : détection automatique
 func identifierPorteurCPS() ([]byte, apicr.SsvCR) {
 	return apissv9.SSV_IdentifierPorteurCarteCPS("")
@@ -77,29 +89,76 @@ func lireNumSerieCPS() (string, apicr.SsvCR) {
 	return apissv9.SSV_LireNumSerieCarteCPS("")
 }
 
-// Lit la carte Vitale : un bénéficiaire par entrée de la carte
+// N° de série de la Vitale ; nom de lecteur vide : détection automatique
+func lireNumSerieVitale() (string, apicr.SsvCR) {
+	return apissv9.SSV_LireNumSerieCarteVitale("")
+}
+
+// Lit le n° de série de la carte Vitale du lecteur, sans zéros à gauche. Les API SSV ignorent ici
+// la carte virtuelle du sesam.ini, contrairement à ReadVitale. Ni CPS ni code porteur :
+// ne prend pas pinMu, pour répondre même pendant une saisie du code.
+func (r *Reader) ReadVitaleSerialNum(ctx context.Context) (string, error) {
+	if err := r.sv.Check(); err != nil {
+		return "", err
+	}
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	var num string
+	var cr apicr.SsvCR
+	r.run(func() { num, cr = r.numSerieVitale() })
+	if cr != 0 {
+		return "", &domain.CardError{Code: uint16(cr), Text: apicr.CrText(cr)}
+	}
+	return strings.TrimLeft(num, "0"), nil
+}
+
+// Lit la carte Vitale : un bénéficiaire par entrée de la carte, avec les droits qui y sont inscrits.
+// Les données qui dépendent d'une date ou de règles (droits ouverts, couverture courante,
+// ALD, indicateurs C2S/ACS/AME...) ne sont pas calculées.
+// Les API SSV lisent aussi la CPS : le code porteur est demandé comme pour ReadCPS.
 func (r *Reader) ReadVitale(ctx context.Context) ([]domain.Beneficiary, error) {
 	if err := r.sv.Check(); err != nil {
 		return nil, err
 	}
-	return nil, nil
+	r.pinMu.Lock()
+	defer r.pinMu.Unlock()
+	data, err := r.readWithPIN(ctx, r.lireVitale)
+	if err != nil {
+		return nil, err
+	}
+	return decodeVitale(data)
 }
 
 // Lit la CPS : une entrée par situation de facturation.
-// Le code porteur n'est demandé que si la carte l'exige, puis redemandé s'il est erroné.
-// Un code n'est jamais présenté deux fois : la carte se bloque après trois codes erronés.
 func (r *Reader) ReadCPS(ctx context.Context) ([]domain.Practitioner, error) {
 	// API non prêtes : inutile de demander le code porteur
 	if err := r.sv.Check(); err != nil {
 		return nil, err
 	}
-	r.cpsMu.Lock()
-	defer r.cpsMu.Unlock()
+	r.pinMu.Lock()
+	defer r.pinMu.Unlock()
+	data, err := r.readWithPIN(ctx, r.lireCPS)
+	if err != nil {
+		return nil, err
+	}
+	situations, err := decodeCPS(data)
+	if err != nil {
+		return nil, err
+	}
+	r.addSerialNum(situations)
+	r.addProfession(situations)
+	return situations, nil
+}
+
+// Appelle lire sans code porteur, puis avec ; r.pinMu doit être tenu.
+// Le code porteur n'est demandé que si la carte l'exige, puis redemandé s'il est erroné.
+// Un code n'est jamais présenté deux fois : la carte se bloque après trois codes erronés.
+func (r *Reader) readWithPIN(ctx context.Context, lire readFunc) ([]byte, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err // requête abandonnée pendant l'attente
 	}
-
-	data, cr := r.presentPIN(nil)
+	data, cr := r.presentPIN(lire, nil)
 	req := pinentry.Request{}
 	for cr == crPINRequired || cr == crWrongPIN {
 		if cr == crWrongPIN {
@@ -112,18 +171,12 @@ func (r *Reader) ReadCPS(ctx context.Context) ([]domain.Practitioner, error) {
 		if err != nil {
 			return nil, err
 		}
-		data, cr = r.presentPIN(pin)
+		data, cr = r.presentPIN(lire, pin)
 	}
 	if cr != 0 {
 		return nil, &domain.CardError{Code: uint16(cr), Text: apicr.CrText(cr)}
 	}
-	situations, err := decodeCPS(data)
-	if err != nil {
-		return nil, err
-	}
-	r.addSerialNum(situations)
-	r.addProfession(situations)
-	return situations, nil
+	return data, nil
 }
 
 // Complète les situations avec le n° de série de la carte, sans les zéros ajoutés à gauche
@@ -162,10 +215,10 @@ func (r *Reader) addProfession(situations []domain.Practitioner) {
 	}
 }
 
-// Lit la CPS avec ce code porteur, qui est effacé dans tous les cas.
+// Lit la carte avec ce code porteur, qui est effacé dans tous les cas.
 // Il ne remonte jamais vers l'orchestrateur ni vers l'API.
-func (r *Reader) presentPIN(pin []byte) (data []byte, cr apicr.SsvCR) {
+func (r *Reader) presentPIN(lire readFunc, pin []byte) (data []byte, cr apicr.SsvCR) {
 	defer pinentry.Wipe(pin)
-	r.run(func() { data, cr = r.lireCPS(pin) })
+	r.run(func() { data, cr = lire(pin) })
 	return data, cr
 }

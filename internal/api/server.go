@@ -19,10 +19,11 @@ import (
 //
 // Les deux familles appellent le même orchestrateur ; seul le format change.
 type Server struct {
-	orch  *orchestrator.Orchestrator
-	ui    *ui
-	pin   DebugPIN
-	token string // jeton injecté dans la page servie, exigé sur /api/
+	orch    *orchestrator.Orchestrator
+	ui      *ui
+	pin     DebugPIN
+	virtual VirtualCard
+	token   string // jeton injecté dans la page servie, exigé sur /api/
 
 	ctx  context.Context // parent du contexte des requêtes, annulé par stop
 	stop context.CancelFunc
@@ -33,8 +34,13 @@ type DebugPIN interface {
 	Set(pin []byte) error // prend possession de pin
 }
 
-func NewServer(o *orchestrator.Orchestrator, pin DebugPIN) *Server {
-	s := &Server{orch: o, pin: pin}
+// VirtualCard désigne la carte Vitale virtuelle à lire ; implémenté par ssv.Runtime
+type VirtualCard interface {
+	SetVirtualVitale(name string) error // domain.ErrInvalidVirtualCard, domain.ErrVirtualCardNotFound
+}
+
+func NewServer(o *orchestrator.Orchestrator, pin DebugPIN, virtual VirtualCard) *Server {
+	s := &Server{orch: o, pin: pin, virtual: virtual}
 	s.ctx, s.stop = context.WithCancel(context.Background())
 	s.ui = newUI(s.token)
 	return s
@@ -73,14 +79,17 @@ func (s *Server) routes() http.Handler {
 
 	// API JSON
 	mux.HandleFunc("POST /api/cps/read", s.readCPS)
+	mux.Handle("POST /api/vitale/read", sameOrigin(s.readVitale)) // données de santé
+	mux.Handle("POST /api/vitale/serial", sameOrigin(s.readVitaleSerialNum))
 	mux.Handle("POST /api/debug/pin", sameOrigin(s.setDebugPIN))
+	mux.Handle("POST /api/debug/virtuelle", sameOrigin(s.setVirtualCard))
 	mux.Handle("POST /api/quit", sameOrigin(s.quit))
-	mux.HandleFunc("POST /api/sessions", s.open)
-	mux.HandleFunc("POST /api/sessions/{id}/cards", s.readCards)
-	mux.HandleFunc("PUT /api/sessions/{id}/selection", s.selectParties)
+	mux.Handle("POST /api/sessions", sameOrigin(s.open))
+	mux.Handle("POST /api/sessions/{id}/cards", sameOrigin(s.readCards))
+	mux.Handle("PUT /api/sessions/{id}/selection", sameOrigin(s.selectParties))
 	mux.HandleFunc("POST /api/sessions/{id}/rights", s.checkRights)
 	mux.HandleFunc("PUT /api/sessions/{id}/input", s.updateInput)
 	mux.HandleFunc("POST /api/sessions/{id}/submit", s.submit)
-	mux.HandleFunc("DELETE /api/sessions/{id}", s.close)
+	mux.Handle("DELETE /api/sessions/{id}", sameOrigin(s.close))
 	return s.guard(mux)
 }

@@ -1,6 +1,9 @@
 package api
 
-import "vitaleng/internal/domain"
+import (
+	"vitaleng/internal/domain"
+	"vitaleng/internal/orchestrator"
+)
 
 // DTO JSON : contrat avec l'UI, découplé du domaine
 
@@ -142,9 +145,44 @@ func newSituationDTO(p domain.Practitioner) situationDTO {
 	return dto
 }
 
+type vitaleSerialResponse struct {
+	SerialNum string `json:"serialNum"` // sans zéros à gauche, comme card.serialNum de vitaleResponse
+}
+
+type sessionResponse struct {
+	ID string `json:"id"`
+}
+
+// Cartes lues dans une session, et choix faits d'office
+type cardsResponse struct {
+	CPS       cpsResponse       `json:"cps"`
+	Vitale    vitaleResponse    `json:"vitale"`
+	Selection selectionResponse `json:"selection"`
+}
+
+// Champ absent : choix précédent conservé
 type selectionRequest struct {
-	Beneficiary int `json:"beneficiary"`
-	Situation   int `json:"situation"`
+	Beneficiary *int `json:"beneficiary"` // rang du bénéficiaire
+	Situation   *int `json:"situation"`   // situationNum (2.1), pas la position dans la liste
+}
+
+// null : pas encore choisi
+type selectionResponse struct {
+	Beneficiary *beneficiaryDTO `json:"beneficiary"`
+	Situation   *situationDTO   `json:"situation"`
+}
+
+func newSelectionResponse(s orchestrator.Session) selectionResponse {
+	var resp selectionResponse
+	if s.Beneficiary != nil {
+		dto := newBeneficiaryDTO(*s.Beneficiary)
+		resp.Beneficiary = &dto
+	}
+	if s.Situation != nil {
+		dto := newSituationDTO(*s.Situation)
+		resp.Situation = &dto
+	}
+	return resp
 }
 
 type actDTO struct {

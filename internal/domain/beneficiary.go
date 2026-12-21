@@ -59,7 +59,47 @@ type Beneficiary struct {
 	Couverture  CouvertureAMO   // groupe couv : code couverture courant
 	Couvertures []CouvertureAMO // groupe couvs : codes couverture présents en carte
 
+	Vitale   VitaleInfo       // carte lue, commune à tous ses bénéficiaires
+	Mutuelle *ContratMutuelle // mutuelle en carte (107, 108), nil si absente
+
 	Source IdentSource
+}
+
+// Carte Vitale et rattachement de l'assuré (groupe 101)
+type VitaleInfo struct {
+	Type        VitaleCardType // 101.1
+	SerialNum   string         // 101.2, sans zéros à gauche
+	End         time.Time      // 101.3 : fin de validité, zéro si absente
+	RegimeCode  string         // 101.10, zéro de tête compris
+	Regime      string         // libellé du 101.10
+	Caisse      string         // 101.11 : caisse gestionnaire
+	Centre      string         // 101.12 : centre gestionnaire
+	GestionCode string         // 101.13
+	Gestion     string         // libellé du 101.13
+}
+
+type VitaleCardType string
+
+const (
+	VitaleReelle VitaleCardType = "R"
+	VitaleTest   VitaleCardType = "T"
+	VitaleDemo   VitaleCardType = "D"
+)
+
+// Mutuelle inscrite sur la carte (groupe 107) et ses périodes de droits (groupe 108)
+type ContratMutuelle struct {
+	ID            string // 107.1
+	Garanties     string // 107.2 : garanties effectives
+	Traitement    string // 107.3 : indicateur de traitement
+	ServicesType  string // 107.4 : type de services associés
+	Services      string // 107.5
+	AiguillageSTS AiguillageSTS
+	Periods       []Period
+}
+
+// Période ; borne à zéro = absente
+type Period struct {
+	Start, End time.Time
 }
 
 // Droits AMO (groupe amo)
@@ -90,6 +130,8 @@ type DroitsAMC struct {
 	Domain              string        // Domaine Internet AMC
 	AiguillageSTS       AiguillageSTS // Aiguillage_STS
 	TypeSTS             AiguillageSTS // Type_STS
+	ServicesType        string        // type de services associés (109.11)
+	Services            string        // services associés au contrat (109.12)
 	Start               time.Time     // Periode_AMC_1
 	End                 time.Time     // Periode_AMC_2, zéro = sans fin
 }
@@ -114,9 +156,10 @@ type ADRi struct {
 
 // Code couverture AMO et sa période de validité (groupes couv / couvs)
 type CouvertureAMO struct {
-	Code  string    // Code_couverture / Codes_couverture
-	Start time.Time // Periode_AMO_1 / Periodes_AMO_1
-	End   time.Time // Periode_AMO_2 / Periodes_AMO_2, zéro = sans fin
+	Code    string    // Code_couverture / Codes_couverture
+	ALDCode string    // 106.3 : 0 pas d'ALD, 1 à 3 ALD
+	Start   time.Time // Periode_AMO_1 / Periodes_AMO_1
+	End     time.Time // Periode_AMO_2 / Periodes_AMO_2, zéro = sans fin
 }
 
 // Type d'identification du porteur de la carte (Vitale 101.7)

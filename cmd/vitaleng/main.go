@@ -51,7 +51,7 @@ func main() {
 	log.Printf("VITALENG listening on %s", cfg.Listen)
 
 	// API SSV (sauf paramètre -nossv) puis Cryptolib CPS : pré-initialisées en tâche de fond, State() donne leur état
-	sv := ssv.Idle()
+	sv := ssv.Idle(cfg.Ssv)
 	if !cfg.NoSsv {
 		sv = ssv.Start(cfg.Ssv)
 	}
@@ -102,7 +102,7 @@ func main() {
 		Settings:  cfg.Billing,
 	})
 
-	err = api.NewServer(orch, pin).Serve(ln)
+	err = api.NewServer(orch, pin, sv).Serve(ln)
 	quitting.Store(true)
 	pin.Set(nil) // efface un code de débogage non utilisé
 	crypto.Close()

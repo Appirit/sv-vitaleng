@@ -34,7 +34,7 @@ func TestSetDebugPIN(t *testing.T) {
 				r.Header.Set("Origin", tc.origin)
 			}
 			w := httptest.NewRecorder()
-			NewServer(orchestrator.New(orchestrator.Deps{}), preset).routes().ServeHTTP(w, r)
+			NewServer(orchestrator.New(orchestrator.Deps{}), preset, nil).routes().ServeHTTP(w, r)
 			if w.Code != tc.status || strings.Contains(w.Body.String(), "2222") {
 				t.Errorf("%d %s", w.Code, w.Body)
 			}
