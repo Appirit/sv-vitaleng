@@ -25,8 +25,8 @@ type Practitioner struct {
 	IdNatCheck string // clé (1.4)
 
 	// Identification de facturation
-	IdNum   string // Numero : n° d'identification de facturation du PS (2.9)
-	IdCheck string // Cle : clé du n° d'identification (2.10)
+	IdFactNum   string // Numero : n° d'identification de facturation du PS (2.9)
+	IdFactCheck string // Cle : clé du n° d'identification (2.10)
 
 	// Identification de facturation du remplaçant (CPS remplaçant)
 	RPNum   string // Numero_RP (2.11)
@@ -57,6 +57,8 @@ type Practitioner struct {
 	CanSignFacture bool // Habilitation_Facture : habilité à signer une FSE (2.20)
 	CanSignLot     bool // Habilitation_Lot : habilité à signer un lot (2.21)
 
+	ProfessionCode string // code profession lu sur la carte (3.5), ex. 10 médecin ; vide si non lu
+
 	ProfG15 string // Prof_G15 : profession du praticien
 	SpecOrd string // Spec_Ord : code du savoir-faire
 
@@ -70,7 +72,7 @@ type Practitioner struct {
 
 // Carte PS (groupe cps)
 type CPSInfo struct {
-	SerialNum         string         // Numero_serie : n° de série de la CPS
+	SerialNum         string         // Numero_serie : n° de série de la CPS, sans zéros à gauche ; vide si non lu
 	Type              PSCardType     // Type_carte (1.1)
 	Category          PSCardCategory // Cat_carte (1.8)
 	In                bool           // CPS_in : CPS insérée
@@ -82,7 +84,7 @@ type CPSInfo struct {
 type StructureInfo struct {
 	IdNat           string // Struct_Id_Nat : n° d'identification structure (CPS)
 	SectAct         string // Struct_Sect_Act : secteur d'activité (HealthCareFacilityTypeCode)
-	SecteurActivite string // Secteur_activite : code secteur d'activité (2.4), ex. SA07
+	SecteurActivite string // Secteur_activite : code secteur d'activité (2.4), table TAB-Secteurs de l'ANS, ex. SA07
 	IdentType       int    // Type_identif_structure (2.5)
 	IdentNum        string // Numero_identif_structure (2.6)
 	IdentCheck      string // Cle_identif_structure (2.7)
@@ -96,7 +98,7 @@ const (
 	ExerciceLiberal    ModeExercice = "0" // libéral, exploitant, commerçant
 	ExerciceSalarie    ModeExercice = "1"
 	ExerciceRemplacant ModeExercice = "4"
-	ExerciceBenevole   ModeExercice = "7"
+	ExerciceBenevole   ModeExercice = "7" // non rétribué
 )
 
 // Code conventionnel du PS (2.13)

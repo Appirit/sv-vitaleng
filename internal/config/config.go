@@ -19,7 +19,7 @@ type Config struct {
 	Cwd    string // -cwd : chemin absolu du dossier de travail (lib, data), vide = défaut
 	NoSsv  bool   // -nossv : ne pas initialiser les API SSV au démarrage
 	Batch  string // -batch : batch lancé dès l'initialisation, voir BatchPath ; vide = aucun
-	// -debugpin : code porteur présenté à la première demande, puis effacé ; débogage uniquement
+	// -debugpin : code porteur présenté à la CPS dès l'initialisation de la Cryptolib, puis effacé ; débogage uniquement
 	DebugPIN []byte
 	Ssv      ssv.Options            // chargement des API SSV (sesam.ini, bibliothèques)
 	Billing  domain.BillingSettings // paramètres de facturation par défaut
@@ -41,7 +41,7 @@ func parse(fs *flag.FlagSet, args []string) (Config, error) {
 	fs.StringVar(&cfg.Cwd, "cwd", "", "`dossier` de travail, contenant lib et data")
 	fs.BoolVar(&cfg.NoSsv, "nossv", false, "ne pas initialiser les API SSV au démarrage")
 	fs.StringVar(&cfg.Batch, "batch", "start/run-default.bat", "`fichier` batch (.bat, .cmd) lancé dès l'initialisation")
-	fs.Func("debugpin", "DEBUG : `code` porteur présenté à la première demande au lieu d'ouvrir la fenêtre", func(s string) error {
+	fs.Func("debugpin", "DEBUG : `code` porteur présenté à la CPS dès l'initialisation de la Cryptolib", func(s string) error {
 		cfg.DebugPIN = []byte(s)
 		return nil // contrôlé plus bas : une erreur ici ferait afficher le code
 	})

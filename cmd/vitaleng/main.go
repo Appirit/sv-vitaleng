@@ -55,7 +55,11 @@ func main() {
 	if !cfg.NoSsv {
 		sv = ssv.Start(cfg.Ssv)
 	}
-	crypto := cryptolib.Start(sv)
+	if len(cfg.DebugPIN) > 0 {
+		log.Print("DEBUG: PIN given on the command line (-debugpin), presented once to the CPS at startup")
+	}
+	// présente et efface le code de -debugpin
+	crypto := cryptolib.Start(sv, cfg.DebugPIN)
 	var quitting atomic.Bool // arrêt demandé : ne plus lancer le batch
 	go func() {
 		ready := true
@@ -86,11 +90,8 @@ func main() {
 	engine := rules.NewEngine(ref, pricing.New(ref), catalog.All()...)
 
 	// Code porteur saisi localement, hors UI web
-	if len(cfg.DebugPIN) > 0 {
-		log.Print("DEBUG: PIN given on the command line (-debugpin), used for the first request only")
-	}
-	// code de débogage (-debugpin ou /api/debug/pin) s'il y en a un, sinon fenêtre de saisie
-	pin := pinentry.NewPreset(cfg.DebugPIN, pinentry.New())
+	// code de /api/debug/pin s'il y en a un, sinon fenêtre de saisie
+	pin := pinentry.NewPreset(nil, pinentry.New())
 
 	// Orchestrateur branché sur les adaptateurs des wrappers
 	orch := orchestrator.New(orchestrator.Deps{

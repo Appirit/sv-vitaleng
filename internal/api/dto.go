@@ -14,12 +14,14 @@ type cpsResponse struct {
 	Situations []situationDTO `json:"situations"`
 }
 
-// Titulaire de la carte PS, commun à toutes ses situations (groupe 1 du PDT-MR-003 v2.5).
-// Tous les champs sont obligatoires sur la carte.
+// Titulaire de la carte PS, commun à toutes ses situations (groupe 1 du PDT-MR-003, FSV 1.40.34),
+// complété par le code profession du groupe 3, dont les autres champs répètent le groupe 1.
+// Tous les champs sont obligatoires sur la carte ; professionCode est omis si le groupe 3 n'a pas pu être lu.
 type holderDTO struct {
 	// Carte
-	CardType     int    `json:"cardType"`     // 1.1 0 CPS, 1 CPF (en formation), 2 CDE/CPE (personnel d'établissement), 3 CDA/CPA (personnel autorisé), 4 personne morale
-	CardCategory string `json:"cardCategory"` // 1.8 T carte de test, R carte réelle
+	CardType     int    `json:"cardType"`            // 1.1 0 CPS, 1 CPF (en formation), 2 CDE/CPE (personnel d'établissement), 3 CDA/CPA (personnel autorisé), 4 personne morale
+	CardCategory string `json:"cardCategory"`        // 1.8 T carte de test, R carte réelle
+	SerialNum    string `json:"serialNum,omitempty"` // n° de série de la carte (hors groupes), sans zéros à gauche ; omis s'il n'a pas pu être lu
 
 	// Identification nationale
 	// 1.2 : 0 ADELI, 2 DRASS, 8 RPPS, 9 étudiant ;
@@ -33,9 +35,11 @@ type holderDTO struct {
 	Title     string `json:"title"`     // libellé du 1.5
 	LastName  string `json:"lastName"`  // 1.6
 	FirstName string `json:"firstName"` // 1.7
+
+	ProfessionCode string `json:"professionCode,omitempty"` // 3.5 table des professions de l'ANS, ex. 10 médecin
 }
 
-// Situation de facturation du PS (groupe 2 du PDT-MR-003 v2.5, répété pour chaque situation de la carte).
+// Situation de facturation du PS (groupe 2 du PDT-MR-003, FSV 1.40.34, répété pour chaque situation de la carte).
 // Les numéros sont ceux des champs du dictionnaire.
 // Les codes numériques perdent leur zéro de tête : « 01 » sur la carte donne 1.
 // Les champs omitempty sont facultatifs sur la carte.
@@ -43,9 +47,9 @@ type situationDTO struct {
 	SituationNum int `json:"situationNum"` // 2.1 n° logique, à renvoyer pour choisir la situation
 
 	// Exercice
-	ModeExercice    string `json:"modeExercice,omitempty"`    // 2.2 0 libéral, 1 salarié, 4 remplaçant, 7 bénévole
+	ModeExercice    string `json:"modeExercice,omitempty"`    // 2.2 0 libéral, 1 salarié, 4 remplaçant, 7 non rétribué
 	StatutExercice  string `json:"statutExercice,omitempty"`  // 2.3 table TAB-Statuts de l'ANS
-	SecteurActivite string `json:"secteurActivite,omitempty"` // 2.4 alphanumérique, ex. SA07 : la carte ne suit pas la table du dictionnaire (31, 32...)
+	SecteurActivite string `json:"secteurActivite,omitempty"` // 2.4 sur 4 caractères, ex. SA07 : table TAB-Secteurs de l'ANS
 
 	// Structure d'exercice
 	StructureIdType  *int   `json:"structureIdType,omitempty"`  // 2.5 0 cabinet ADELI, 1 FINESS, 2 SIREN, 3 SIRET, 4 cabinet RPPS
@@ -54,8 +58,8 @@ type situationDTO struct {
 	CompanyName      string `json:"companyName"`                // 2.8 raison sociale
 
 	// Identification de facturation
-	IdNum             string `json:"idNum"`                       // 2.9 n° de facturation du PS, 8 chiffres
-	IdCheck           string `json:"idCheck"`                     // 2.10 clé du 2.9
+	IdFactNum         string `json:"idFactNum"`                   // 2.9 n° de facturation du PS, 8 chiffres
+	IdFactCheck       string `json:"idFactCheck"`                 // 2.10 clé du 2.9
 	RemplacantIdNum   string `json:"remplacantIdNum,omitempty"`   // 2.11 n° d'identification du PS remplaçant
 	RemplacantIdCheck string `json:"remplacantIdCheck,omitempty"` // 2.12 clé du 2.11
 
@@ -93,6 +97,7 @@ func newHolderDTO(p domain.Practitioner) holderDTO {
 	return holderDTO{
 		CardType:     int(p.CPS.Type),
 		CardCategory: string(p.CPS.Category),
+		SerialNum:    p.CPS.SerialNum,
 		IdNatType:    p.IdNatType,
 		IdNatNum:     p.IdNatNum,
 		IdNatCheck:   p.IdNatCheck,
@@ -100,6 +105,8 @@ func newHolderDTO(p domain.Practitioner) holderDTO {
 		Title:        p.Title,
 		LastName:     p.LastName,
 		FirstName:    p.FirstName,
+
+		ProfessionCode: p.ProfessionCode,
 	}
 }
 
@@ -112,8 +119,8 @@ func newSituationDTO(p domain.Practitioner) situationDTO {
 		StructureIdNum:    p.Structure.IdentNum,
 		StructureIdCheck:  p.Structure.IdentCheck,
 		CompanyName:       p.Structure.CompanyName,
-		IdNum:             p.IdNum,
-		IdCheck:           p.IdCheck,
+		IdFactNum:         p.IdFactNum,
+		IdFactCheck:       p.IdFactCheck,
 		RemplacantIdNum:   p.RPNum,
 		RemplacantIdCheck: p.RPCheck,
 		ConventionCode:    string(p.ConventionCode),

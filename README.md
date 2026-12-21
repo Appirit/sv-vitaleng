@@ -49,18 +49,21 @@ vitaleng [-cwd dossier] [-nossv] [-batch fichier.bat] [-debugpin code]
 - `-batch` (par défaut `start/run-default.bat`, `-batch ""` pour aucun) : lance ce batch dès l'initialisation terminée, le serveur étant déjà à l'écoute.
   Son chemin est relatif au dossier de travail (`-cwd`), où il s'exécute aussi ; il n'est pas lancé si l'initialisation des API SSV échoue.
 
-- `-debugpin` : **débogage uniquement**, avec une CPS de test. Ce code porteur est présenté à la première demande,
-  puis effacé ; ensuite (ou s'il est erroné), la fenêtre de saisie s'ouvre. Il reste visible dans la ligne de commande du processus.
+- `-debugpin` : **débogage uniquement**, avec une CPS de test. Ce code porteur est présenté une seule fois à la CPS
+  dès l'initialisation de la Cryptolib, puis effacé ; les API SSV le réutilisent, sans saisie. La fenêtre de saisie s'ouvre
+  à la lecture si la carte était absente au démarrage, si elle a été retirée depuis, ou si le code a été refusé (voir le log). Il reste visible dans la ligne de commande du processus.
 
 ## API JSON
 
 `POST /api/cps/read` : lit la CPS insérée. Si la carte l'exige, le code porteur est demandé dans une fenêtre du poste.
 
-- 200 : `{"holder": {...}, "situations": [...]}` : titulaire de la carte (groupe 1) et ses situations de facturation (groupe 2)
+- 200 : `{"holder": {...}, "situations": [...]}` : titulaire de la carte (groupe 1) et ses situations de facturation (groupe 2).
+  `holder.professionCode` vient du groupe 3 ; il est omis si ce groupe n'a pas pu être lu (raison dans le log).
+  `holder.serialNum` est le n° de série de la carte, sans zéros à gauche ; omis de même s'il n'a pas pu être lu
 - 409 : action attendue sur la carte (absente, bloquée, sans situation de facturation, saisie annulée...), `{"error": "...", "code": "0xF001"}`
 - 503 : API SSV non initialisées
 
-`POST /api/debug/pin` : **débogage uniquement**, corps `{"pin": "1234"}`. Même effet que `-debugpin` : le code sert à la prochaine
+`POST /api/debug/pin` : **débogage uniquement**, corps `{"pin": "1234"}`. Contrairement à `-debugpin`, le code n'est pas présenté tout de suite : il sert à la prochaine
 demande de code porteur, puis il est effacé. `{"pin": ""}` l'efface sans l'utiliser.
 
 - 204 : code enregistré ; 400 : format incorrect ; 403 : requête venant d'un autre site

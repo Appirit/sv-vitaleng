@@ -11,10 +11,11 @@ import (
 	"vitaleng/internal/domain"
 )
 
-// Groupes renvoyés par SSV_LireCartePS (PDT-MR-003)
+// Groupes renvoyés par SSV_LireCartePS, et par SSV_IdentifierPorteurCarteCPS pour le groupe 3 (PDT-MR-003)
 const (
 	groupHolder    = 1 // titulaire de la carte PS
 	groupSituation = 2 // situation du PS, répété pour chaque situation
+	groupBearer    = 3 // porteur de la carte PS
 )
 
 // Traduit les groupes de SSV_LireCartePS : une entrée par situation de facturation,
@@ -48,6 +49,24 @@ func decodeCPS(data []byte) ([]domain.Practitioner, error) {
 		return nil, &domain.CardError{Text: "Cette carte ne contient aucune situation de facturation."}
 	}
 	return situations, nil
+}
+
+// Code profession (3.5) du porteur, qui doit être le titulaire déjà lu :
+// la carte a pu être changée entre les deux lectures.
+func decodeProfession(data []byte, holder domain.Practitioner) (string, error) {
+	groups, err := ssvutils.Unmarshal(data)
+	if err != nil {
+		return "", err
+	}
+	g := groups.GetGroup(groupBearer)
+	if g == nil {
+		return "", errors.New("groupe 3 (porteur) absent")
+	}
+	// 3.4 : n° (1.3) seul sur les cartes lues ; le dictionnaire le décrit précédé du type (1.2)
+	if id := g.GetString(4); id != holder.IdNatNum && id != strconv.Itoa(holder.IdNatType)+holder.IdNatNum {
+		return "", errors.New("le porteur (3.4) n'est pas le titulaire lu")
+	}
+	return g.GetString(5), nil
 }
 
 func decodeHolder(g *ssvutils.SvGroup) (domain.Practitioner, error) {
@@ -88,7 +107,7 @@ func decodeSituation(p domain.Practitioner, g *ssvutils.SvGroup) (domain.Practit
 		CompanyName:     g.GetString(8),
 	}
 
-	p.IdNum, p.IdCheck = g.GetString(9), g.GetString(10)
+	p.IdFactNum, p.IdFactCheck = g.GetString(9), g.GetString(10)
 	// Sans remplaçant, la carte renvoie quand même une clé « 0 »
 	if num := g.GetString(11); num != "" {
 		p.RPNum, p.RPCheck = num, g.GetString(12)

@@ -16,6 +16,11 @@ func holderGroup() *ssvutils.SvGroup {
 	return ssvutils.NewGroup(1, "0", "8", "99700000001", "1", "22", "TESTEUR", "ALAINE", "T")
 }
 
+// Réponse de SSV_IdentifierPorteurCarteCPS
+func bearerGroup(idNat string) *ssvutils.SvGroup {
+	return ssvutils.NewGroup(3, "22", "TESTEUR", "ALAINE", idNat, "10")
+}
+
 func situationGroup(num byte) *ssvutils.SvGroup {
 	return ssvutils.NewGroup(2, num, "0", "1", "SA07", "4", "99700000001006", "0", "CABINET EXEMPLE",
 		"00100000", "7", "", "0", "1", "01", "24", "01", "0", "0", "", "1", "0")
@@ -44,7 +49,7 @@ func TestDecodeCPS(t *testing.T) {
 			SecteurActivite: "SA07", IdentType: 4, IdentNum: "99700000001006", IdentCheck: "0",
 			CompanyName: "CABINET EXEMPLE",
 		},
-		IdNum: "00100000", IdCheck: "7",
+		IdFactNum: "00100000", IdFactCheck: "7",
 		ConventionCode: domain.Conventionne, Convention: "Conventionné",
 		SpecialiteCode: 1, Specialite: "Médecine générale",
 		ZoneTarifaireCode: 24, ZoneTarifaire: "Zone B - Agglomération +100.000 hab",

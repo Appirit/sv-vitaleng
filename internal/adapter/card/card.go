@@ -3,6 +3,8 @@ package card
 import (
 	"context"
 	"errors"
+	"log"
+	"strings"
 	"sync"
 
 	"github.com/Appirit/sv-apissv9.git/pkg/apicr"
@@ -34,10 +36,14 @@ type Reader struct {
 
 	cpsMu   sync.Mutex // une seule lecture CPS, donc une seule saisie de code, à la fois
 	lireCPS func(pin []byte) ([]byte, apicr.SsvCR)
+	// groupe 3, absent de la réponse de lireCPS ; sans code porteur
+	identifierCPS func() ([]byte, apicr.SsvCR)
+	numSerieCPS   func() (string, apicr.SsvCR)
 }
 
 func New(sv *ssv.Runtime, pin PinPrompter) *Reader {
-	r := &Reader{cmds: make(chan func()), pin: pin, sv: sv, lireCPS: lireCartePS}
+	r := &Reader{cmds: make(chan func()), pin: pin, sv: sv,
+		lireCPS: lireCartePS, identifierCPS: identifierPorteurCPS, numSerieCPS: lireNumSerieCPS}
 	go r.loop()
 	return r
 }
@@ -59,6 +65,16 @@ func (r *Reader) run(cmd func()) {
 // Première CPS trouvée ; pin nil : utilise le code déjà présenté à la carte
 func lireCartePS(pin []byte) ([]byte, apicr.SsvCR) {
 	return apissv9.SSV_LireCartePS(nil, pin)
+}
+
+// Porteur de la CPS ; nom de lecteur vide : détection automatique
+func identifierPorteurCPS() ([]byte, apicr.SsvCR) {
+	return apissv9.SSV_IdentifierPorteurCarteCPS("")
+}
+
+// N° de série de la CPS ; nom de lecteur vide : détection automatique
+func lireNumSerieCPS() (string, apicr.SsvCR) {
+	return apissv9.SSV_LireNumSerieCarteCPS("")
 }
 
 // Lit la carte Vitale : un bénéficiaire par entrée de la carte
@@ -101,7 +117,49 @@ func (r *Reader) ReadCPS(ctx context.Context) ([]domain.Practitioner, error) {
 	if cr != 0 {
 		return nil, &domain.CardError{Code: uint16(cr), Text: apicr.CrText(cr)}
 	}
-	return decodeCPS(data)
+	situations, err := decodeCPS(data)
+	if err != nil {
+		return nil, err
+	}
+	r.addSerialNum(situations)
+	r.addProfession(situations)
+	return situations, nil
+}
+
+// Complète les situations avec le n° de série de la carte, sans les zéros ajoutés à gauche
+// par l'API SSV : même format que la Cryptolib. Un échec est seulement journalisé.
+func (r *Reader) addSerialNum(situations []domain.Practitioner) {
+	var num string
+	var cr apicr.SsvCR
+	r.run(func() { num, cr = r.numSerieCPS() })
+	if cr != 0 {
+		log.Printf("CPS: serial number not read: %s", apicr.CrText(cr))
+		return
+	}
+	num = strings.TrimLeft(num, "0")
+	for i := range situations {
+		situations[i].CPS.SerialNum = num
+	}
+}
+
+// Complète les situations avec le code profession (groupe 3).
+// Un échec est seulement journalisé : les situations de facturation restent utilisables.
+func (r *Reader) addProfession(situations []domain.Practitioner) {
+	var data []byte
+	var cr apicr.SsvCR
+	r.run(func() { data, cr = r.identifierCPS() })
+	if cr != 0 {
+		log.Printf("CPS: group 3 not read: %s", apicr.CrText(cr))
+		return
+	}
+	code, err := decodeProfession(data, situations[0])
+	if err != nil {
+		log.Printf("CPS: group 3 ignored: %v", err)
+		return
+	}
+	for i := range situations {
+		situations[i].ProfessionCode = code
+	}
 }
 
 // Lit la CPS avec ce code porteur, qui est effacé dans tous les cas.

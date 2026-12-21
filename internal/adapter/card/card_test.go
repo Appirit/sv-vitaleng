@@ -61,6 +61,9 @@ func TestReadCPS(t *testing.T) {
 				return cpsData(holderGroup(), situationGroup(1)), 0
 			}
 
+			r.identifierCPS = func() ([]byte, apicr.SsvCR) { return cpsData(bearerGroup("99700000001")), 0 }
+			r.numSerieCPS = func() (string, apicr.SsvCR) { return "", 0 }
+
 			got, err := r.ReadCPS(t.Context())
 			if !slices.Equal(presented, tc.presented) {
 				t.Errorf("codes présentés : %q, attendu %q", presented, tc.presented)
@@ -81,6 +84,60 @@ func TestReadCPS(t *testing.T) {
 				t.Fatalf("%v, %#v", got, err)
 			}
 		})
+	}
+}
+
+// Le groupe 3 complète toutes les situations ; son absence n'empêche pas la lecture
+func TestReadCPSProfession(t *testing.T) {
+	for name, tc := range map[string]struct {
+		data []byte
+		cr   apicr.SsvCR
+		want string
+	}{
+		"lu":             {cpsData(bearerGroup("99700000001")), 0, "10"},
+		"lu avec type":   {cpsData(bearerGroup("899700000001")), 0, "10"},
+		"erreur":         {nil, 0xF001, ""},
+		"groupe absent":  {cpsData(holderGroup()), 0, ""},
+		"autre porteur":  {cpsData(bearerGroup("99700000002")), 0, ""},
+		"réponse abîmée": {[]byte{0, 3, 9}, 0, ""},
+	} {
+		sv := &ssv.Runtime{Flag: initflag.Start(ssv.ErrNotReady, func() error { return nil })}
+		sv.Wait(t.Context())
+		r := New(sv, &fakePrompter{})
+		r.lireCPS = func([]byte) ([]byte, apicr.SsvCR) {
+			return cpsData(holderGroup(), situationGroup(1), situationGroup(2)), 0
+		}
+		r.identifierCPS = func() ([]byte, apicr.SsvCR) { return tc.data, tc.cr }
+		r.numSerieCPS = func() (string, apicr.SsvCR) { return "", 0 }
+		got, err := r.ReadCPS(t.Context())
+		if err != nil || len(got) != 2 || got[0].ProfessionCode != tc.want || got[1].ProfessionCode != tc.want {
+			t.Errorf("%s : %+v, %v", name, got, err)
+		}
+	}
+}
+
+// Le n° de série complète toutes les situations ; son absence n'empêche pas la lecture
+func TestReadCPSSerialNum(t *testing.T) {
+	for _, tc := range []struct {
+		num  string
+		cr   apicr.SsvCR
+		want string
+	}{
+		{"00000000001234567890", 0, "1234567890"},
+		{"", 0xF001, ""},
+	} {
+		sv := &ssv.Runtime{Flag: initflag.Start(ssv.ErrNotReady, func() error { return nil })}
+		sv.Wait(t.Context())
+		r := New(sv, &fakePrompter{})
+		r.lireCPS = func([]byte) ([]byte, apicr.SsvCR) {
+			return cpsData(holderGroup(), situationGroup(1), situationGroup(2)), 0
+		}
+		r.identifierCPS = func() ([]byte, apicr.SsvCR) { return nil, 0xF001 }
+		r.numSerieCPS = func() (string, apicr.SsvCR) { return tc.num, tc.cr }
+		got, err := r.ReadCPS(t.Context())
+		if err != nil || len(got) != 2 || got[0].CPS.SerialNum != tc.want || got[1].CPS.SerialNum != tc.want {
+			t.Errorf("%q : %+v, %v", tc.num, got, err)
+		}
 	}
 }
 
