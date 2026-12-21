@@ -16,40 +16,46 @@ type Practitioner struct {
 
 	TitleCode int    // Code_civilite : code civilité normalisé (1.5)
 	Title     string // Civilite : civilité en clair
-	LastName  string // Nom
-	FirstName string // Prenom
+	LastName  string // Nom (1.6)
+	FirstName string // Prenom (1.7)
+
+	// Identification nationale lue sur la carte
+	IdNatType  int    // type (1.2) : 0 ADELI, 8 RPPS...
+	IdNatNum   string // n° (1.3), sans le type ; pour un RPPS, clé comprise
+	IdNatCheck string // clé (1.4)
 
 	// Identification de facturation
 	IdNum   string // Numero : n° d'identification de facturation du PS (2.9)
-	IdCheck string // Cle : clé du n° d'identification (2.6)
+	IdCheck string // Cle : clé du n° d'identification (2.10)
 
 	// Identification de facturation du remplaçant (CPS remplaçant)
-	RPNum   string // Numero_RP
-	RPCheck string // Cle_RP
+	RPNum   string // Numero_RP (2.11)
+	RPCheck string // Cle_RP (2.12)
 
 	CN    string // CN : canonical name de la CPS, IDNAT
 	ADELI string // ADELI : identifiant national (RPPS, ADELI)
 
-	SituationNum int          // Numero_situation : n° logique de la situation de facturation
-	ModeExercice ModeExercice // Mode_exercice (2.2)
+	SituationNum   int          // Numero_situation : n° logique de la situation de facturation (2.1)
+	ModeExercice   ModeExercice // Mode_exercice (2.2)
+	StatutExercice string       // statut d'exercice (2.3), table TAB-Statuts de l'ANS
 
 	Specialite     string // Specialite : spécialité décodée
-	CodeSpecialite int    // Code_specialite (2.14)
+	SpecialiteCode int    // Code_specialite (2.14)
 
-	CodeConvention CodeConvention // Code_convention (2.13)
+	ConventionCode ConventionCode // Code_convention (2.13)
 	Convention     string         // Convention : libellé
 
-	CodeZoneTarifaire int    // Code_zone_tarifaire (2.15)
+	ZoneTarifaireCode int    // Code_zone_tarifaire (2.15)
 	ZoneTarifaire     string // Zone_tarifaire : libellé
-	CodeZoneIK        int    // Code_zone_IK (2.16)
+	ZoneIKCode        int    // Code_zone_IK (2.16)
 	ZoneIK            string // Zone_IK : libellé
 
-	CodesAgrement []int    // Code_agrement_n (2.17, 2.18, 2.19)
+	AgrementCodes []int    // Code_agrement_n (2.17, 2.18, 2.19)
 	Agrements     []string // Agrement_n : libellés des codes d'agrément
 	Agrement1     string   // Agrement_1 : libellé de l'agrément 1
 
-	HabilitationFacture bool // Habilitation_Facture : habilité à signer une FSE (2.20)
-	HabilitationLot     bool // Habilitation_Lot : habilité à signer un lot (2.21)
+	CanSignFacture bool // Habilitation_Facture : habilité à signer une FSE (2.20)
+	CanSignLot     bool // Habilitation_Lot : habilité à signer un lot (2.21)
 
 	ProfG15 string // Prof_G15 : profession du praticien
 	SpecOrd string // Spec_Ord : code du savoir-faire
@@ -76,7 +82,7 @@ type CPSInfo struct {
 type StructureInfo struct {
 	IdNat           string // Struct_Id_Nat : n° d'identification structure (CPS)
 	SectAct         string // Struct_Sect_Act : secteur d'activité (HealthCareFacilityTypeCode)
-	SecteurActivite int    // Secteur_activite : code secteur d'activité (2.4)
+	SecteurActivite string // Secteur_activite : code secteur d'activité (2.4), ex. SA07
 	IdentType       int    // Type_identif_structure (2.5)
 	IdentNum        string // Numero_identif_structure (2.6)
 	IdentCheck      string // Cle_identif_structure (2.7)
@@ -94,13 +100,13 @@ const (
 )
 
 // Code conventionnel du PS (2.13)
-type CodeConvention string
+type ConventionCode string
 
 const (
-	NonConventionne         CodeConvention = "0"
-	Conventionne            CodeConvention = "1"
-	ConventionneDepassement CodeConvention = "2" // dépassement permanent
-	ConventionneHonLibres   CodeConvention = "3" // honoraires libres
+	NonConventionne         ConventionCode = "0"
+	Conventionne            ConventionCode = "1"
+	ConventionneDepassement ConventionCode = "2" // dépassement permanent
+	ConventionneHonLibres   ConventionCode = "3" // honoraires libres
 )
 
 // Contrat d'accès aux soins

@@ -39,6 +39,11 @@ func (o *Orchestrator) Open() *Session {
 	return nil
 }
 
+// Lit la CPS seule, hors session : situations de facturation du praticien
+func (o *Orchestrator) ReadCPS(ctx context.Context) ([]domain.Practitioner, error) {
+	return o.Cards.ReadCPS(ctx)
+}
+
 // Lit Vitale et CPS
 func (o *Orchestrator) ReadCards(ctx context.Context, id string) (*Session, error) {
 	return nil, nil

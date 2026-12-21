@@ -55,6 +55,11 @@ func (r Request) valid(n int, digit func(i int) bool) bool {
 	return true
 }
 
+// Valid contrôle le format d'un code porteur CPS, sans le présenter à la carte
+func Valid(pin []byte) bool {
+	return Request{}.withDefaults().valid(len(pin), func(i int) bool { return pin[i] >= '0' && pin[i] <= '9' })
+}
+
 // Efface le code porteur en mémoire (au mieux : le GC a pu en faire des copies)
 func Wipe(b []byte) {
 	for i := range b {

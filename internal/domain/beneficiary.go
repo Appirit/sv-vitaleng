@@ -34,7 +34,7 @@ type Beneficiary struct {
 	RangGemellaire string   // Rang_gemellaire (104.13)
 	Address        []string // Adresse : destinataire, service, adresse1, adresse2, cp ville
 
-	CodeQualite int    // Code_qualite : code qualité normalisé
+	QualiteCode int    // Code_qualite : code qualité normalisé
 	Qualite     string // Qualite : qualité en clair
 
 	// NIR de l'ouvrant droit
@@ -79,7 +79,7 @@ type DroitsAMC struct {
 	ClosedGestion       GestionAMC    // Gestion_fermee
 	GarantiesEffectives string        // Garanties_effectives
 	Mutuelle            string        // Mutuelle (donnée obsolète)
-	CodeMutuelle        string        // Code_mutuelle (si Droits_AMC = O)
+	MutuelleCode        string        // Code_mutuelle (si Droits_AMC = O)
 	ClosedCodeMutuelle  string        // Code_mutuelle_fermee (si Droits_AMC = N)
 	MutuelleName        string        // Nom_mutuelle
 	ClosedMutuelleName  string        // Nom_mutuelle_fermee
@@ -96,7 +96,7 @@ type DroitsAMC struct {
 
 // Service AMO (groupe serv)
 type ServiceAMO struct {
-	Code       CodeServiceAMO // Code_serviceAMO
+	Code       ServiceAMOCode // Code_serviceAMO
 	Start      time.Time      // Periode_serviceAMO_1
 	End        time.Time      // Periode_serviceAMO_2
 	SortantCMU bool           // Sortant_CMU
@@ -146,16 +146,16 @@ const (
 )
 
 // Code du service AMO
-type CodeServiceAMO int
+type ServiceAMOCode int
 
 const (
-	ServNone        CodeServiceAMO = 0
-	ServCMUC1       CodeServiceAMO = 1
-	ServCMUC2       CodeServiceAMO = 2
-	ServCMUC3       CodeServiceAMO = 3
-	ServSortantCMU  CodeServiceAMO = 10
-	ServACSTP       CodeServiceAMO = 11
-	ServACSContratA CodeServiceAMO = 12
-	ServACSContratB CodeServiceAMO = 13
-	ServACSContratC CodeServiceAMO = 14
+	ServNone        ServiceAMOCode = 0
+	ServCMUC1       ServiceAMOCode = 1
+	ServCMUC2       ServiceAMOCode = 2
+	ServCMUC3       ServiceAMOCode = 3
+	ServSortantCMU  ServiceAMOCode = 10
+	ServACSTP       ServiceAMOCode = 11
+	ServACSContratA ServiceAMOCode = 12
+	ServACSContratB ServiceAMOCode = 13
+	ServACSContratC ServiceAMOCode = 14
 )
