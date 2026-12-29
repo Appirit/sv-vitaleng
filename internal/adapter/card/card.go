@@ -71,7 +71,7 @@ func (r *Reader) run(cmd func()) {
 
 // Première CPS trouvée ; pin nil : utilise le code déjà présenté à la carte
 func lireCartePS(pin []byte) ([]byte, apicr.SsvCR) {
-	return apissv9.SSV_LireCartePS(nil, pin)
+	return apissv9.SSV_LireCartePS("", pin)
 }
 
 // Droits de la première Vitale trouvée, à la date du jour ; pin nil : utilise le code déjà présenté à la CPS
